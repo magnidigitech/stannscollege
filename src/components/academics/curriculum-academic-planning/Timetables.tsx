@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Clock, FileText, Download, Calendar } from "lucide-react";
 import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
+import { PageBannerHeading } from "@/components/ui/CollegiateHeadings";
 import academicsData from "../academics-data.json";
 
 interface TimetablesProps {
@@ -36,15 +37,12 @@ export function Timetables({ data }: TimetablesProps = {}) {
   return (
     <div className="flex flex-col gap-8 animate-fadeIn">
       {/* Header */}
-      <div>
-        <span className="text-xs font-bold tracking-[0.2em] uppercase text-slate-400 flex items-center gap-2 mb-2">
-          <Clock className="h-4 w-4 text-[#002147]" /> Academic Regulations &amp; Resources
-        </span>
-        <h2 className="font-outfit text-2xl sm:text-3xl font-black tracking-tight text-[#002147]">
-          Time Tables
-        </h2>
-        <div className="h-1 w-20 bg-[#002147] rounded-full mt-4"></div>
-      </div>
+      <PageBannerHeading
+        eyebrow="Academic Regulations & Resources"
+        icon={<Clock className="h-4 w-4" />}
+        title="Time Tables"
+        subtitle="Centrally Prepared Semester-wise UG & PG Schedules"
+      />
 
       {/* UG Time Tables */}
       <div className="bg-white border-2 border-slate-200/90 rounded-3xl shadow-sm overflow-hidden">

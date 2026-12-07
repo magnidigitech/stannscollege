@@ -225,3 +225,262 @@ body {
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent !important;
 }
+
+/* ============================================================================
+   OPTION A: GLOBAL COLLEGIATE BLUE TABLE THEME (All Public Site Tables)
+   ============================================================================ */
+/* Standalone & nested table frames lifted cleanly off light backgrounds */
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:has(> div.overflow-x-auto:only-child > table),
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:has(> table),
+main:not(:has(.no-public-table-theme)) div.overflow-x-auto:has(> table) {
+  border: 2px solid rgba(0, 33, 71, 0.35) !important;
+  border-radius: 1rem !important;
+  background-color: #eff6ff !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 33, 71, 0.1), 0 2px 4px -2px rgba(0, 33, 71, 0.08) !important;
+  padding: 0 !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:has(> div.overflow-x-auto:only-child > table),
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:has(> table) {
+  overflow: hidden !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.overflow-x-auto:has(> table) {
+  overflow-x: auto !important;
+}
+
+/* Avoid double border when overflow-x-auto sits directly inside a single-table overflow-hidden frame */
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:has(> div.overflow-x-auto:only-child > table) > div.overflow-x-auto {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* Ensure bare filter labels inside dark navy SectionCard rightSlot stay crisp gold, while pills keep dark navy text on white */
+.collegiate-section-header .collegiate-section-rightslot label,
+.collegiate-section-header .collegiate-section-rightslot span:not([class*="bg-"]) {
+  color: #fde68a !important;
+}
+
+.collegiate-section-header .collegiate-section-rightslot span[class*="bg-slate-100"],
+.collegiate-section-header .collegiate-section-rightslot span[class*="bg-white"] {
+  background-color: #ffffff !important;
+  color: #002147 !important;
+  border-color: #bfdbfe !important;
+}
+
+.collegiate-section-header .collegiate-section-rightslot label svg,
+.collegiate-section-header .collegiate-section-rightslot span:not([class*="bg-"]) svg {
+  color: #fcd34d !important;
+}
+
+/* ============================================================================
+   UNIFIED PORTAL SUB-CARDS (Mandatory Disclosures, Admissions, Placements, etc.)
+   Excludes custom palettes: Bharat tricolor (#vision-2047), amber/emerald callouts, preserve-color
+   ============================================================================ */
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]):has(> div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child h4),
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]):has(> h4[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child) {
+  background: linear-gradient(180deg, #f4f8ff 0%, #ebf3fe 100%) !important;
+  border: 2px solid rgba(0, 33, 71, 0.28) !important;
+  border-radius: 1rem !important;
+  padding: 0.75rem 1rem !important;
+  gap: 0.6rem !important;
+  overflow: hidden !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4),
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > h4[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child {
+  margin: -0.75rem -1rem 0.1rem -1rem !important;
+  padding: 0.55rem 1rem !important;
+  background: linear-gradient(90deg, #001733 0%, #002147 58%, #0a3566 100%) !important;
+  border-bottom: 2px solid #fbbf24 !important;
+  color: #ffffff !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) h4,
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > h4[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child {
+  color: #ffffff !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) p {
+  color: rgba(219, 234, 254, 0.92) !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) span:is([class*="w-10"], [class*="w-9"], [class*="w-8"]) {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #fcd34d !important;
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) span:is([class*="w-10"], [class*="w-9"], [class*="w-8"]) svg,
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > h4[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child svg {
+  color: #fcd34d !important;
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) div[class*="bg-slate-100"] {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #bfdbfe !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) span:not([class*="w-10"]):not([class*="w-9"]):not([class*="w-8"]):is([class*="bg-blue-50"], [class*="bg-slate-100"], [class*="bg-white"]) {
+  background-color: #ffffff !important;
+  color: #002147 !important;
+  border-color: #bfdbfe !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) button[class*="bg-[#002147]"]:not(div[class*="bg-slate-100"] button) {
+  background-color: #fbbf24 !important;
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.scroll-mt-52.rounded-2xl.flex-col:not(.preserve-color):not(#vision-2047 *):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"]:is([class*="pb-3"], [class*="pb-2"]):first-child:has(h4) button[class*="bg-[#002147]"]:not(div[class*="bg-slate-100"] button) svg {
+  color: #002147 !important;
+}
+
+/* Direct-heading About, Governance & Academics white sub-cards (Governing Body, AICTE, OBE, Curriculum, etc.) */
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]):is(:has(> :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child), :has(> div[class*="border-b"][class*="pb-"]:first-child :is(h3, h4)), :has(> div:first-child > :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child)) {
+  background: linear-gradient(180deg, #f4f8ff 0%, #ebf3fe 100%) !important;
+  border: 2px solid rgba(0, 33, 71, 0.28) !important;
+  border-radius: 1rem !important;
+  padding: 0.85rem 1.15rem !important;
+  overflow: hidden !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child,
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"][class*="pb-"]:first-child:has(:is(h3, h4)),
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div:first-child > :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child {
+  margin: -0.85rem -1.15rem 0.75rem -1.15rem !important;
+  padding: 0.6rem 1.15rem !important;
+  background: linear-gradient(90deg, #001733 0%, #002147 58%, #0a3566 100%) !important;
+  border-bottom: 2px solid #fbbf24 !important;
+  color: #ffffff !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"][class*="pb-"]:first-child:has(:is(h3, h4)) :is(h3, h4) {
+  color: #ffffff !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child svg,
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"][class*="pb-"]:first-child:has(:is(h3, h4)) :is(h3, h4) svg,
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div:first-child > :is(h3, h4)[class*="border-b"][class*="pb-"]:first-child svg {
+  color: #fcd34d !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"][class*="pb-"]:first-child:has(:is(h3, h4)) button:not(div[class*="bg-slate-100"] button) {
+  background-color: #fbbf24 !important;
+  color: #002147 !important;
+  border-color: #f59e0b !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.bg-white:is(.rounded-2xl, .rounded-3xl, [class*="rounded-[2rem]"]):not(.preserve-color):not(#vision-2047 *):not([class*="fixed"]):not([class*="max-w-"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="from-[#FF9933]"]) > div[class*="border-b"][class*="pb-"]:first-child:has(:is(h3, h4)) button:not(div[class*="bg-slate-100"] button) svg {
+  color: #002147 !important;
+}
+
+/* Flush attachment when a table sits immediately below a card banner header */
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:not(:has(> .overflow-x-auto:only-child)) > div.overflow-x-auto:not(:first-child):has(> table),
+main:not(:has(.no-public-table-theme)) .collegiate-section-card.collegiate-section-flush .collegiate-section-body-flush > div.overflow-hidden,
+main:not(:has(.no-public-table-theme)) .collegiate-section-card.collegiate-section-flush .collegiate-section-body-flush > div.overflow-x-auto {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+main:not(:has(.no-public-table-theme)) div.overflow-hidden:not(:has(> .overflow-x-auto:only-child)) > div.overflow-x-auto:not(:first-child):has(> table) {
+  border-top: 2px solid #60a5fa !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color):not(.preserve-color *) {
+  border-collapse: collapse !important;
+  background-color: #eff6ff !important;
+}
+
+/* Step 2: Medium Sky-Blue Table Column Headers with Bold Navy Text */
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead,
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead tr {
+  background-color: #bfdbfe !important;
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead tr {
+  border-bottom: 2px solid #60a5fa !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead tr:not(:last-child) {
+  border-bottom: 1px solid #93c5fd !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead tr:nth-child(2) {
+  background-color: #dbeafe !important;
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th {
+  background-color: transparent !important;
+  color: #002147 !important;
+  border-right: 1px solid #93c5fd !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th[class*="bg-[#001733]"],
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th[class*="bg-blue-100"] {
+  background-color: #93c5fd !important;
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th:last-child {
+  border-right: none !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th button {
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th button:hover {
+  color: #1d4ed8 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) thead th svg {
+  color: #002147 !important;
+}
+
+/* Step 3: Alternating Soft Ice-Blue Zebra Rows (Zero White Rows) */
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody tr {
+  border-top: none !important;
+  border-bottom: 1px solid #bfdbfe !important;
+  transition: background-color 150ms ease !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody tr:nth-child(odd) {
+  background-color: #eff6ff !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody tr:nth-child(even) {
+  background-color: #e0edff !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody tr:hover {
+  background-color: rgba(254, 243, 199, 0.85) !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+/* Visible Cell Grid Lines & Anchor Index Column */
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody td {
+  background-color: transparent !important;
+  border-right: 1px solid #bfdbfe !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody td:first-child {
+  background-color: rgba(0, 33, 71, 0.05) !important;
+  color: #002147 !important;
+}
+
+main:not(:has(.no-public-table-theme)) table:not(.preserve-color) tbody td:last-child {
+  border-right: none !important;
+}

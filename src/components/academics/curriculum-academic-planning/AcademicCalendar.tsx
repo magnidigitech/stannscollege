@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, FileText, Download, CheckCircle, Clock } from "lucide-react";
 import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
+import { PageBannerHeading } from "@/components/ui/CollegiateHeadings";
 import academicsData from "../academics-data.json";
 
 interface AcademicCalendarProps {
@@ -36,15 +37,12 @@ export function AcademicCalendar({ data }: AcademicCalendarProps = {}) {
   return (
     <div className="flex flex-col gap-8 animate-fadeIn">
       {/* Header */}
-      <div>
-        <span className="text-xs font-bold tracking-[0.2em] uppercase text-slate-400 flex items-center gap-2 mb-2">
-          <Calendar className="h-4 w-4 text-[#002147]" /> Academic Regulations &amp; Resources
-        </span>
-        <h2 className="font-outfit text-2xl sm:text-3xl font-black tracking-tight text-[#002147]">
-          Academic Calendar
-        </h2>
-        <div className="h-1 w-20 bg-[#002147] rounded-full mt-4"></div>
-      </div>
+      <PageBannerHeading
+        eyebrow="Academic Regulations & Resources"
+        icon={<Calendar className="h-4 w-4" />}
+        title="Academic Calendar"
+        subtitle="ANU Prescribed Schedule & Annual Institutional Plan (AIP)"
+      />
 
       {/* Table 1: Undergraduate (UG) Programmes */}
       <div className="bg-white border border-slate-200/60 rounded-3xl shadow-sm overflow-hidden">

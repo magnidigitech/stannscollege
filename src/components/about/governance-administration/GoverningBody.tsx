@@ -73,29 +73,27 @@ export function GoverningBody() {
         </div>
 
         {/* Visionary Leadership */}
-        <div className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <h4 className="font-outfit text-lg font-black text-slate-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-indigo-600" /> Visionary Governing Structure
-            </h4>
-            <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
-              To guarantee focused administrative efficiency, operations follow structured administrative tiers:
-            </p>
-            <ul className="flex flex-col gap-2.5 text-sm text-slate-600 font-normal">
-              <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
-                <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
-                <span><strong className="text-slate-800">Apex Body</strong> - Overarching legal framework & overarching values.</span>
-              </li>
-              <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
-                <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
-                <span><strong className="text-slate-800">Primary Operating Authority</strong> - Budget approvals & statutory compliance.</span>
-              </li>
-              <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
-                <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
-                <span><strong className="text-slate-800">Institutional Management</strong> - Academic administration & student development.</span>
-              </li>
-            </ul>
-          </div>
+        <div className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col">
+          <h4 className="font-outfit text-lg font-black text-slate-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-indigo-600" /> Visionary Governing Structure
+          </h4>
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
+            To guarantee focused administrative efficiency, operations follow structured administrative tiers:
+          </p>
+          <ul className="flex flex-col gap-2.5 text-sm text-slate-600 font-normal">
+            <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
+              <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+              <span><strong className="text-slate-800">Apex Body</strong> - Overarching legal framework & overarching values.</span>
+            </li>
+            <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
+              <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+              <span><strong className="text-slate-800">Primary Operating Authority</strong> - Budget approvals & statutory compliance.</span>
+            </li>
+            <li className="flex items-start gap-2 border-b border-slate-50 pb-1.5">
+              <CheckCircle className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+              <span><strong className="text-slate-800">Institutional Management</strong> - Academic administration & student development.</span>
+            </li>
+          </ul>
         </div>
       </div>
 

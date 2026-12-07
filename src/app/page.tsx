@@ -59,6 +59,7 @@ import {
   getEventLifecycle,
   getEventDocuments,
   getEventTimestamp,
+  formatEventCalendarBadge,
   fallbackEventsHistory,
   EventDocument,
 } from "@/lib/events";
@@ -388,6 +389,52 @@ const socialMediaButtons = [
   },
 ];
 
+// Right Notch & Mobile Quick-Access Resource Shortcuts
+const rightShortcutButtons = [
+  {
+    id: "programs" as const,
+    name: "Programs",
+    bg: "bg-[#002147] hover:bg-[#003366]",
+    icon: <GraduationCap className="h-4 w-4" />,
+    title: "Academic Programmes (UG & PG)",
+  },
+  {
+    id: "newsletters" as const,
+    name: "Newsletters",
+    bg: "bg-[#059669] hover:bg-[#047857]",
+    icon: <Newspaper className="h-4 w-4" />,
+    title: "Monthly Newsletters",
+  },
+  {
+    id: "magazines" as const,
+    name: "Magazines",
+    bg: "bg-[#4338ca] hover:bg-[#3730a3]",
+    icon: <BookOpen className="h-4 w-4" />,
+    title: "College Annual Magazines",
+  },
+  {
+    id: "handbook" as const,
+    name: "Student Handbook",
+    bg: "bg-[#d97706] hover:bg-[#b45309]",
+    icon: <ShieldCheck className="h-4 w-4" />,
+    title: "Yearly Student Handbook",
+  },
+  {
+    id: "brochures" as const,
+    name: "Brochures",
+    bg: "bg-[#7c3aed] hover:bg-[#6d28d9]",
+    icon: <FileSpreadsheet className="h-4 w-4" />,
+    title: "College & Program Brochures",
+  },
+  {
+    id: "prospectus" as const,
+    name: "Prospectus",
+    bg: "bg-[#0284c7] hover:bg-[#0369a1]",
+    icon: <Compass className="h-4 w-4" />,
+    title: "Official Admissions Prospectus",
+  },
+];
+
 // Default Events & Activities (Matching Image 1)
 const defaultEventsList = [
   {
@@ -603,6 +650,8 @@ export default function HomePage() {
   // Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0);
   const [heroSlides, setHeroSlides] = useState<any[]>(defaultSlides);
+  const [mobileSocialOpen, setMobileSocialOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
 
   // Dynamic Sanity Data States
   const [magazines, setMagazines] = useState<MagazineItem[]>([]);
@@ -910,20 +959,19 @@ export default function HomePage() {
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   };
 
-  // Dynamically calculate hero banner height so it fills the screen down to the screen edge
+  // Dynamically calculate hero banner height on tablet/desktop (mobile fits image natively with zero empty gap)
   const sectionRef = useRef<HTMLElement>(null);
   const [bannerHeight, setBannerHeight] = useState<string>("calc(100vh - 220px)");
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(false);
 
   useEffect(() => {
     const updateBannerHeight = () => {
-      if (sectionRef.current) {
+      const desktop = window.innerWidth >= 640;
+      setIsDesktopViewport(desktop);
+      if (desktop && sectionRef.current) {
         const rect = sectionRef.current.getBoundingClientRect();
         const sectionTop = rect.top + window.scrollY;
-        const isMobile = window.innerWidth < 640;
-        // On mobile, keep banner at a balanced proportion (65vh max) so notices below are quickly reachable
-        const availableHeight = isMobile
-          ? Math.min(Math.round(window.innerHeight * 0.65), Math.max(300, window.innerHeight - sectionTop))
-          : Math.max(340, window.innerHeight - sectionTop);
+        const availableHeight = Math.max(340, window.innerHeight - sectionTop);
         setBannerHeight(`${availableHeight}px`);
       }
     };
@@ -1016,40 +1064,33 @@ export default function HomePage() {
           ---------------------------------------------------- */}
       <section
         ref={sectionRef}
-        style={{ height: bannerHeight }}
-        className="relative w-full min-h-[340px] bg-slate-950 overflow-hidden select-none transition-colors duration-300"
+        style={isDesktopViewport ? { height: bannerHeight } : undefined}
+        className="relative w-full h-auto sm:min-h-[340px] bg-slate-950 overflow-hidden select-none transition-colors duration-300"
       >
-          <div className="relative w-full h-full">
+          <div className="relative w-full sm:h-full">
             {heroSlides.map((slide, index) => {
               const isActive = index === currentSlide;
               const slideImg = (
-                <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
-                  {/* Ambient Blurred Backdrop (Mobile only: smoothly fills side margins without black bars) */}
-                  <img
-                    src={slide.imageUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-125 select-none pointer-events-none sm:hidden"
-                  />
-                  <div className="absolute inset-0 bg-slate-950/30 pointer-events-none sm:hidden" />
-
-                  {/* Foreground banner image: 100% uncropped with object-contain on mobile, edge-to-edge on desktop */}
+                <div className="relative w-full sm:h-full overflow-hidden flex items-center justify-center">
+                  {/* Foreground banner image: native aspect ratio on mobile (zero empty space), full-cover on desktop */}
                   <img
                     src={slide.imageUrl}
                     alt={slide.title || `St. Ann's College Banner ${index + 1}`}
-                    className="relative z-10 w-full h-full object-contain object-center sm:object-cover sm:object-top select-none drop-shadow-md"
+                    className="relative z-10 w-full h-auto block sm:h-full object-contain sm:object-cover sm:object-top select-none drop-shadow-md"
                   />
                 </div>
               );
               return (
                 <div
                   key={slide._id || index}
-                  className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                    isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                  }`}
+                  className={`${
+                    isActive
+                      ? "relative opacity-100 z-10"
+                      : "absolute inset-0 opacity-0 z-0 pointer-events-none"
+                  } w-full sm:absolute sm:inset-0 sm:h-full transition-opacity duration-1000 ease-in-out`}
                 >
                   {slide.linkUrl || slide.cta1Link ? (
-                    <Link href={slide.linkUrl || slide.cta1Link} className="block w-full h-full">
+                    <Link href={slide.linkUrl || slide.cta1Link} className="block w-full sm:h-full">
                       {slideImg}
                     </Link>
                   ) : (
@@ -1080,17 +1121,17 @@ export default function HomePage() {
             </>
           )}
 
-          {/* Floating Quick Jump: Notice Board & Events (Bottom-Right on Mobile, Top-Right on Desktop) */}
-          <div className="absolute bottom-3 right-3 sm:bottom-auto sm:top-5 sm:right-6 z-30 pointer-events-auto">
+          {/* Floating Quick Jump: Notice Board & Events (Desktop/Tablet only) */}
+          <div className="hidden sm:block absolute top-5 right-6 z-30 pointer-events-auto">
             <button
               type="button"
               onClick={() => scrollToSection("campus-highlights", "ring-amber-400/80")}
-              className="flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-[11px] sm:text-sm border-2 border-white/95 transition-all active:scale-95 cursor-pointer animate-notice-pulse-high hover:scale-105 select-none"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-sm border-2 border-white/95 transition-all active:scale-95 cursor-pointer animate-notice-pulse-high hover:scale-105 select-none"
               title="Jump to Notice Board & Upcoming Events"
             >
-              <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-950 fill-amber-200 shrink-0" />
+              <Bell className="w-4 h-4 text-slate-950 fill-amber-200 shrink-0" />
               <span className="tracking-wide uppercase font-outfit whitespace-nowrap">Notice Board &amp; Events</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-950 shrink-0 hidden sm:inline" />
+              <ArrowRight className="w-3.5 h-3.5 text-slate-950 shrink-0" />
             </button>
           </div>
         </section>
@@ -1138,7 +1179,7 @@ export default function HomePage() {
                   onMouseLeave={() => setIsEventPaused(false)}
                   onTouchStart={() => setIsEventPaused(true)}
                   onTouchEnd={() => setIsEventPaused(false)}
-                  className="flex-1 divide-y divide-slate-100 overflow-y-auto max-h-[460px] p-2 bg-white select-text no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                  className="flex-1 divide-y divide-slate-100 overflow-y-auto max-h-[260px] sm:max-h-[460px] p-2 bg-white select-text no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                   style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 >
                   {displayEvents.map((item, idx) => {
@@ -1147,6 +1188,7 @@ export default function HomePage() {
                       idx > 0 &&
                       !isUpcoming &&
                       getEventLifecycle(displayEvents[idx - 1]).status === "upcoming";
+                    const calDate = formatEventCalendarBadge(item);
 
                     return (
                       <React.Fragment key={item._id || idx}>
@@ -1167,25 +1209,47 @@ export default function HomePage() {
                           </div>
                         )}
                         <div
-                          className={`py-2.5 px-3 flex items-start gap-2.5 transition-colors group/item ${
+                          className={`py-2.5 px-2.5 sm:px-3 flex items-start gap-3 transition-colors group/item ${
                             isUpcoming ? "hover:bg-emerald-50/30" : "hover:bg-indigo-50/40"
                           }`}
                         >
-                          <div className="shrink-0 flex items-center justify-center min-w-[22px]">
-                            {isUpcoming ? (
-                              <UpcomingBadge />
-                            ) : (
-                              <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 mt-0.5 shrink-0" />
-                            )}
-                          </div>
-                          <Mail className="h-4 w-4 text-slate-700 shrink-0 stroke-[1.75] mt-0.5 group-hover/item:text-[#002147] transition-colors" />
+                          {/* Two-Tone Calendar Date Tile on Left */}
+                          {calDate ? (
+                            <div className="w-[66px] sm:w-[72px] shrink-0 rounded-md overflow-hidden shadow-xs border border-[#002147]/20 flex flex-col text-center select-none mt-0.5">
+                              <div className="bg-[#002147] text-white text-[11px] font-extrabold py-0.5 px-1 leading-tight">
+                                {calDate.day}
+                              </div>
+                              <div className="bg-[#0099d8] text-white py-1 px-1 flex flex-col items-center justify-center leading-tight">
+                                <span className="text-[10px] font-bold truncate max-w-full">
+                                  {calDate.month}
+                                </span>
+                                <span className="text-[10px] font-extrabold opacity-95">
+                                  {calDate.year}
+                                </span>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="w-[66px] sm:w-[72px] shrink-0 rounded-md overflow-hidden shadow-xs border border-[#002147]/20 flex flex-col text-center select-none mt-0.5">
+                              <div className="bg-[#002147] text-white py-1 flex items-center justify-center">
+                                <Calendar className="h-3.5 w-3.5 text-amber-300" />
+                              </div>
+                              <div className="bg-[#0099d8] text-white text-[9.5px] font-bold py-1 px-1 leading-tight">
+                                Event
+                              </div>
+                            </div>
+                          )}
 
                           <div className="flex-1 min-w-0">
+                            {isUpcoming && (
+                              <div className="mb-1">
+                                <UpcomingBadge />
+                              </div>
+                            )}
                             <div className="text-xs sm:text-[13px] font-medium text-slate-800 leading-snug">
                               <span className="font-semibold text-slate-900 group-hover/item:text-[#002147] transition-colors">
                                 {item.title}
                               </span>
-                              {item.date && (
+                              {!calDate && item.date && (
                                 <span className="text-slate-600 font-normal"> ({item.date})</span>
                               )}
                               {" "}
@@ -1218,7 +1282,7 @@ export default function HomePage() {
                 </div>
               ) : (
                 /* Coming Soon State */
-                <div className="flex-1 flex flex-col items-center justify-center p-8 sm:p-10 text-center bg-slate-50/40 min-h-[340px]">
+                <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-slate-50/40 min-h-[220px] sm:min-h-[340px]">
                   <div className="h-16 w-16 rounded-3xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-4 shadow-sm">
                     <Calendar className="h-7 w-7 text-indigo-600 animate-pulse" />
                   </div>
@@ -1342,7 +1406,7 @@ export default function HomePage() {
                   onMouseLeave={() => setIsNoticePaused(false)}
                   onTouchStart={() => setIsNoticePaused(true)}
                   onTouchEnd={() => setIsNoticePaused(false)}
-                  className="flex-1 divide-y divide-slate-100 overflow-y-auto max-h-[460px] p-2 bg-white select-text no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                  className="flex-1 divide-y divide-slate-100 overflow-y-auto max-h-[260px] sm:max-h-[460px] p-2 bg-white select-text no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                   style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 >
                   {displayNotices.map((item, idx) => {
@@ -1407,7 +1471,7 @@ export default function HomePage() {
                 </div>
               ) : (
                 /* Coming Soon State */
-                <div className="flex-1 flex flex-col items-center justify-center p-8 sm:p-10 text-center bg-slate-50/40 min-h-[340px]">
+                <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-slate-50/40 min-h-[220px] sm:min-h-[340px]">
                   <div className="h-16 w-16 rounded-3xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-4 shadow-sm">
                     <Bell className="h-7 w-7 text-rose-600 animate-pulse" />
                   </div>
@@ -1520,7 +1584,7 @@ export default function HomePage() {
         </section>
       {/* ----------------------------------------------------
           FIXED LEFT NOTCH BUTTONS: Social Media Channels
-          (Fixed at middle of screen on desktop, hidden on mobile to prevent blocking content)
+          (Desktop only — mobile & tablet render social icons cleanly inside the top navigation bar)
           ---------------------------------------------------- */}
       <aside
         aria-label="Social Media Channels"
@@ -1544,63 +1608,70 @@ export default function HomePage() {
       </aside>
 
       {/* ----------------------------------------------------
+          MOBILE BOTTOM-RIGHT FLOATING SOCIAL MEDIA FAB (Option A)
+          ---------------------------------------------------- */}
+      <div className="lg:hidden fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 select-none">
+        {mobileSocialOpen && (
+          <div className="flex flex-col items-end gap-2 mb-1 animate-fadeIn">
+            {socialMediaButtons.map((btn) => (
+              <a
+                key={btn.name}
+                href={btn.url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileSocialOpen(false)}
+                className={`flex items-center gap-2 px-3 py-2 rounded-full ${btn.bg} text-white shadow-xl border border-white/25 text-xs font-bold active:scale-95 transition-transform`}
+              >
+                <span>{btn.name}</span>
+                <span className="flex items-center justify-center h-4 w-4 shrink-0">
+                  {btn.icon}
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setMobileSocialOpen((prev) => !prev);
+            setMobileResourcesOpen(false);
+          }}
+          aria-label={mobileSocialOpen ? "Close Social Channels" : "Follow Us on Social Media"}
+          className={`relative flex items-center justify-center h-11 w-11 rounded-full shadow-2xl border-2 transition-all active:scale-95 cursor-pointer ${
+            mobileSocialOpen
+              ? "bg-amber-400 text-[#002147] border-white"
+              : "bg-gradient-to-br from-[#001733] via-[#002147] to-[#0a3d78] text-amber-300 border-amber-400/90 hover:scale-105"
+          }`}
+        >
+          {mobileSocialOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <>
+              <svg className="h-5 w-5 text-amber-300 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 10h.01" />
+                <path d="M12 10h.01" />
+                <path d="M16 10h.01" />
+              </svg>
+              <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-[#002147]" />
+              </span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* ----------------------------------------------------
           FIXED RIGHT NOTCH BUTTONS: Programs, Newsletters, Magazines, Student Handbook, Brochures, Prospectus
-          (Matches left-side layout: desktop only, hidden on mobile to prevent blocking content)
+          (Desktop only — mobile opens these via the bottom-left quick-resources FAB)
           ---------------------------------------------------- */}
       <aside
         aria-label="Academic & Publication Shortcuts"
         className="hidden lg:flex fixed right-0 top-[60%] -translate-y-1/2 z-30 flex-col gap-1.5 select-none items-end"
       >
-        {[
-          {
-            id: "programs" as const,
-            name: "Programs",
-            bg: "bg-[#002147] hover:bg-[#003366]",
-            activeBg: "bg-[#002147]",
-            icon: <GraduationCap className="h-4 w-4" />,
-            title: "Academic Programmes (UG & PG)",
-          },
-          {
-            id: "newsletters" as const,
-            name: "Newsletters",
-            bg: "bg-[#059669] hover:bg-[#047857]",
-            activeBg: "bg-[#059669]",
-            icon: <Newspaper className="h-4 w-4" />,
-            title: "Monthly Newsletters",
-          },
-          {
-            id: "magazines" as const,
-            name: "Magazines",
-            bg: "bg-[#4338ca] hover:bg-[#3730a3]",
-            activeBg: "bg-[#4338ca]",
-            icon: <BookOpen className="h-4 w-4" />,
-            title: "College Annual Magazines",
-          },
-          {
-            id: "handbook" as const,
-            name: "Student Handbook",
-            bg: "bg-[#d97706] hover:bg-[#b45309]",
-            activeBg: "bg-[#d97706]",
-            icon: <ShieldCheck className="h-4 w-4" />,
-            title: "Yearly Student Handbook",
-          },
-          {
-            id: "brochures" as const,
-            name: "Brochures",
-            bg: "bg-[#7c3aed] hover:bg-[#6d28d9]",
-            activeBg: "bg-[#7c3aed]",
-            icon: <FileSpreadsheet className="h-4 w-4" />,
-            title: "College & Program Brochures",
-          },
-          {
-            id: "prospectus" as const,
-            name: "Prospectus",
-            bg: "bg-[#0284c7] hover:bg-[#0369a1]",
-            activeBg: "bg-[#0284c7]",
-            icon: <Compass className="h-4 w-4" />,
-            title: "Official Admissions Prospectus",
-          },
-        ].map((btn) => (
+        {rightShortcutButtons.map((btn) => (
           <button
             key={btn.id}
             type="button"
@@ -1615,6 +1686,53 @@ export default function HomePage() {
           </button>
         ))}
       </aside>
+
+      {/* ----------------------------------------------------
+          MOBILE BOTTOM-LEFT FLOATING QUICK-RESOURCES FAB (Option A)
+          ---------------------------------------------------- */}
+      <div className="lg:hidden fixed bottom-4 left-4 z-40 flex flex-col items-start gap-2 select-none">
+        {mobileResourcesOpen && (
+          <div className="flex flex-col items-start gap-2 mb-1 animate-fadeIn">
+            {rightShortcutButtons.map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => {
+                  setMobileResourcesOpen(false);
+                  setActiveRightDrawer(btn.id);
+                }}
+                className={`flex items-center gap-2 px-3 py-2 rounded-full ${btn.bg} text-white shadow-xl border border-white/25 text-xs font-bold active:scale-95 transition-transform cursor-pointer`}
+              >
+                <span className="flex items-center justify-center h-4 w-4 shrink-0">
+                  {btn.icon}
+                </span>
+                <span>{btn.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setMobileResourcesOpen((prev) => !prev);
+            setMobileSocialOpen(false);
+          }}
+          aria-label={mobileResourcesOpen ? "Close Quick Resources" : "Open Programs & Publications"}
+          title="Programs, Newsletters, Magazines, Handbook & Prospectus"
+          className={`flex items-center justify-center h-11 w-11 rounded-full shadow-2xl border-2 transition-all active:scale-95 cursor-pointer ${
+            mobileResourcesOpen
+              ? "bg-amber-400 text-[#002147] border-white"
+              : "bg-gradient-to-br from-[#001733] via-[#002147] to-[#0a3d78] text-amber-300 border-amber-400/90 hover:scale-105"
+          }`}
+        >
+          {mobileResourcesOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <BookOpen className="h-5 w-5 text-amber-300" />
+          )}
+        </button>
+      </div>
 
       {/* ----------------------------------------------------
           MODAL VIEWER FOR PROGRAMS, NEWSLETTERS, MAGAZINES, STUDENT HANDBOOK, BROCHURES & PROSPECTUS

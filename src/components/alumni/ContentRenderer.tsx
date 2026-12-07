@@ -2,6 +2,7 @@ import React from "react";
 import { staticAlumniSections } from "./staticData";
 import { UserPlus, Heart, Users, Book, Award, Newspaper, LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { PageBannerHeading, SectionHeadingBar } from "@/components/ui/CollegiateHeadings";
 
 const iconMap: Record<string, LucideIcon> = {
   UserPlus,
@@ -80,30 +81,27 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex items-center gap-4 mb-4 border-b border-slate-100 pb-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-outfit font-black text-[#002147] tracking-tight">
-            {data.title}
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full mt-4" />
-        </div>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageBannerHeading
+        eyebrow="Alumni Association"
+        icon={<Users className="h-4 w-4" />}
+        title={data.title}
+      />
 
       {data.quickLinks && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-2">
           {data.quickLinks.map((link, idx) => {
             const Icon = link.icon ? iconMap[link.icon] : Award;
             return (
               <Link
                 key={idx}
                 href={link.slug.startsWith('/') ? link.slug : `/alumni/${link.slug}`}
-                className="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md hover:border-emerald-200 transition-all group"
+                className="flex items-center gap-3 p-3.5 bg-blue-50/55 border border-[#002147]/20 rounded-2xl shadow-xs hover:shadow-md hover:border-[#002147]/45 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                  <Icon className="h-5 w-5" />
+                <div className="w-9 h-9 rounded-xl bg-[#002147] flex items-center justify-center text-amber-300 group-hover:bg-amber-400 group-hover:text-[#002147] transition-colors shrink-0">
+                  <Icon className="h-4.5 w-4.5" />
                 </div>
-                <span className="text-sm font-bold text-slate-700 group-hover:text-[#002147]">{link.text}</span>
+                <span className="text-sm font-bold text-[#002147]">{link.text}</span>
               </Link>
             );
           })}
@@ -193,9 +191,7 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
           if (text.startsWith('__') && text.endsWith('__')) {
             const hText = text.slice(2, -2);
             return (
-              <h3 key={idx} className="text-xl md:text-2xl font-outfit font-bold text-slate-800 mt-8 mb-4 tracking-tight flex items-center gap-3">
-                {hText}
-              </h3>
+              <SectionHeadingBar key={idx} title={hText} as="h3" className="mt-5 mb-3 not-prose" />
             );
           }
 

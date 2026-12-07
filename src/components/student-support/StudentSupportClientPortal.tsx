@@ -572,8 +572,8 @@ export default function StudentSupportClientPortal({
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       <div className="flex flex-col font-sans select-none animate-fadeIn w-full">
         {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-        <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
+        <div className="max-w-[1600px] mx-auto pt-3 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             
             {/* Left: Navigation Sidebar */}
             <aside className="lg:col-span-3">
@@ -587,7 +587,7 @@ export default function StudentSupportClientPortal({
             </aside>
 
             {/* Right: Data Elements / Sections */}
-            <main className="lg:col-span-9 flex flex-col gap-10 mb-16">
+            <main className="lg:col-span-9 flex flex-col gap-5 sm:gap-6 mb-10">
               <div className="flex flex-col gap-4">
 
                 {/* Sub-text Box */}
@@ -607,12 +607,12 @@ export default function StudentSupportClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-welfare-services"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Full-Width Section Header Banner */}
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -635,7 +635,7 @@ export default function StudentSupportClientPortal({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* A.1 Anti-Ragging Committee */}
                     {(() => {
@@ -1281,12 +1281,12 @@ export default function StudentSupportClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-sports-games"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Full-Width Section Header Banner */}
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec2-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec2-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1309,7 +1309,7 @@ export default function StudentSupportClientPortal({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       {(portal?.sportsAndGames?.pillars || STUDENT_SUPPORT_DATA.sportsAndGames.pillars).map((item: any, idx: number) => {
                         const isAlt = idx % 2 === 1;
@@ -1386,12 +1386,12 @@ export default function StudentSupportClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-extension-outreach"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Full-Width Section Header Banner */}
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec3-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec3-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1414,7 +1414,7 @@ export default function StudentSupportClientPortal({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       {(portal?.extensionOutreach?.wings || STUDENT_SUPPORT_DATA.extensionOutreach.wings).map((item: any, idx: number) => {
                         const isAlt = idx % 2 === 1;
@@ -1491,12 +1491,12 @@ export default function StudentSupportClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-capacity-building"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Full-Width Section Header Banner */}
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec4-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec4-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1536,7 +1536,7 @@ export default function StudentSupportClientPortal({
                     </button>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-6 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     <div
                       id="sec-workshops"
                       className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-5 bg-white"
@@ -1562,12 +1562,12 @@ export default function StudentSupportClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-student-achievements"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Full-Width Section Header Banner */}
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec5-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec5-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1607,7 +1607,7 @@ export default function StudentSupportClientPortal({
                     </button>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-6 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     <div
                       id="sec-laurels"
                       className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-5 bg-white"

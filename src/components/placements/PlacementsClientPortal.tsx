@@ -712,8 +712,8 @@ export default function PlacementsClientPortal({
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       <div className="flex flex-col font-sans select-none animate-fadeIn w-full">
         {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-        <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
+        <div className="max-w-[1600px] mx-auto pt-3 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             
             {/* Left: About / Placements Navigation Sidebar */}
             <aside className="lg:col-span-3">
@@ -727,7 +727,7 @@ export default function PlacementsClientPortal({
             </aside>
 
             {/* Right: Data Elements / Sections */}
-            <main className="lg:col-span-9 flex flex-col gap-10 mb-16">
+            <main className="lg:col-span-9 flex flex-col gap-5 sm:gap-6 mb-10">
               <div className="flex flex-col gap-4">
 
                 {/* Sub-text Box */}
@@ -747,7 +747,7 @@ export default function PlacementsClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-tp-cell"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
@@ -784,7 +784,7 @@ export default function PlacementsClientPortal({
                     </button>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 1.a About the Training & Placement Cell (White Card) */}
                     <div
@@ -1701,7 +1701,7 @@ export default function PlacementsClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-industry-linkages"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
@@ -1738,7 +1738,7 @@ export default function PlacementsClientPortal({
                     </button>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 2.a Industry & Professional Engagement (White Card) */}
                     <div
@@ -2000,7 +2000,7 @@ export default function PlacementsClientPortal({
                 {/* ============================================================ */}
                 <section
                   id="sec-global-outreach"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
@@ -2038,7 +2038,7 @@ export default function PlacementsClientPortal({
                     </button>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 3.a International Collaborations & Global Engagement (White Card) */}
                     <div

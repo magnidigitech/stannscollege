@@ -30,40 +30,52 @@ export function TopLogoBar() {
         {/* Left: Official College Logo & Institutional Typography */}
         <Link
           href="/"
-          className="flex items-center gap-2 sm:gap-3.5 group shrink min-w-0 py-0.5 text-left"
+          className="flex items-center gap-2 sm:gap-3.5 group flex-1 min-w-0 py-0.5 text-left"
         >
           <img
             src="/images/Crest_Logo.png?v=full_v5"
             alt="St. Ann's College Crest Logo"
-            className="h-[42px] xs:h-[48px] sm:h-[64px] md:h-[82px] w-auto object-contain select-none hover:scale-105 transition-all duration-300 drop-shadow-xs shrink-0 py-0"
+            className="h-[38px] xs:h-[44px] sm:h-[64px] md:h-[82px] w-auto object-contain select-none hover:scale-105 transition-all duration-300 drop-shadow-xs shrink-0 py-0"
           />
 
-          {/* Institutional Typography (Strictly 4 crisp lines on all screens without wrapping) */}
-          <div className="flex flex-col justify-center select-none py-0 min-w-0">
-            <h1 className="font-black text-[10px] xs:text-[12px] sm:text-[16px] md:text-[22px] tracking-tight leading-none uppercase select-none text-[#800000] font-outfit whitespace-nowrap">
+          {/* Institutional Typography (Crisp non-overlapping lines on mobile, single-line on sm+) */}
+          <div className="flex flex-col justify-center select-none py-0 min-w-0 flex-1">
+            <h1 className="font-black text-[11px] xs:text-[12.5px] sm:text-[16px] md:text-[22px] tracking-tight leading-tight uppercase select-none text-[#800000] font-outfit sm:whitespace-nowrap">
               ST. ANN’S COLLEGE FOR WOMEN
             </h1>
 
-            <span className="font-bold text-[7.5px] xs:text-[9px] sm:text-[11px] md:text-[12px] tracking-normal leading-tight mt-0.5 text-blue-900 whitespace-nowrap">
+            <span className="font-bold text-[8px] xs:text-[9px] sm:text-[11px] md:text-[12px] tracking-normal leading-tight mt-0.5 text-blue-900 sm:whitespace-nowrap">
               Run by The Society of St Anne
             </span>
-            <span className="font-semibold text-[7px] xs:text-[8px] sm:text-[10px] md:text-[11px] tracking-normal leading-tight mt-0.5 text-slate-700 whitespace-nowrap">
-              Affiliated to <span className="sm:hidden">ANU</span><span className="hidden sm:inline">Acharya Nagarjuna University</span> • Recognized under 2(f) of UGC Act
+            <span className="font-semibold text-[7.5px] xs:text-[8.5px] sm:text-[10px] md:text-[11px] tracking-normal leading-tight mt-0.5 text-slate-700 sm:whitespace-nowrap">
+              Affiliated to <span className="sm:hidden">ANU</span><span className="hidden sm:inline">Acharya Nagarjuna University</span> • <span className="sm:hidden">UGC 2(f)</span><span className="hidden sm:inline">Recognized under 2(f) of UGC Act</span>
             </span>
-            <span className="font-bold text-[7px] xs:text-[8px] sm:text-[10px] md:text-[11.5px] tracking-tight leading-tight mt-0.5 text-[#800000] whitespace-nowrap">
-              Amaravathi Road, Gorantla, Guntur–522034, AP<span className="hidden sm:inline">, India.</span>
+            <span className="font-bold text-[7.5px] xs:text-[8.5px] sm:text-[10px] md:text-[11.5px] tracking-tight leading-tight mt-0.5 text-[#800000] sm:whitespace-nowrap">
+              Gorantla, Guntur–522034, AP<span className="hidden sm:inline">, India.</span>
             </span>
           </div>
         </Link>
 
-        {/* Right: Accreditations (29+ Years, NAAC, AICTE) & Apply Now CTA Button */}
-        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0 py-0.5">
-          {/* Mobile Badge: NAAC 'A' */}
-          <div className="flex md:hidden items-center shrink-0">
+        {/* Right: Accreditations (Stacked above Apply Now on mobile, inline on desktop) */}
+        <div className="flex flex-col md:flex-row items-end md:items-center gap-1 md:gap-3.5 shrink-0 py-0.5">
+          {/* Mobile Mini Accreditations Row above Apply Now */}
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
+            <img
+              src="/images/29years--logo.png?v=full_v5"
+              alt="29+ Years of Excellence"
+              className="h-[22px] xs:h-[25px] w-auto object-contain select-none shrink-0"
+            />
+            <div className="h-3.5 w-px bg-slate-200 shrink-0" />
             <img
               src="/images/naac_logo_clean.png?v=full_v5"
               alt="NAAC 'A' Grade"
-              className="h-[34px] xs:h-[38px] w-auto object-contain select-none shrink-0"
+              className="h-[21px] xs:h-[24px] w-auto object-contain select-none shrink-0"
+            />
+            <div className="h-3.5 w-px bg-slate-200 shrink-0" />
+            <img
+              src="/images/AICTE_Logo.png?v=full_v5"
+              alt="AICTE Approved"
+              className="h-[21px] xs:h-[24px] w-auto object-contain select-none shrink-0"
             />
           </div>
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { staticResearchSections } from "./staticData";
 import { getResearchSection } from "@/lib/sanity";
 import { Download, FileText, X } from "lucide-react";
+import { PageBannerHeading, SectionHeadingBar } from "@/components/ui/CollegiateHeadings";
 
 // PDF Fullscreen Preview Modal
 const PdfModal = ({ url, title, onClose }: { url: string; title: string; onClose: () => void }) => {
@@ -279,16 +280,13 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
     : defaultMeta.docs;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {/* Header and Title */}
-      <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-outfit font-black text-[#002147] tracking-tight">
-            {title}
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full mt-4" />
-        </div>
-      </div>
+      <PageBannerHeading
+        eyebrow="Research & Innovation"
+        icon={<FileText className="h-4 w-4" />}
+        title={title}
+      />
 
       {/* Render Text Content (headings, lists, paragraphs) */}
       <div className="prose prose-slate max-w-none">
@@ -311,15 +309,13 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
           if (text.startsWith("__") && text.endsWith("__")) {
             const hText = text.slice(2, -2);
             return (
-              <h3 key={idx} className="text-xl md:text-2xl font-outfit font-bold text-slate-800 mt-8 mb-4 tracking-tight flex items-center gap-3">
-                {hText}
-              </h3>
+              <SectionHeadingBar key={idx} title={hText} as="h3" className="mt-5 mb-3 not-prose" />
             );
           }
 
           // Standard paragraph
           return (
-            <p key={idx} className="text-slate-655 leading-relaxed text-[15px] md:text-base mb-4">
+            <p key={idx} className="text-slate-655 leading-relaxed text-[15px] md:text-base mb-3">
               {renderText(text)}
             </p>
           );
@@ -327,20 +323,22 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
       </div>
 
       {/* Documents Repository Section */}
-      <div className="mt-6 pt-6 border-t border-slate-100">
-        <h3 className="text-xl font-outfit font-bold text-slate-800 mb-4 flex items-center gap-2">
-          <FileText className="h-5.5 w-5.5 text-emerald-600" />
-          Documents & Reports
-        </h3>
+      <div className="mt-2 pt-4 border-t border-slate-200/80">
+        <SectionHeadingBar
+          title="Documents & Reports"
+          icon={<FileText className="h-4 w-4" />}
+          as="h3"
+          className="mb-4"
+        />
 
         {docsList.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
             {docsList.map((doc: any, idx: number) => {
               if (!doc.fileUrl) return null;
               return (
                 <div
                   key={idx}
-                  className="bg-slate-50 hover:bg-slate-100/50 border border-slate-150 rounded-3xl p-6 flex flex-col justify-between gap-6 shadow-xs hover:shadow-md transition-all duration-300 relative group overflow-hidden"
+                  className="bg-blue-50/55 hover:bg-blue-50 border-2 border-[#002147]/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition-all duration-300 relative group overflow-hidden"
                 >
                   <div className="flex items-start gap-4">
                     <div className="p-3.5 bg-red-50 text-red-500 rounded-2xl shrink-0 group-hover:scale-110 transition-transform">

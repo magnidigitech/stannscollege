@@ -222,8 +222,8 @@ export default function InfrastructureClientPortal({
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       <div className="flex flex-col font-sans select-none animate-fadeIn w-full">
         {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-        <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
+        <div className="max-w-[1600px] mx-auto pt-4 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             
             {/* Left: Navigation Sidebar (Sticky) */}
             <aside className="lg:col-span-3 h-full">
@@ -237,7 +237,7 @@ export default function InfrastructureClientPortal({
             </aside>
 
             {/* Right: Data Elements / Subpage Content */}
-            <main className="lg:col-span-9 flex flex-col gap-8 mb-16">
+            <main className="lg:col-span-9 flex flex-col gap-4 sm:gap-5 mb-10">
               {/* Sub-text Box at Top */}
               <SubtextBox>
                 <p className="text-slate-800 font-medium leading-relaxed">
@@ -257,12 +257,12 @@ export default function InfrastructureClientPortal({
               <section
                 id="infrastructure-active-section"
                 key={currentSection.id}
-                className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                 style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
               >
                 {/* Full-Width Section Header Banner */}
                 <div
-                  className="text-white px-6 py-3 sm:px-8 sm:py-4 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                  className="text-white px-4 py-2.5 sm:px-6 sm:py-3 w-full flex flex-col justify-center border-b transition-colors duration-200"
                   style={{
                     backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                     borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -287,13 +287,13 @@ export default function InfrastructureClientPortal({
 
                 {/* Section Content Body */}
                 <div
-                  className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200"
+                  className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   {/* Primary Narrative Card */}
                   <div
-                    className="border-2 border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col gap-6"
-                    style={{ backgroundColor: "var(--card-main-bg, #ffffff)" }}
+                    className="border-2 border-[#002147]/20 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
+                    style={{ backgroundColor: "var(--card-main-bg, #f4f8ff)" }}
                   >
                     {currentSection.description && currentSection.description.trim().length > 0 && (
                       <p className="text-slate-700 text-sm sm:text-base font-medium leading-relaxed text-justify whitespace-pre-line">
@@ -838,7 +838,7 @@ export default function InfrastructureClientPortal({
                   {/* Section Photo Gallery Grid (6 Photos + View More) */}
                   {currentSection.images && currentSection.images.length > 0 && (
                     <div
-                      className="border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
+                      className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
                       style={{ backgroundColor: "var(--card-main-bg, #ffffff)" }}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">

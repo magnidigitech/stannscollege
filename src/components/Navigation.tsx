@@ -1976,72 +1976,41 @@ export default function Navigation() {
       {/* MOBILE RESPONSIVE STICKY 3-LINE MENU & UNIFIED DRAWER          */}
       {/* ============================================================== */}
 
-      {/* Mobile Sticky Top Header (Clean 3-Line Menu Header) */}
+      {/* Mobile Sticky Top Header (Home link on left + square hamburger icon on right) */}
       <div
-        className="flex md:hidden items-center justify-between h-11 w-full select-none relative z-40 px-3.5 transition-colors duration-200"
+        className="flex md:hidden items-center justify-between h-10 w-full select-none relative z-40 px-3 gap-2 transition-colors duration-200"
         style={{ backgroundColor: "#000080" }}
       >
-        {/* Left: Brand / Active Section Indicator */}
+        {/* Left: Plain Home Text Link (blends cleanly into the blue strip) */}
         <Link
           href="/"
-          className="flex items-center gap-2 group min-w-0"
+          className={`inline-flex items-center px-1 py-1 font-outfit text-[13px] font-bold tracking-wide whitespace-nowrap transition-colors shrink-0 ${
+            pathname === "/"
+              ? "text-amber-300"
+              : "text-white hover:text-amber-200"
+          }`}
         >
-          <img
-            src="/images/Crest_Logo.png?v=full_v5"
-            alt="St. Ann's Crest"
-            className="h-6 w-auto object-contain shrink-0 drop-shadow-xs"
-          />
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="font-outfit font-black text-[13px] text-white tracking-tight uppercase leading-none truncate">
-              St. Ann’s College
-            </span>
-            {(() => {
-              const sec = getActiveSectionInfo();
-              return sec ? (
-                <>
-                  <span className="text-white/40 text-[11px] font-bold">/</span>
-                  <span className="text-amber-300 font-extrabold text-[11px] truncate max-w-[130px] xs:max-w-[170px]">
-                    {sec.title}
-                  </span>
-                </>
-              ) : null;
-            })()}
-          </div>
+          Home
         </Link>
 
-        {/* Right: Quick Apply button + 3-Line Hamburger Menu Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("open-admission-enquiry"));
-              }
-            }}
-            className="flex items-center gap-1 rounded-full bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1 text-[10.5px] font-bold text-white shadow-xs cursor-pointer active:scale-95 transition-all"
-          >
-            <span>Apply</span>
-            <ArrowRight className="h-2.5 w-2.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`flex items-center justify-center h-8 w-8 rounded-lg transition-all cursor-pointer border ${
-              mobileOpen
-                ? "bg-amber-400 text-slate-950 border-amber-300 shadow-sm"
-                : "bg-white/10 hover:bg-white/20 text-white border-white/20"
-            }`}
-            title={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? (
-              <X className="h-4.5 w-4.5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
-        </div>
+        {/* Right: Sleek Square Hamburger Icon Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className={`flex items-center justify-center h-8 w-8 rounded-lg transition-all cursor-pointer border shrink-0 ${
+            mobileOpen
+              ? "bg-amber-400 text-slate-950 border-amber-300 shadow-sm"
+              : "bg-white/10 hover:bg-white/20 text-white border-white/20"
+          }`}
+          title={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label="Toggle navigation menu"
+        >
+          {mobileOpen ? (
+            <X className="h-4.5 w-4.5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
+        </button>
       </div>
 
       {/* Mobile Side Panel (Drawer) with Blurred Left Gap */}

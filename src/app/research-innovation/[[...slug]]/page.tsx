@@ -186,8 +186,8 @@ export default function ResearchInnovationPage() {
       )}
 
       {/* Main Content Container */}
-      <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10">
+      <div className="max-w-[1600px] mx-auto pt-3 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
           
           {/* Left: Sticky Sidebar */}
           <aside className="lg:col-span-3">
@@ -201,7 +201,7 @@ export default function ResearchInnovationPage() {
           </aside>
 
           {/* Right: Data Elements / Sections */}
-          <main className="lg:col-span-9 flex flex-col gap-10 mb-16">
+          <main className="lg:col-span-9 flex flex-col gap-5 sm:gap-6 mb-10">
             
             {/* Top Subtext Box */}
             <SubtextBox>
@@ -223,11 +223,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-policy"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -263,7 +263,7 @@ export default function ResearchInnovationPage() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 <div
                   className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
                   style={{ backgroundColor: "var(--card-main-bg, #ffffff)" }}
@@ -305,11 +305,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-rdc"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -345,7 +345,7 @@ export default function ResearchInnovationPage() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 {/* 2.a About RDC */}
                 <div
                   id="sec-rdc-about"
@@ -578,11 +578,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-infra"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -605,7 +605,7 @@ export default function ResearchInnovationPage() {
                 </p>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 <div
                   className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
                   style={{ backgroundColor: "var(--card-main-bg, #ffffff)" }}
@@ -696,11 +696,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-publications"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -723,7 +723,7 @@ export default function ResearchInnovationPage() {
                 </p>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 {/* 4.a Publications */}
                 <div
                   id="sec-pub-faculty-students"
@@ -932,11 +932,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-patents"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -959,7 +959,7 @@ export default function ResearchInnovationPage() {
                 </p>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 <div
                   className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4"
                   style={{ backgroundColor: "var(--card-main-bg, #ffffff)" }}
@@ -1090,11 +1090,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-ipr"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1130,7 +1130,7 @@ export default function ResearchInnovationPage() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 {/* 6.a About IPR Cell */}
                 <div
                   id="sec-ipr-about"
@@ -1318,11 +1318,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-edc"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1358,7 +1358,7 @@ export default function ResearchInnovationPage() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 {/* 7.a Description & Vision */}
                 <div
                   id="sec-edc-about"
@@ -1602,11 +1602,11 @@ export default function ResearchInnovationPage() {
             {/* ============================================================ */}
             <section
               id="sec-iic"
-              className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+              className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
               style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
             >
               <div
-                className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                 style={{
                   backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                   borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1654,7 +1654,7 @@ export default function ResearchInnovationPage() {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+              <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                 {/* 8.a About the Cell */}
                 <div
                   id="sec-iic-about"

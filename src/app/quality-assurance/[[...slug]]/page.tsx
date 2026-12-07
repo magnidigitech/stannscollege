@@ -133,8 +133,8 @@ export default function QualityAssurancePage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-      <div className="max-w-[1600px] mx-auto pt-3 pb-8 sm:py-10 px-3 sm:px-6 lg:px-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 md:gap-12">
+      <div className="max-w-[1600px] mx-auto pt-3 pb-8 sm:py-6 px-3 sm:px-5 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
 
           {/* Left: Redesigned Collegiate Sidebar (Desktop Only) */}
           <aside className="hidden lg:block lg:col-span-3">
@@ -412,7 +412,7 @@ export default function QualityAssurancePage({ params }: PageProps) {
           </aside>
 
           {/* Right: Dynamic Component Content */}
-          <main className="lg:col-span-9 flex flex-col gap-6 sm:gap-10 mb-16">
+          <main className="lg:col-span-9 flex flex-col gap-4 sm:gap-5 mb-10">
             <SubtextBox>
               Dedicated to institutional excellence, quality culture, continuous academic enhancement, and NAAC benchmarks at St. Ann&apos;s College for Women.
             </SubtextBox>

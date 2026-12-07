@@ -8,6 +8,7 @@ import {
   ChevronLeft, ChevronRight, Images, Maximize2, ClipboardList, ExternalLink
 } from "lucide-react";
 import { SubtextBox } from "@/components/ui/Heading1Notch";
+import { PageBannerHeading, SectionCard } from "@/components/ui/CollegiateHeadings";
 import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
 import academicsData from "@/components/academics/academics-data.json";
 import { getDepartment } from "@/lib/sanity";
@@ -180,26 +181,21 @@ export function DepartmentOfCommerce() {
     <div className="flex flex-col gap-3.5 sm:gap-4 animate-fadeIn font-sans pb-6">
 
       {/* ============================================================== */}
-      {/* 1. DEPARTMENT HEADING (OPTION A: CLEAN SITE-WIDE HEADER)       */}
+      {/* 1. DEPARTMENT HEADING (LEVEL 1 COLLEGIATE NAVY BANNER)         */}
       {/* ============================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <div>
-          <span className="text-xs font-bold tracking-[0.2em] uppercase text-slate-400 flex items-center gap-1.5 mb-1.5">
-            <Building className="h-4 w-4 text-[#002147]" /> Academic Department
-          </span>
-          <h1 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-black text-[#002147] tracking-tight">
-            Department of Commerce
-          </h1>
-          <div className="h-1 w-16 bg-[#002147] rounded-full mt-2.5"></div>
-        </div>
-
-        <button
-          onClick={() => handleOpenPdf(overviewPdf, "Department of Commerce - Departmental Profile")}
-          className="inline-flex items-center justify-center gap-2 bg-[#002147] hover:bg-[#00387a] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95 cursor-pointer shrink-0 self-start sm:self-auto"
-        >
-          <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
-        </button>
-      </div>
+      <PageBannerHeading
+        eyebrow="Academic Department"
+        icon={<Building className="h-4 w-4" />}
+        title="Department of Commerce"
+        rightSlot={
+          <button
+            onClick={() => handleOpenPdf(overviewPdf, "Department of Commerce - Departmental Profile")}
+            className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
+          >
+            <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
+          </button>
+        }
+      />
 
       {/* ============================================================== */}
       {/* 2. QUOTE BOX WITH AUTHENTIC INTRO PARAGRAPH                    */}
@@ -212,13 +208,7 @@ export function DepartmentOfCommerce() {
       {/* ============================================================== */}
       {/* PROGRAMMES OFFERED                                             */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Programmes Offered
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Programmes Offered</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -246,20 +236,14 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* FACULTY DIRECTORY                                              */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Faculty Directory
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Faculty Directory</>}>
 
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#002147]/40 transition-all">
+        <div className="bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#002147]/40 transition-all">
           <div className="flex items-start gap-3.5">
             <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-[#002147]/5 text-[#002147] flex items-center justify-center shrink-0 border border-[#002147]/10">
               <Users className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -281,64 +265,57 @@ export function DepartmentOfCommerce() {
             View Faculty Profiles <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* CURRICULUM & LEARNING OUTCOMES                                 */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Curriculum &amp; Learning Outcomes
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
+      <SectionCard flush icon={<BookOpen className="h-4 w-4" />}
+          title="Curriculum & Learning Outcomes"
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-2.5">
+              {commerceCurriculumYears.length > 1 ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Year:</span>
+                  <select
+                    value={curriculumYear}
+                    onChange={(e) => setCurriculumYear(e.target.value)}
+                    aria-label="Select Academic Year"
+                    className="bg-white border-2 border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
+                  >
+                    {commerceCurriculumYears.map((y: string) => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                </div>
+              ) : commerceCurriculumYears.length === 1 ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Academic Year:</span>
+                  <span className="bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
+                    {commerceCurriculumYears[0]}
+                  </span>
+                </div>
+              ) : null}
 
-          {/* 2 Cascading Dropdowns */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {commerceCurriculumYears.length > 1 ? (
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
+                <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Programme:</span>
                 <select
-                  value={curriculumYear}
-                  onChange={(e) => setCurriculumYear(e.target.value)}
-                  aria-label="Select Academic Year"
-                  className="bg-white border-2 border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
+                  value={curriculumProg}
+                  onChange={(e) => setCurriculumProg(e.target.value)}
+                  aria-label="Select Programme"
+                  className="bg-white border-2 border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
                 >
-                  {commerceCurriculumYears.map((y: string) => (
-                    <option key={y} value={y}>{y}</option>
-                  ))}
+                  <option value="B.Com. Honours – General">B.Com. Honours – General</option>
+                  <option value="B.Com. Honours – Computer Applications">B.Com. Honours – Computer Applications</option>
                 </select>
               </div>
-            ) : commerceCurriculumYears.length === 1 ? (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Academic Year:</span>
-                <span className="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
-                  {commerceCurriculumYears[0]}
-                </span>
-              </div>
-            ) : null}
-
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Programme:</span>
-              <select
-                value={curriculumProg}
-                onChange={(e) => setCurriculumProg(e.target.value)}
-                aria-label="Select Programme"
-                className="bg-white border-2 border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
-              >
-                <option value="B.Com. Honours – General">B.Com. Honours – General</option>
-                <option value="B.Com. Honours – Computer Applications">B.Com. Honours – Computer Applications</option>
-              </select>
             </div>
-          </div>
-        </div>
+          }>
 
         {/* Dynamic Document Table (Table 2) with Option 1 Banner */}
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="p-3 px-4 sm:px-5 border-b border-[#001733] bg-[#002147] text-white">
-            <span className="text-xs font-black text-white uppercase tracking-wider">
+          <div className="py-2 px-4 sm:px-5 border-b border-blue-200 bg-blue-50/95 text-[#002147]">
+            <span className="text-xs font-extrabold text-[#002147] uppercase tracking-wider">
               {curriculumProg} ({curriculumYear})
             </span>
           </div>
@@ -381,18 +358,12 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* OUTGOING BATCH – STUDENT STRENGTH AND PASS PERCENTAGE          */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-2.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Outgoing Batch – Student Strength and Pass Percentage
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard title={<>Outgoing Batch – Student Strength and Pass Percentage</>}>
 
         {/* 3 Sub-tables with Option 1 Matrix Styling */}
         <div className="flex flex-col gap-2.5">
@@ -541,18 +512,12 @@ export function DepartmentOfCommerce() {
             </div>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* YEAR-WISE PLACEMENT SUMMARY                                    */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-2.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Year-wise Placement Summary
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard title={<>Year-wise Placement Summary</>}>
 
         <div className="flex flex-col gap-2.5">
           {/* B.Com Computer Applications */}
@@ -668,18 +633,12 @@ export function DepartmentOfCommerce() {
             </div>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* MOUS – MEMORANDUM OF UNDERSTANDING                             */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            MOUs – Memorandum of Understanding
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>MOUs – Memorandum of Understanding</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -761,18 +720,12 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* ACTIVITIES, EVENTS, PROGRAMMES & CELEBRATIONS                  */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Activities, Events, Programmes &amp; Celebrations
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Activities, Events, Programmes &amp; Celebrations</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -833,18 +786,12 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* STUDENT EXTERNAL ACHIEVEMENTS                                  */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Student External Achievements, Participation &amp; Representation
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Student External Achievements, Participation &amp; Representation</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -909,18 +856,12 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* UNIVERSITY RANKS & ACADEMIC ACHIEVEMENTS                       */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            University Ranks &amp; Academic Achievements
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>University Ranks &amp; Academic Achievements</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -985,18 +926,12 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* YEAR-WISE ANNUAL ACTIVITY REPORTS                              */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-1.5">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Year-wise Annual Activity Reports
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Year-wise Annual Activity Reports</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1078,7 +1013,7 @@ export function DepartmentOfCommerce() {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* CUSTOM DEPARTMENT TABLES                                       */}
@@ -1090,17 +1025,12 @@ export function DepartmentOfCommerce() {
           if (columns.length === 0 && rows.length === 0) return null;
 
           return (
-            <div key={tbl.id || tbl._key || tblIdx} className="flex flex-col gap-1.5">
-              <div>
-                <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-                  {tbl.title || `Additional Table ${tblIdx + 1}`}
-                </h2>
-                {tbl.description && (
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">{tbl.description}</p>
-                )}
-                <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-              </div>
-
+            <SectionCard
+              key={tbl.id || tbl._key || tblIdx}
+              flush
+              title={tbl.title || `Additional Table ${tblIdx + 1}`}
+              subtitle={tbl.description || undefined}
+            >
               <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
@@ -1198,7 +1128,7 @@ export function DepartmentOfCommerce() {
                   </table>
                 </div>
               </div>
-            </div>
+            </SectionCard>
           );
         })
       )}
@@ -1206,13 +1136,7 @@ export function DepartmentOfCommerce() {
       {/* ============================================================== */}
       {/* PHOTO GALLERY                                                  */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-2">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Photo Gallery
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard title={<>Photo Gallery</>}>
 
         {hasUploadedPhotos ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-1">
@@ -1272,7 +1196,7 @@ export function DepartmentOfCommerce() {
             </div>
           </div>
         )}
-      </div>
+      </SectionCard>
 
       {/* PDF Document Preview Modal */}
       <FilePreviewModal

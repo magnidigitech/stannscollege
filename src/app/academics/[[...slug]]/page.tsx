@@ -498,8 +498,8 @@ export default function AcademicsDynamicPage({ params }: PageProps) {
 
   return (
     <div className="bg-slate-50/40 min-h-screen select-none animate-fadeIn font-sans">
-      <div className="mx-auto max-w-[1600px] w-full px-3 sm:px-6 lg:px-12 pt-3 pb-8 sm:py-10 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 md:gap-12">
+      <div className="mx-auto max-w-[1600px] w-full px-3 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 md:py-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
           
           {/* Left Navigation Sidebar for Desktop */}
           <div

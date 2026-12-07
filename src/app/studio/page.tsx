@@ -10,7 +10,7 @@ const NextStudio = dynamic(
 
 export default function StudioPage() {
   return (
-    <div className="fixed inset-0 z-[100] bg-white">
+    <div className="fixed inset-0 z-[100] bg-white no-public-table-theme">
       <NextStudio config={config} />
     </div>
   );

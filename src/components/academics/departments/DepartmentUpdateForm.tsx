@@ -1412,7 +1412,7 @@ export function DepartmentUpdateForm() {
   // 2. EDITOR VIEW (Strictly Department Content)
   // ─────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col gap-6 animate-fadeIn font-sans pb-24 max-w-7xl mx-auto px-4 sm:px-6">
+    <div className="flex flex-col gap-6 animate-fadeIn font-sans pb-24 max-w-7xl mx-auto px-4 sm:px-6 no-public-table-theme">
 
       {/* STICKY TOP ACTION BAR */}
       <div className="sticky top-2 z-40 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-md rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-all">

@@ -313,8 +313,8 @@ export default function AdmissionsClientPortal({
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       <div className="flex flex-col font-sans select-none animate-fadeIn w-full">
         {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-        <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
+        <div className="max-w-[1600px] mx-auto pt-3 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             
             {/* Left: Admissions Navigation Sidebar with Helpline Box Fixed Inside Sticky Container */}
             <div className="lg:col-span-3">
@@ -377,7 +377,7 @@ export default function AdmissionsClientPortal({
             </div>
 
             {/* Right: Data Elements / Subpages */}
-            <main className="lg:col-span-9 flex flex-col gap-8 mb-16 min-w-0" id="admissions-active-subpage">
+            <main className="lg:col-span-9 flex flex-col gap-5 mb-10 min-w-0" id="admissions-active-subpage">
               <div className="flex flex-col gap-6">
 
                 {/* Sub-text Box */}
@@ -398,7 +398,7 @@ export default function AdmissionsClientPortal({
                 {activeSubpage === "subpage-programmes-eligibility" && (
                   <section
                     id="admissions-active-subpage-section"
-                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                     style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                   >
                     {/* Full-Width Section Header Banner */}
@@ -426,7 +426,7 @@ export default function AdmissionsClientPortal({
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                    <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
                       {/* UNIFORM SINGLE SWITCH BUTTON FOR BOTH A & B */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border-2 border-slate-200/90 shadow-2xs">
@@ -816,7 +816,7 @@ export default function AdmissionsClientPortal({
                 {activeSubpage === "subpage-admission-policy-process" && (
                   <section
                     id="admissions-active-subpage-section"
-                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                     style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                   >
                     {/* Full-Width Section Header Banner */}
@@ -844,7 +844,7 @@ export default function AdmissionsClientPortal({
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                    <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
                       {/* Admission Policy & Guidelines */}
                       <div
@@ -1129,7 +1129,7 @@ export default function AdmissionsClientPortal({
                 {activeSubpage === "subpage-prospectus-brochures" && (
                   <section
                     id="admissions-active-subpage-section"
-                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                     style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                   >
                     {/* Full-Width Section Header Banner */}
@@ -1157,7 +1157,7 @@ export default function AdmissionsClientPortal({
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                    <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
                       {/* College Prospectus 2025-26 */}
                       <div
@@ -1316,7 +1316,7 @@ export default function AdmissionsClientPortal({
                 {activeSubpage === "subpage-admission-desk" && (
                   <section
                     id="admissions-active-subpage-section"
-                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                     style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                   >
                     {/* Full-Width Section Header Banner */}
@@ -1344,7 +1344,7 @@ export default function AdmissionsClientPortal({
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                    <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
                       {/* Admission Helpdesk & Contact Particulars */}
                       <div
@@ -1483,7 +1483,7 @@ export default function AdmissionsClientPortal({
                 {activeSubpage === "subpage-admission-information" && (
                   <section
                     id="admissions-active-subpage-section"
-                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
+                    className="scroll-mt-36 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200 animate-fadeIn"
                     style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                   >
                     {/* Full-Width Section Header Banner */}
@@ -1511,7 +1511,7 @@ export default function AdmissionsClientPortal({
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-8 md:p-10 space-y-8 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                    <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
                       {/* Statutory Admission Records (Table 3 from Document) */}
                       <div

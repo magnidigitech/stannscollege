@@ -272,8 +272,8 @@ export default function AlumniPage() {
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
       <div className="flex flex-col font-sans select-none animate-fadeIn w-full">
         {/* Main Content Container (Sidebar on Left, Data Elements on Right) */}
-        <div className="max-w-[1600px] mx-auto pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
+        <div className="max-w-[1600px] mx-auto pt-3 sm:pt-5 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             
             {/* Left: About Navigation Sidebar */}
             <aside className="lg:col-span-3">
@@ -287,7 +287,7 @@ export default function AlumniPage() {
             </aside>
 
             {/* Right: Data Elements / Sections */}
-            <main className="lg:col-span-9 flex flex-col gap-10 mb-16">
+            <main className="lg:col-span-9 flex flex-col gap-5 sm:gap-6 mb-10">
               <div className="flex flex-col gap-4">
 
                 {/* Sub-text Box */}
@@ -307,11 +307,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-about"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -334,7 +334,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 1.a About Alumni Engagement */}
                     <div
@@ -486,11 +486,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-committee"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -513,7 +513,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 2.a About Committee (White) */}
                     <div
@@ -695,11 +695,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-association"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -722,7 +722,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 3.a About Association & Registration Details (White) */}
                     <div
@@ -866,11 +866,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-contributions"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -893,7 +893,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 4.a Overview (White) */}
                     <div
@@ -976,11 +976,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-network"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1003,7 +1003,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* 5.a Join the Alumni Network (Registration Form Box) */}
                     <div
@@ -1210,11 +1210,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-feedback"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1237,7 +1237,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Box 1 - White */}
@@ -1301,11 +1301,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-events"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1328,7 +1328,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     <div
                       id="sec-events-overview"
@@ -1446,11 +1446,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-gallery"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1481,7 +1481,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-8" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     {/* Live Photo Gallery Container */}
                     <div id="sec-gallery-photos" className="border-2 border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm bg-white flex flex-col gap-6">
@@ -1752,11 +1752,11 @@ export default function AlumniPage() {
                 {/* ============================================================ */}
                 <section
                   id="sec-contact"
-                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm transition-colors duration-200"
+                  className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm transition-colors duration-200"
                   style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}
                 >
                   <div
-                    className="text-white px-6 py-2.5 sm:px-8 sm:py-3 md:px-10 w-full flex flex-col justify-center border-b transition-colors duration-200"
+                    className="text-white px-4 py-2.5 sm:px-6 sm:py-2.5 w-full flex flex-col justify-center border-b transition-colors duration-200"
                     style={{
                       backgroundColor: "var(--sec1-bg, var(--level2-bg, #002147))",
                       borderColor: "var(--sec1-border, var(--level2-border, rgba(49, 46, 129, 0.2)))"
@@ -1779,7 +1779,7 @@ export default function AlumniPage() {
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-8 md:p-10 space-y-6" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
+                  <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                     
                     <div id="sec-contact-desk" className="border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm bg-white flex flex-col gap-4">
                       <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">

@@ -104,6 +104,7 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
 
   const displayImages = allImages;
 
+  const [showAllMobilePhotos, setShowAllMobilePhotos] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [startSecond, setStartSecond] = useState(0);
@@ -242,7 +243,7 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
           {/* YouTube Video Feature Block (Video playing live inside the card) */}
           <div
             onClick={handleOpenVideoModal}
-            className="group relative col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 rounded-2xl overflow-hidden bg-slate-950 border border-rose-500/30 cursor-pointer shadow-2xl hover:border-rose-400/80 hover:shadow-rose-900/30 transition-all duration-500 flex flex-col justify-between min-h-[380px] lg:min-h-[400px]"
+            className="group relative col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 rounded-2xl overflow-hidden bg-slate-950 border border-rose-500/30 cursor-pointer shadow-2xl hover:border-rose-400/80 hover:shadow-rose-900/30 transition-all duration-500 flex flex-col justify-between min-h-[220px] sm:min-h-[380px] lg:min-h-[400px]"
           >
             {/* Live Playing YouTube Video Iframe inside card */}
             <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
@@ -284,12 +285,14 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
             </div>
           </div>
 
-          {/* Remaining Photo Gallery Images */}
+          {/* Remaining Photo Gallery Images (show first 4 on mobile with View All toggle; all visible on desktop) */}
           {displayImages.map((img, idx) => (
             <div
               key={idx}
               onClick={() => setLightboxIndex(idx)}
-              className="group relative h-48 rounded-2xl overflow-hidden bg-slate-800 border border-white/10 cursor-pointer shadow-md"
+              className={`group relative h-40 sm:h-48 rounded-2xl overflow-hidden bg-slate-800 border border-white/10 cursor-pointer shadow-md ${
+                !showAllMobilePhotos && idx >= 4 ? "hidden sm:block" : ""
+              }`}
             >
               <img
                 src={img.imageUrl}
@@ -307,6 +310,24 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
             </div>
           ))}
         </div>
+
+        {/* Mobile View All / Show Less Toggle */}
+        {displayImages.length > 4 && (
+          <div className="mt-5 flex justify-center sm:hidden">
+            <button
+              type="button"
+              onClick={() => setShowAllMobilePhotos((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#002147] font-outfit text-xs font-black uppercase tracking-wider shadow-lg transition-all active:scale-95 cursor-pointer"
+            >
+              <Camera className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {showAllMobilePhotos
+                  ? "Show Fewer Photos"
+                  : `View All Photos (${displayImages.length})`}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Video Player Lightbox / Popup Modal */}

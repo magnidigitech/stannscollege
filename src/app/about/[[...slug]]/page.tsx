@@ -195,8 +195,8 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
 
     return (
       <div className="bg-slate-50/40 min-h-screen select-none animate-fadeIn">
-        <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12 pt-3 pb-8 sm:py-10 md:py-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 md:gap-12">
+        <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 md:py-7 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             {/* Desktop Sidebar */}
             <div className="hidden lg:block lg:col-span-3">
               <AboutSidebar currentCatSlug="statutory-affiliations-recognitions" currentItemSlug={itemSlug || "anu"} />
@@ -225,8 +225,8 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
 
     return (
       <div className="bg-slate-50/40 min-h-screen select-none animate-fadeIn">
-        <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12 pt-3 pb-8 sm:py-10 md:py-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 md:gap-12">
+        <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 md:py-7 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
 
             {/* Desktop Sidebar with All Pages */}
             <div className="hidden lg:block lg:col-span-3">

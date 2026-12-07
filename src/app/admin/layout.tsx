@@ -22,7 +22,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-[90] bg-slate-100 overflow-y-auto">
+    <div className="fixed inset-0 z-[90] bg-slate-100 overflow-y-auto no-public-table-theme">
       {children}
     </div>
   );

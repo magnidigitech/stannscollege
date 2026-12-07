@@ -407,6 +407,15 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
   const [statsModalOpen, setStatsModalOpen] = useState(false);
   const [selectedYear, setSelectedYear] = useState<"2024-25" | "2025-26">("2024-25");
 
+  const customPad =
+    customConfig?.layout?.paddingY === "compact"
+      ? "32px"
+      : customConfig?.layout?.paddingY === "spacious"
+      ? "80px"
+      : customConfig?.layout?.paddingY === "extra"
+      ? "112px"
+      : undefined;
+
   return (
     <section
       style={{
@@ -414,24 +423,11 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
           customConfig?.colors?.isGradient && customConfig?.colors?.bgGradient
             ? customConfig.colors.bgGradient
             : customConfig?.colors?.bgColor || undefined,
-        paddingTop:
-          customConfig?.layout?.paddingY === "compact"
-            ? "32px"
-            : customConfig?.layout?.paddingY === "spacious"
-            ? "80px"
-            : customConfig?.layout?.paddingY === "extra"
-            ? "112px"
-            : "64px",
-        paddingBottom:
-          customConfig?.layout?.paddingY === "compact"
-            ? "32px"
-            : customConfig?.layout?.paddingY === "spacious"
-            ? "80px"
-            : customConfig?.layout?.paddingY === "extra"
-            ? "112px"
-            : "64px",
+        ...(customPad ? { paddingTop: customPad, paddingBottom: customPad } : {}),
       }}
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50/40 via-white to-slate-50/60 border-y border-slate-200/60 select-none transition-colors duration-300"
+      className={`relative overflow-hidden bg-gradient-to-b from-slate-50/40 via-white to-slate-50/60 border-y border-slate-200/60 select-none transition-colors duration-300 ${
+        customPad ? "" : "py-8 sm:py-14 md:py-16"
+      }`}
     >
       {/* Background Decorative Ambient Glows */}
       <div className="absolute top-1/2 left-10 -translate-y-1/2 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -439,16 +435,16 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
 
       <div className="mx-auto max-w-[1780px] px-4 sm:px-6 lg:px-8 w-full relative z-10">
         {/* ── Section Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-3xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-100 px-3.5 py-1 text-xs font-black text-indigo-700 uppercase tracking-wider">
-              <Briefcase className="h-3.5 w-3.5 text-indigo-600" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
+          <div className="max-w-3xl space-y-2.5 sm:space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-100 px-3 py-1 text-[10.5px] sm:text-xs font-black text-indigo-700 uppercase tracking-wider">
+              <Briefcase className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
               Corporate Partnerships &amp; Career Milestones
             </span>
 
             <h2
               style={{ color: customConfig?.colors?.headingColor || undefined }}
-              className="font-outfit text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight"
+              className="font-outfit text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight"
             >
               Top Recruiters &amp; Placement Partners
             </h2>
@@ -458,32 +454,32 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
             </p>
           </div>
 
-          {/* Quick Metrics & Actions */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-xs">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
-                <TrendingUp className="w-4 h-4" />
+          {/* Quick Metrics & Actions (Compact 2-col row + full CTA on mobile; inline on desktop) */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
+            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
+                <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">2024–25 Selections</p>
-                <p className="text-base font-black text-slate-900 leading-tight">173 Placed</p>
+              <div className="min-w-0">
+                <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2024–25 Selections</p>
+                <p className="text-sm sm:text-base font-black text-slate-900 leading-tight">173 Placed</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-xs">
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
-                <Award className="w-4 h-4" />
+            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
+                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">2025–26 Selections</p>
-                <p className="text-base font-black text-emerald-600 leading-tight">207 Placed</p>
+              <div className="min-w-0">
+                <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2025–26 Selections</p>
+                <p className="text-sm sm:text-base font-black text-emerald-600 leading-tight">207 Placed</p>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setStatsModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#002147] hover:bg-[#002b5c] text-white font-bold text-xs shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+              className="col-span-2 w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-2xl bg-[#002147] hover:bg-[#002b5c] text-white font-bold text-xs shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
             >
               <FileText className="w-4 h-4 text-sky-300" />
               <span>View Placement Records</span>
@@ -493,19 +489,19 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
         </div>
 
         {/* ── CONTINUOUS FLOATING LEFT-TO-RIGHT MARQUEES ── */}
-        <div className="space-y-4 py-2 relative">
-          {/* Gradient Edge Masks for Smooth Floating Fade Effect */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-20 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-20 pointer-events-none" />
+        <div className="space-y-3 sm:space-y-4 py-1 sm:py-2 relative">
+          {/* Gradient Edge Masks for Smooth Floating Fade Effect (desktop/tablet only so mobile cards stay sharp) */}
+          <div className="hidden sm:block absolute left-0 top-0 bottom-0 sm:w-20 md:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-20 pointer-events-none" />
+          <div className="hidden sm:block absolute right-0 top-0 bottom-0 sm:w-20 md:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-20 pointer-events-none" />
 
           {/* ── ROW 1: FLOATING LEFT TO RIGHT ── */}
           <div className="overflow-hidden w-full flex">
-            <div className="animate-marquee-ltr flex items-center gap-4 group">
+            <div className="animate-marquee-ltr flex items-center gap-3 sm:gap-4 group">
               {/* Render items twice to ensure seamless continuous infinite loop */}
               {[...ROW_1_RECRUITERS, ...ROW_1_RECRUITERS].map((recruiter, idx) => (
                 <div
                   key={`${recruiter.id}-${idx}`}
-                  className={`w-72 sm:w-80 shrink-0 p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-3`}
+                  className={`w-64 sm:w-80 shrink-0 p-3 sm:p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-2.5 sm:gap-3`}
                   onClick={() => setStatsModalOpen(true)}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -518,7 +514,7 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
                   </div>
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-slate-500 truncate max-w-[150px]">
+                    <span className="font-semibold text-slate-500 truncate max-w-[130px] sm:max-w-[150px]">
                       {recruiter.category}
                     </span>
                     <span className="font-bold text-slate-800 text-[10.5px]">
@@ -532,11 +528,11 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
 
           {/* ── ROW 2: FLOATING IN OPPOSITE DIRECTION (RIGHT TO LEFT) ── */}
           <div className="overflow-hidden w-full flex">
-            <div className="animate-marquee-rtl flex items-center gap-4 group">
+            <div className="animate-marquee-rtl flex items-center gap-3 sm:gap-4 group">
               {[...ROW_2_RECRUITERS, ...ROW_2_RECRUITERS].map((recruiter, idx) => (
                 <div
                   key={`${recruiter.id}-${idx}`}
-                  className={`w-72 sm:w-80 shrink-0 p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-3`}
+                  className={`w-64 sm:w-80 shrink-0 p-3 sm:p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-2.5 sm:gap-3`}
                   onClick={() => setStatsModalOpen(true)}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -549,7 +545,7 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
                   </div>
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-slate-500 truncate max-w-[150px]">
+                    <span className="font-semibold text-slate-500 truncate max-w-[130px] sm:max-w-[150px]">
                       {recruiter.category}
                     </span>
                     <span className="font-bold text-slate-800 text-[10.5px]">
@@ -563,7 +559,7 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
         </div>
 
         {/* ── Bottom Footnote / Links ── */}
-        <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-500">
+        <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs font-semibold text-slate-500">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Hover any company card to inspect placement statistics &amp; packages</span>

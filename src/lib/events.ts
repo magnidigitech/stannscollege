@@ -105,6 +105,44 @@ export function getEventLifecycle(event: any, currentDate = new Date()): EventLi
   return { isVisible: true, status: "none" };
 }
 
+const FULL_MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatOrdinalDay(day: number): string {
+  const mod100 = day % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${day}th`;
+  switch (day % 10) {
+    case 1:
+      return `${day}st`;
+    case 2:
+      return `${day}nd`;
+    case 3:
+      return `${day}rd`;
+    default:
+      return `${day}th`;
+  }
+}
+
+/**
+ * Parses an event's actual eventDate / date string into { day: "14th", month: "October", year: "2026" }
+ * for compact two-tone calendar date tiles.
+ */
+export function formatEventCalendarBadge(event: any): { day: string; month: string; year: string } | null {
+  const parsed = parseEventDateToEndDate({
+    eventDate: event?.eventDate,
+    eventEndDate: event?.eventEndDate,
+    date: event?.date,
+  });
+  if (!parsed || isNaN(parsed.getTime())) return null;
+  return {
+    day: formatOrdinalDay(parsed.getDate()),
+    month: FULL_MONTH_NAMES[parsed.getMonth()] || "",
+    year: String(parsed.getFullYear()),
+  };
+}
+
 /**
  * Extracts and consolidates all uploaded documents for an event
  */

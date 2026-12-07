@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { staticQualitySections } from "./staticData";
 import defaultQaData from "./quality-assurance-data.json";
+import { SectionHeadingBar, SectionCard } from "@/components/ui/CollegiateHeadings";
 import { 
   ClipboardCheck, ShieldCheck, Award, Target, FileText, 
   MessageSquare, BarChart, Image as ImageIcon, Phone,
@@ -274,10 +275,10 @@ function AboutIqacRenderer({
   ];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -299,203 +300,201 @@ function AboutIqacRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
         {/* Introduction */}
-        <div className="prose prose-slate max-w-none">
-          <h3 className="text-xl md:text-2xl font-outfit font-bold text-slate-800 tracking-tight !mt-0 mb-3">
-            Internal Quality Assurance Cell (IQAC)
-          </h3>
-          <p className="text-slate-600 leading-relaxed text-[15px] md:text-base">
+        <SectionCard
+          title="Internal Quality Assurance Cell (IQAC)"
+          icon={<ClipboardCheck className="h-4 w-4" />}
+          as="h3"
+        >
+          <p className="text-slate-700 leading-relaxed text-[15px] md:text-base">
             The Internal Quality Assurance Cell (IQAC) of St. Ann’s College for Women ensures continuous quality enhancement in academic and administrative performance. Established as a proactive mechanism, it fosters a quality culture within the institution in accordance with NAAC benchmarks and national higher education standards.
           </p>
-        </div>
 
-        {/* Vision & Mission Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl border border-blue-100 bg-blue-50/40 flex flex-col gap-3">
-            <div className="flex items-center gap-2.5 text-[#002147]">
-              <Compass className="h-5 w-5 text-indigo-600" />
-              <h4 className="font-outfit font-black text-lg text-[#002147]">Vision</h4>
+          {/* Vision & Mission Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div className="p-4 rounded-xl border border-blue-200/80 bg-white/90 flex flex-col gap-2 shadow-2xs">
+              <div className="flex items-center gap-2 text-[#002147]">
+                <Compass className="h-5 w-5 text-blue-600" />
+                <h4 className="font-outfit font-black text-base text-[#002147]">Vision</h4>
+              </div>
+              <p className="text-slate-700 leading-relaxed text-sm font-medium">
+                To promote quality culture as the prime concern of Higher Education Institutions through institutionalizing and internalizing all quality-enhancing and sustaining initiatives with internal and external support.
+              </p>
             </div>
-            <p className="text-slate-700 leading-relaxed text-sm font-medium">
-              To promote quality culture as the prime concern of Higher Education Institutions through institutionalizing and internalizing all quality-enhancing and sustaining initiatives with internal and external support.
-            </p>
-          </div>
 
-          <div className="p-6 rounded-2xl border border-emerald-100 bg-emerald-50/40 flex flex-col gap-3">
-            <div className="flex items-center gap-2.5 text-emerald-900">
-              <Target className="h-5 w-5 text-emerald-600" />
-              <h4 className="font-outfit font-black text-lg text-emerald-950">Mission</h4>
+            <div className="p-4 rounded-xl border border-emerald-200/80 bg-emerald-50/55 flex flex-col gap-2 shadow-2xs">
+              <div className="flex items-center gap-2 text-emerald-900">
+                <Target className="h-5 w-5 text-emerald-600" />
+                <h4 className="font-outfit font-black text-base text-emerald-950">Mission</h4>
+              </div>
+              <ul className="space-y-1.5 text-slate-700 leading-relaxed text-xs sm:text-sm pl-4 list-disc font-medium">
+                <li>To empower young women through transformative education into competent, morally upright individuals.</li>
+                <li>To create a conducive environment for holistic development of rural and disadvantaged students.</li>
+                <li>To provide an optimal learning environment and eco-friendly atmosphere that inspires exploration.</li>
+                <li>To make students employable, self-reliant, responsible, and socially useful citizens.</li>
+              </ul>
             </div>
-            <ul className="space-y-2 text-slate-700 leading-relaxed text-xs sm:text-sm pl-4 list-disc font-medium">
-              <li>To empower young women through transformative education into competent, morally upright individuals.</li>
-              <li>To create a conducive environment for holistic development of rural and disadvantaged students.</li>
-              <li>To provide an optimal learning environment and eco-friendly atmosphere that inspires exploration.</li>
-              <li>To make students employable, self-reliant, responsible, and socially useful citizens.</li>
-            </ul>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Objectives & Strategies */}
-        <div className="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col gap-5">
-          <div>
-            <h4 className="font-outfit font-black text-base md:text-lg text-[#002147] mb-2 flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600" /> Objectives of IQAC
-            </h4>
-            <ul className="space-y-2 text-slate-700 leading-relaxed text-sm pl-5 list-disc font-medium">
-              <li>To act as a catalyst in developing mechanisms for conscious, consistent, and coordinated efforts to improve the academic and administrative performance of the institution.</li>
-              <li>To promote quality enhancement and sustenance through internalization of quality culture and institutionalization of best practices.</li>
-            </ul>
-          </div>
+        <SectionCard
+          title="Objectives & Operational Strategies of IQAC"
+          icon={<CheckCircle2 className="h-4 w-4" />}
+          as="h3"
+        >
+          <div className="flex flex-col gap-4">
+            <div className="bg-white/90 rounded-xl border border-blue-100 p-4">
+              <h4 className="font-outfit font-black text-base text-[#002147] mb-2 flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Objectives of IQAC
+              </h4>
+              <ul className="space-y-1.5 text-slate-700 leading-relaxed text-sm pl-5 list-disc font-medium">
+                <li>To act as a catalyst in developing mechanisms for conscious, consistent, and coordinated efforts to improve the academic and administrative performance of the institution.</li>
+                <li>To promote quality enhancement and sustenance through internalization of quality culture and institutionalization of best practices.</li>
+              </ul>
+            </div>
 
-          <div className="border-t border-slate-200 pt-4">
-            <h4 className="font-outfit font-black text-base md:text-lg text-[#002147] mb-2 flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-600" /> Operational Strategies
-            </h4>
-            <p className="text-slate-700 text-sm leading-relaxed font-medium">
-              IQAC evolves mechanisms and procedures for ensuring: timely, efficient, and progressive performance of academic, administrative, and financial tasks; relevance and quality of academic and research programmes; equitable access to and affordability of academic programmes for various sections of society; optimization and integration of modern methods of teaching and learning; credibility of evaluation procedures; and adequacy, maintenance, and proper allocation of support structure and services.
-            </p>
+            <div className="bg-white/90 rounded-xl border border-blue-100 p-4">
+              <h4 className="font-outfit font-black text-base text-[#002147] mb-2 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-blue-600" /> Operational Strategies
+              </h4>
+              <p className="text-slate-700 text-sm leading-relaxed font-medium">
+                IQAC evolves mechanisms and procedures for ensuring: timely, efficient, and progressive performance of academic, administrative, and financial tasks; relevance and quality of academic and research programmes; equitable access to and affordability of academic programmes for various sections of society; optimization and integration of modern methods of teaching and learning; credibility of evaluation procedures; and adequacy, maintenance, and proper allocation of support structure and services.
+              </p>
+            </div>
           </div>
-        </div>
+        </SectionCard>
 
         {/* 1. IQAC Committee Composition by Academic Year (2018-19 to 2026-27) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div className="flex items-center gap-2.5">
-              <Users className="h-6 w-6 text-[#002147]" />
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                IQAC Committee Composition by Academic Year
-              </h3>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="IQAC Committee Composition by Academic Year"
+          icon={<Users className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               2018–19 to 2026–27
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Committee Composition Document</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Committee Composition Document</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {committeeYears.map((item, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{item.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">{item.label || `IQAC Committee Composition ${item.year}`}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(item.pdfUrl || DEFAULT_PDF);
+                          setActivePdfTitle(item.label || `IQAC Committee Composition ${item.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View PDF Document
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {committeeYears.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{item.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">{item.label || `IQAC Committee Composition ${item.year}`}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(item.pdfUrl || DEFAULT_PDF);
-                            setActivePdfTitle(item.label || `IQAC Committee Composition ${item.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View PDF Document
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Live Steering Committee Table */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <Users className="h-6 w-6 text-[#002147]" />
-            <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-              IQAC Steering Committee
-            </h3>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-50 border-b border-slate-200">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Criterion / Sector</th>
-                    <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Name of the Member</th>
-                    <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Role in IQAC</th>
-                    <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Designation / Department</th>
+        <SectionCard
+          title="IQAC Steering Committee"
+          icon={<Users className="h-4 w-4" />}
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Criterion / Sector</th>
+                  <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Name of the Member</th>
+                  <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Role in IQAC</th>
+                  <th className="px-6 py-4 font-outfit text-xs md:text-sm uppercase tracking-wider font-bold text-slate-700">Designation / Department</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {steeringMembers.map((member, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="px-6 py-4 text-xs font-black uppercase text-indigo-700">
+                      {member.criterion}
+                    </td>
+                    <td className="px-6 py-4 text-sm font-bold text-slate-900">
+                      {member.name}
+                    </td>
+                    <td className="px-6 py-4 text-xs font-extrabold text-emerald-700">
+                      <span className="bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                        {member.role}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600 font-medium">
+                      {member.designation}
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {steeringMembers.map((member, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="px-6 py-4 text-xs font-black uppercase text-indigo-700">
-                        {member.criterion}
-                      </td>
-                      <td className="px-6 py-4 text-sm font-bold text-slate-900">
-                        {member.name}
-                      </td>
-                      <td className="px-6 py-4 text-xs font-extrabold text-emerald-700">
-                        <span className="bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
-                          {member.role}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-slate-600 font-medium">
-                        {member.designation}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Live Criterion-wise Convenors */}
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <Layers className="h-6 w-6 text-[#002147]" />
-            <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-              Criterion-wise Convenors &amp; Members
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <SectionCard
+          title="Criterion-wise Convenors & Members"
+          icon={<Layers className="h-4 w-4" />}
+          as="h3"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {convenorGroups.map((group) => (
-              <div 
-                key={group.criterionId} 
-                className="border border-slate-200 rounded-2xl overflow-hidden shadow-2xs bg-white"
+              <div
+                key={group.criterionId}
+                className="border-2 border-[#002147]/25 rounded-2xl overflow-hidden shadow-xs bg-blue-50/35 flex flex-col"
               >
-                <div className="bg-[#002147] text-white px-5 py-3.5 flex items-center justify-between">
+                <div className="bg-[#002147] text-white px-4 py-2.5 border-b-2 border-amber-400 flex items-center justify-between">
                   <h4 className="font-outfit font-black text-sm tracking-tight">
                     {group.criterionTitle}
                   </h4>
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-blue-200">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-amber-300">
                     Crit {group.criterionId}
                   </span>
                 </div>
-                <div className="p-4 overflow-x-auto">
+                <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-slate-100 text-slate-400 font-black uppercase text-[10px]">
-                        <th className="pb-2">Name</th>
-                        <th className="pb-2">Role</th>
-                        <th className="pb-2">Designation</th>
+                        <th className="px-3 py-2.5">Name</th>
+                        <th className="px-3 py-2.5">Role</th>
+                        <th className="px-3 py-2.5">Designation</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {group.members.map((m, mIdx) => (
                         <tr key={mIdx} className="hover:bg-slate-50/50">
-                          <td className="py-2.5 font-bold text-slate-800 pr-2">{m.name}</td>
-                          <td className="py-2.5 pr-2">
+                          <td className="px-3 py-2.5 font-bold text-slate-800">{m.name}</td>
+                          <td className="px-3 py-2.5">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                               m.role === "Convenor" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600"
                             }`}>
                               {m.role}
                             </span>
                           </td>
-                          <td className="py-2.5 text-slate-500 font-medium">{m.designation}</td>
+                          <td className="px-3 py-2.5 text-slate-500 font-medium">{m.designation}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -504,35 +503,33 @@ function AboutIqacRenderer({
               </div>
             ))}
           </div>
-        </div>
+        </SectionCard>
 
         {/* Operational Functions of IQAC (12 Functions from Doc 10) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2.5">
-            <Target className="h-6 w-6 text-[#002147]" />
-            <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-              Operational Functions of IQAC
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <SectionCard
+          title="Operational Functions of IQAC"
+          icon={<Target className="h-4 w-4" />}
+          as="h3"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {functionsList.map((item, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm transition-all flex flex-col gap-2"
+                className="p-4 rounded-xl border border-blue-200/80 bg-white/95 hover:border-blue-400 hover:shadow-sm transition-all flex flex-col gap-1.5"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-white font-outfit text-xs font-black">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#002147] text-amber-300 font-outfit text-xs font-black shrink-0">
                     {idx + 1}
                   </span>
-                  <h4 className="font-outfit font-bold text-sm text-slate-800">{item.title}</h4>
+                  <h4 className="font-outfit font-bold text-sm text-[#002147]">{item.title}</h4>
                 </div>
-                <p className="text-slate-600 text-xs leading-relaxed font-medium pl-9">
+                <p className="text-slate-600 text-xs leading-relaxed font-medium pl-8">
                   {item.desc}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -564,10 +561,10 @@ function IqacMeetingsPlanningRenderer({
   const annualReports = qaData.iqacAnnualReportsTable || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -589,238 +586,223 @@ function IqacMeetingsPlanningRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Table 1: IQAC Meetings & ATRs (Academic Years 2018-19 to 2026-27) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                IQAC Meetings &amp; Action Taken Reports (ATRs)
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-1 max-w-3xl leading-relaxed">
-                Action Taken Reports document the implementation and follow-up of decisions and recommendations made during IQAC meetings and quality initiatives. They provide evidence of progress, compliance, and continuous quality improvement.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200 shrink-0">
+        <SectionCard
+          title="IQAC Meetings & Action Taken Reports (ATRs)"
+          subtitle="Action Taken Reports document the implementation and follow-up of decisions and recommendations made during IQAC meetings and quality initiatives."
+          icon={<Clock className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200 shrink-0">
               9 Academic Years (2018–19 to 2026–27)
             </span>
-          </div>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th rowSpan={2} className="px-4 py-3 font-outfit text-xs uppercase tracking-wider font-bold border-r border-white/10 text-center">
+                    S.No
+                  </th>
+                  <th rowSpan={2} className="px-5 py-3 font-outfit text-xs uppercase tracking-wider font-bold border-r border-white/10">
+                    Academic Year
+                  </th>
+                  <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
+                    Meeting I
+                  </th>
+                  <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
+                    Meeting II
+                  </th>
+                  <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
+                    Meeting III
+                  </th>
+                  <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center">
+                    Meeting IV
+                  </th>
+                </tr>
+                <tr className="bg-[#001733] text-blue-200 text-[11px] font-bold">
+                  <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
+                    Minutes | ATR
+                  </th>
+                  <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
+                    Minutes | ATR
+                  </th>
+                  <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
+                    Minutes | ATR
+                  </th>
+                  <th className="px-3 py-1.5 text-center tracking-wide">
+                    Minutes | ATR
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-xs">
+                {meetingsTable.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-4 py-3.5 font-bold text-slate-500 text-center">{idx + 1}</td>
+                    <td className="px-5 py-3.5 font-black text-[#002147] whitespace-nowrap text-sm">{row.year}</td>
+                    
+                    {/* Meeting I */}
+                    <td className="px-4 py-3 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.m1Doc || row.m1Minutes || DEFAULT_PDF);
+                          setActivePdfTitle(`${row.year} – Meeting I (Minutes & ATR)`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </button>
+                    </td>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th rowSpan={2} className="px-4 py-3 font-outfit text-xs uppercase tracking-wider font-bold border-r border-white/10 text-center">
-                      S.No
-                    </th>
-                    <th rowSpan={2} className="px-5 py-3 font-outfit text-xs uppercase tracking-wider font-bold border-r border-white/10">
-                      Academic Year
-                    </th>
-                    <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
-                      Meeting I
-                    </th>
-                    <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
-                      Meeting II
-                    </th>
-                    <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center border-r border-white/10">
-                      Meeting III
-                    </th>
-                    <th className="px-4 py-2.5 font-outfit text-xs uppercase tracking-wider font-bold text-center">
-                      Meeting IV
-                    </th>
+                    {/* Meeting II */}
+                    <td className="px-4 py-3 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.m2Doc || row.m2Minutes || DEFAULT_PDF);
+                          setActivePdfTitle(`${row.year} – Meeting II (Minutes & ATR)`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </button>
+                    </td>
+
+                    {/* Meeting III */}
+                    <td className="px-4 py-3 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.m3Doc || row.m3Minutes || DEFAULT_PDF);
+                          setActivePdfTitle(`${row.year} – Meeting III (Minutes & ATR)`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </button>
+                    </td>
+
+                    {/* Meeting IV */}
+                    <td className="px-4 py-3 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.m4Doc || row.m4Minutes || DEFAULT_PDF);
+                          setActivePdfTitle(`${row.year} – Meeting IV (Minutes & ATR)`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </button>
+                    </td>
+
                   </tr>
-                  <tr className="bg-[#001733] text-blue-200 text-[11px] font-bold">
-                    <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
-                      Minutes | ATR
-                    </th>
-                    <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
-                      Minutes | ATR
-                    </th>
-                    <th className="px-3 py-1.5 text-center border-r border-white/10 tracking-wide">
-                      Minutes | ATR
-                    </th>
-                    <th className="px-3 py-1.5 text-center tracking-wide">
-                      Minutes | ATR
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
-                  {meetingsTable.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-4 py-3.5 font-bold text-slate-500 text-center">{idx + 1}</td>
-                      <td className="px-5 py-3.5 font-black text-[#002147] whitespace-nowrap text-sm">{row.year}</td>
-                      
-                      {/* Meeting I */}
-                      <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.m1Doc || row.m1Minutes || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Meeting I (Minutes & ATR)`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View</span>
-                        </button>
-                      </td>
-
-                      {/* Meeting II */}
-                      <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.m2Doc || row.m2Minutes || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Meeting II (Minutes & ATR)`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View</span>
-                        </button>
-                      </td>
-
-                      {/* Meeting III */}
-                      <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.m3Doc || row.m3Minutes || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Meeting III (Minutes & ATR)`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View</span>
-                        </button>
-                      </td>
-
-                      {/* Meeting IV */}
-                      <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.m4Doc || row.m4Minutes || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Meeting IV (Minutes & ATR)`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View</span>
-                        </button>
-                      </td>
-
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Table 2: Annual Action Plan (2022-23 to 2026-27) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                IQAC Annual Action Plans
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Strategic annual targets formulated at the start of each academic year to steer institutional quality.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="IQAC Annual Action Plans"
+          subtitle="Strategic annual targets formulated at the start of each academic year to steer institutional quality."
+          icon={<Target className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               5 Academic Years (2022–23 to 2026–27)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Action Plan Document</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Action Plan Document</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {actionPlans.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">Annual Action Plan {row.year}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.planUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Annual Action Plan ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Action Plan (PDF)
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {actionPlans.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">Annual Action Plan {row.year}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.planUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Annual Action Plan ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Action Plan (PDF)
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Table 3: IQAC Annual Reports (2021-22 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                IQAC Annual Reports
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Consolidated annual institutional performance evaluations documenting academic achievements and milestones.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="IQAC Annual Reports"
+          subtitle="Consolidated annual institutional performance evaluations documenting academic achievements and milestones."
+          icon={<FileText className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               5 Academic Years (2021–22 to 2025–26)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">IQAC Annual Report Document</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">IQAC Annual Report Document</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {annualReports.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">IQAC Annual Report {row.year}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`IQAC Annual Report ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Annual Report (PDF)
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {annualReports.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">IQAC Annual Report {row.year}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`IQAC Annual Report ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Annual Report (PDF)
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -856,10 +838,10 @@ function IqacAuditsEnhancementRenderer({
   const cqiActivities = qaData.cqiActivitiesTable || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -881,261 +863,237 @@ function IqacAuditsEnhancementRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Section 1: Academic & Administrative Audit (AAA) (2023-24 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Academic &amp; Administrative Audit (AAA)
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Periodic external and internal audits reviewing academic delivery, departmental operations, and compliance.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Academic & Administrative Audit (AAA)"
+          subtitle="Periodic external and internal audits reviewing academic delivery, departmental operations, and compliance."
+          icon={<Award className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               2023–24 to 2025–26
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">AAA Audit Report</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action Taken Report (ATR)</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">AAA Audit Report</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action Taken Report (ATR)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {aaaAudits.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`AAA Audit Report ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View AAA Report
+                      </button>
+                    </td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`AAA Audit ATR ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View AAA ATR
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {aaaAudits.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`AAA Audit Report ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View AAA Report
-                        </button>
-                      </td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`AAA Audit ATR ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View AAA ATR
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Section 2: Green, Energy & Environment Audits (2022-23 to 2026-27) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Green, Energy &amp; Environment Audits
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Certified sustainability and energy conservation assessments tracking carbon neutrality, waste, and green campus.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Green, Energy & Environment Audits"
+          subtitle="Certified sustainability and energy conservation assessments tracking carbon neutrality, waste, and green campus."
+          icon={<Sparkles className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               2022–23 to 2026–27
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Audit Report</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action Taken Report (ATR)</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Audit Report</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action Taken Report (ATR)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {greenAudits.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Green & Environment Audit Report ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Audit Report
+                      </button>
+                    </td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Green & Environment Audit ATR ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Audit ATR
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {greenAudits.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Green & Environment Audit Report ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Audit Report
-                        </button>
-                      </td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Green & Environment Audit ATR ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Audit ATR
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Section 3: IQAC Quality Initiatives (2021-22 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                IQAC Quality Initiatives
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Proactive programmes on faculty enrichment, pedagogical modernization, and academic benchmarks.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="IQAC Quality Initiatives"
+          subtitle="Proactive programmes on faculty enrichment, pedagogical modernization, and academic benchmarks."
+          icon={<Target className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               5 Academic Years (2021–22 to 2025–26)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Quality Initiative Theme / Focus</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Supporting Document</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Quality Initiative Theme / Focus</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Supporting Document</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {qualityInitiatives.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Quality Initiatives ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Initiative Report
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {qualityInitiatives.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Quality Initiatives ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Initiative Report
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Section 4: Quality Enhancement Measures (2021-22 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Quality Enhancement Measures
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Strategic interventions and deployment documents aimed at elevating teaching-learning outcomes.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Quality Enhancement Measures"
+          subtitle="Strategic interventions and deployment documents aimed at elevating teaching-learning outcomes."
+          icon={<Layers className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               5 Academic Years (2021–22 to 2025–26)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Quality Enhancement Focus</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Documentation</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Quality Enhancement Focus</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Documentation</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {qualityEnhancement.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Quality Enhancement Measures ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Document
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {qualityEnhancement.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Quality Enhancement Measures ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Document
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Section 5: Continuous Quality Improvement (CQI) Process */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Continuous Quality Improvement (CQI)
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Structured PDCA cycle ensuring systematic academic review, student outcome assessment, and corrective action.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Continuous Quality Improvement (CQI)"
+          subtitle="Structured PDCA cycle ensuring systematic academic review, student outcome assessment, and corrective action."
+          icon={<CheckCircle2 className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               PDCA Architecture
             </span>
-          </div>
-
+          }
+          as="h3"
+        >
           {/* CQI Visual Diagram Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl border border-blue-200 bg-blue-50/50 flex flex-col gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="p-3.5 rounded-xl border border-blue-200 bg-white/95 flex flex-col gap-1.5">
               <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white font-outfit text-[11px] font-black w-fit">
                 STAGE 1: PLAN
               </span>
@@ -1145,7 +1103,7 @@ function IqacAuditsEnhancementRenderer({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/50 flex flex-col gap-2">
+            <div className="p-3.5 rounded-xl border border-indigo-200 bg-white/95 flex flex-col gap-1.5">
               <span className="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-outfit text-[11px] font-black w-fit">
                 STAGE 2: DO
               </span>
@@ -1155,7 +1113,7 @@ function IqacAuditsEnhancementRenderer({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 flex flex-col gap-2">
+            <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col gap-1.5">
               <span className="px-2.5 py-0.5 rounded-full bg-amber-600 text-white font-outfit text-[11px] font-black w-fit">
                 STAGE 3: CHECK
               </span>
@@ -1165,7 +1123,7 @@ function IqacAuditsEnhancementRenderer({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 flex flex-col gap-2">
+            <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex flex-col gap-1.5">
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-outfit text-[11px] font-black w-fit">
                 STAGE 4: ACT
               </span>
@@ -1177,7 +1135,7 @@ function IqacAuditsEnhancementRenderer({
           </div>
 
           {/* CQI Year-wise Table */}
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white mt-2">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white mt-1">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead className="bg-[#002147] text-white">
@@ -1212,7 +1170,7 @@ function IqacAuditsEnhancementRenderer({
               </table>
             </div>
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -1242,10 +1200,10 @@ function BestPracticesRenderer({
   const bestPractices = qaData.bestPracticesTable || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -1267,104 +1225,99 @@ function BestPracticesRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Narrative Cards for 2 Institutional Best Practices */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl border border-blue-200 bg-blue-50/40 flex flex-col gap-3">
-            <span className="px-3 py-1 rounded-full bg-[#002147] text-white font-outfit text-xs font-black w-fit">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl border-2 border-[#002147]/25 bg-blue-50/70 flex flex-col gap-2.5 shadow-xs">
+            <span className="px-3 py-1 rounded-full bg-[#002147] text-amber-300 font-outfit text-xs font-black w-fit border border-amber-400/50">
               BEST PRACTICE – I
             </span>
             <h4 className="font-outfit font-black text-lg text-[#002147]">
               Empowerment through Value-based &amp; Skill Education
             </h4>
-            <p className="text-slate-600 leading-relaxed text-xs sm:text-sm font-medium">
+            <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
               St. Ann’s College integrates career-oriented certificate courses, communication skills, ethical values, and digital literacy into the mainstream undergraduate framework to ensure high employability and character formation for women students from diverse backgrounds.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl border border-emerald-200 bg-emerald-50/40 flex flex-col gap-3">
+          <div className="p-4 sm:p-5 rounded-2xl border-2 border-emerald-200/90 bg-emerald-50/60 flex flex-col gap-2.5 shadow-xs">
             <span className="px-3 py-1 rounded-full bg-emerald-800 text-white font-outfit text-xs font-black w-fit">
               BEST PRACTICE – II
             </span>
             <h4 className="font-outfit font-black text-lg text-emerald-950">
               Community Outreach &amp; Holistic Student Progression
             </h4>
-            <p className="text-slate-600 leading-relaxed text-xs sm:text-sm font-medium">
+            <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
               Extensive community engagement driven by NSS, NCC, and Red Ribbon Club instills compassion, civic responsibility, and leadership. Students actively lead rural health camps, literacy drives, environmental awareness, and village adoption projects.
             </p>
           </div>
         </div>
 
         {/* Year-wise Best Practice Table (2018-19 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Institutional Best Practice – I &amp; II Records
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Year-wise deployment records, evidence of success, and resources allocated.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Institutional Best Practice – I & II Records"
+          subtitle="Year-wise deployment records, evidence of success, and resources allocated."
+          icon={<Target className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               8 Academic Years (2018–19 to 2025–26)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Best Practice – I</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Best Practice – II</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Best Practice – I</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Best Practice – II</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {bestPractices.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-4 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-4 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-4">
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-slate-800 font-bold text-xs">{row.practice1Title}</span>
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.practice1Url || DEFAULT_PDF);
+                            setActivePdfTitle(`${row.year} – Best Practice I`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
+                        >
+                          <Eye className="h-3 w-3" />
+                          View Best Practice – I
+                        </button>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-slate-800 font-bold text-xs">{row.practice2Title}</span>
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.practice2Url || DEFAULT_PDF);
+                            setActivePdfTitle(`${row.year} – Best Practice II`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
+                        >
+                          <Eye className="h-3 w-3" />
+                          View Best Practice – II
+                        </button>
+                      </div>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {bestPractices.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-4 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-4 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-4">
-                        <div className="flex flex-col gap-1.5">
-                          <span className="text-slate-800 font-bold text-xs">{row.practice1Title}</span>
-                          <button
-                            onClick={() => {
-                              setActivePdfUrl(row.practice1Url || DEFAULT_PDF);
-                              setActivePdfTitle(`${row.year} – Best Practice I`);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
-                          >
-                            <Eye className="h-3 w-3" />
-                            View Best Practice – I
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex flex-col gap-1.5">
-                          <span className="text-slate-800 font-bold text-xs">{row.practice2Title}</span>
-                          <button
-                            onClick={() => {
-                              setActivePdfUrl(row.practice2Url || DEFAULT_PDF);
-                              setActivePdfTitle(`${row.year} – Best Practice II`);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
-                          >
-                            <Eye className="h-3 w-3" />
-                            View Best Practice – II
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -1394,10 +1347,10 @@ function InstitutionalDistinctivenessRenderer({
   const distinctivenessRows = qaData.institutionalDistinctivenessTable || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -1419,80 +1372,67 @@ function InstitutionalDistinctivenessRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Highlight Spotlight Card */}
-        <div className="p-8 rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/60 via-white to-blue-50/40 shadow-xs flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <span className="p-2.5 rounded-2xl bg-[#002147] text-white shadow-xs">
-              <Sparkles className="h-6 w-6 text-amber-300" />
-            </span>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700">
-                CORE INSTITUTIONAL THRUST
-              </span>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Holistic Women Empowerment through Quality Higher Education
-              </h3>
-            </div>
-          </div>
+        <SectionCard
+          title="Holistic Women Empowerment through Quality Higher Education"
+          subtitle="CORE INSTITUTIONAL THRUST"
+          icon={<Sparkles className="h-4 w-4" />}
+          as="h3"
+        >
           <p className="text-slate-700 leading-relaxed text-sm md:text-base font-medium">
             Founded with the consecrated vision of the Sisters of St. Ann, the college provides affordable, high-calibre collegiate education to young women from rural and economically disadvantaged communities. By combining academic rigour, value-oriented ethics, vocational competency, and compassionate social awareness, the institution shapes confident leaders capable of transforming families, communities, and society.
           </p>
-        </div>
+        </SectionCard>
 
         {/* Year-wise Table (2023-24 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Institutional Distinctiveness Reports
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Annual priority area reports submitted to NAAC articulating distinctive institutional impact.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Institutional Distinctiveness Reports"
+          subtitle="Annual priority area reports submitted to NAAC articulating distinctive institutional impact."
+          icon={<Award className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               2023–24 to 2025–26
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Distinctiveness Priority / Thrust Area</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Documentation</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Distinctiveness Priority / Thrust Area</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Documentation</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {distinctivenessRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <button
+                        onClick={() => {
+                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
+                          setActivePdfTitle(`Institutional Distinctiveness ${row.year}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View Distinctiveness Report (PDF)
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {distinctivenessRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`Institutional Distinctiveness ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View Distinctiveness Report (PDF)
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -1530,10 +1470,10 @@ function IqacGalleryRenderer({
   ];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -1555,71 +1495,64 @@ function IqacGalleryRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Year-wise Gallery Table (2023-24 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                Quality Events &amp; Peer Visit Portfolios
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Photographic albums cataloguing quality sustenance milestones across academic years.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          title="Quality Events & Peer Visit Portfolios"
+          subtitle="Photographic albums cataloguing quality sustenance milestones across academic years."
+          icon={<ImageIcon className="h-4 w-4" />}
+          rightSlot={
+            <span className="text-xs font-bold bg-white text-[#002147] px-3 py-1 rounded-full border border-blue-200">
               2023–24 to 2025–26
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Event Portfolio</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+          }
+          flush
+          as="h3"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#002147] text-white">
+                <tr>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Event Portfolio</th>
+                  <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {galleryRows.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
+                    <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
+                    <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
+                    <td className="px-6 py-3.5 text-center">
+                      <a
+                        href={row.galleryUrl || "/naac-peer-team"}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Explore Gallery
+                      </a>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {galleryRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <a
-                          href={row.galleryUrl || "/naac-peer-team"}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          Explore Gallery
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Featured Photographic Gallery Grid */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2.5">
-            <ImageIcon className="h-6 w-6 text-[#002147]" />
-            <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-              Featured Photographic Showcase
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <SectionCard
+          title="Featured Photographic Showcase"
+          icon={<ImageIcon className="h-4 w-4" />}
+          as="h3"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {sampleGalleryPhotos.map((photo, pIdx) => (
               <div
                 key={pIdx}
-                className="group border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 shadow-2xs hover:shadow-md transition-all flex flex-col"
+                className="group border border-blue-200/80 rounded-2xl overflow-hidden bg-white shadow-2xs hover:shadow-md transition-all flex flex-col"
               >
                 <div 
                   className="h-48 overflow-hidden cursor-pointer relative bg-slate-200"
@@ -1639,18 +1572,18 @@ function IqacGalleryRenderer({
                     </span>
                   </div>
                 </div>
-                <div className="p-4 flex flex-col gap-1.5 bg-white flex-1">
-                  <h4 className="font-outfit font-bold text-sm text-slate-900 group-hover:text-blue-700 transition-colors">
+                <div className="p-3.5 flex flex-col gap-1 bg-white flex-1">
+                  <h4 className="font-outfit font-bold text-sm text-[#002147] group-hover:text-blue-700 transition-colors">
                     {photo.title}
                   </h4>
-                  <p className="text-slate-500 text-xs leading-relaxed">
+                  <p className="text-slate-600 text-xs leading-relaxed">
                     {photo.desc}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </SectionCard>
 
       </div>
 
@@ -1701,10 +1634,10 @@ function NaacCycle1Renderer({
   const extendedDocs = qaData.extendedProfileDocs || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans flex flex-col">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans flex flex-col">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -1772,7 +1705,7 @@ function NaacCycle1Renderer({
       </div>
 
       {/* View Content */}
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-3.5 sm:p-5 bg-white flex flex-col gap-5 sm:gap-6">
 
         {/* OVERVIEW / NEW DOCUMENT 10 LAYOUT */}
         {(viewMode === "overview" || viewMode === "unified") && (
@@ -1818,41 +1751,51 @@ function NaacCycle1Renderer({
             </div>
 
             {/* Table 1: Master Documents Table (Items 1 to 9 from Doc 10) */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div>
-                  <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                    Master Accreditation Documents (Cycle-I)
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    Essential institutional submissions, assessment certifications, and verification portfolios.
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            <SectionCard
+              as="h3"
+              flush
+              icon={<FileCheck className="h-4 w-4" />}
+              title="Master Accreditation Documents (Cycle-I)"
+              subtitle="Essential institutional submissions, assessment certifications, and verification portfolios."
+              rightSlot={
+                <span className="text-xs font-bold text-[#002147] bg-white px-3 py-1 rounded-full border border-blue-200 shadow-2xs">
                   Items 1 to 9
                 </span>
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
+              }
+            >
+              <div className="overflow-hidden rounded-2xl border-2 border-[#002147]/35 shadow-md bg-blue-50">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                  <table className="w-full text-left border-collapse font-sans">
                     <thead className="bg-[#002147] text-white">
-                      <tr>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Title of Document</th>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Action / View</th>
+                      <tr className="border-b-2 border-amber-400">
+                        <th className="px-5 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center w-16 border-r border-[#1a4373] text-amber-300">S.No</th>
+                        <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold border-r border-[#1a4373]">Title of Document</th>
+                        <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center">Action / View</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-sm">
-                      {masterDocs.map((row) => (
-                        <tr key={row.sNo} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{row.sNo}</td>
-                          <td className="px-6 py-3.5 font-bold text-slate-800">{row.title}</td>
+                    <tbody className="text-sm">
+                      {masterDocs.map((row, idx) => {
+                        const isEven = idx % 2 === 0;
+                        return (
+                        <tr
+                          key={row.sNo}
+                          className={`border-b border-blue-200 transition-colors duration-150 ${
+                            isEven
+                              ? "bg-blue-50 hover:bg-amber-50/90"
+                              : "bg-blue-100/75 hover:bg-amber-50/90"
+                          }`}
+                        >
+                          <td className="px-5 py-3.5 font-bold text-[#002147] text-xs text-center border-r border-blue-200 bg-[#002147]/[0.04]">
+                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#002147]/10 text-[#002147] font-extrabold border border-blue-300">
+                              {row.sNo}
+                            </span>
+                          </td>
+                          <td className="px-6 py-3.5 font-bold text-[#002147] border-r border-blue-200">{row.title}</td>
                           <td className="px-6 py-3.5 text-center">
                             {row.sNo === 5 ? (
                               <button
                                 onClick={() => setViewMode("interactive")}
-                                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#002147] hover:bg-blue-900 text-white text-xs font-bold transition-all shadow-4xs"
+                                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#002147] hover:bg-blue-900 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                               >
                                 <Compass className="h-3.5 w-3.5 text-emerald-400" />
                                 Explore Criteria &amp; Supporting Documents
@@ -1860,7 +1803,7 @@ function NaacCycle1Renderer({
                             ) : row.sNo === 4 ? (
                               <a
                                 href="#extended-profile"
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95"
                               >
                                 <FolderOpen className="h-3.5 w-3.5" />
                                 View Extended Profile Below
@@ -1868,7 +1811,7 @@ function NaacCycle1Renderer({
                             ) : row.sNo === 6 ? (
                               <a
                                 href="#dvv-clarifications"
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95"
                               >
                                 <FileCheck className="h-3.5 w-3.5" />
                                 View DVV Clarifications Below
@@ -1880,7 +1823,7 @@ function NaacCycle1Renderer({
                                     setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/395dc0faebe1dd07d2c53322faaa55098d0e2654.pdf");
                                     setActivePdfTitle("Self-Declaration [11-01-2024]");
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
                                   Self-Declaration
@@ -1890,7 +1833,7 @@ function NaacCycle1Renderer({
                                     setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/a931936e490a29606d1ef2af64eee76d4f1ce5e0.pdf");
                                     setActivePdfTitle("Undertaking");
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
                                   Undertaking
@@ -1902,7 +1845,7 @@ function NaacCycle1Renderer({
                                   setActivePdfUrl(row.docUrl || DEFAULT_PDF);
                                   setActivePdfTitle(row.title);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                               >
                                 <Eye className="h-3.5 w-3.5" />
                                 {row.actionText || "View PDF Document"}
@@ -1910,63 +1853,76 @@ function NaacCycle1Renderer({
                             )}
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               </div>
-            </div>
+            </SectionCard>
 
             {/* Table 2: Extended Profile (Cycle-I) */}
-            <div id="extended-profile" className="flex flex-col gap-4 pt-4 border-t border-slate-200">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div>
-                  <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                    Extended Profile (Cycle-I)
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    Institutional student strength, approved full-time teacher rosters, and expenditure statements.
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+            <SectionCard
+              id="extended-profile"
+              as="h3"
+              flush
+              icon={<FolderOpen className="h-4 w-4" />}
+              title="Extended Profile (Cycle-I)"
+              subtitle="Institutional student strength, approved full-time teacher rosters, and expenditure statements."
+              rightSlot={
+                <span className="text-xs font-bold text-[#002147] bg-white px-3 py-1 rounded-full border border-blue-200 shadow-2xs">
                   11 Verified Records
                 </span>
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
+              }
+            >
+              <div className="overflow-hidden rounded-2xl border-2 border-[#002147]/35 shadow-md bg-blue-50">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                  <table className="w-full text-left border-collapse font-sans">
                     <thead className="bg-[#002147] text-white">
-                      <tr>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Metric / S.No</th>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Document Title &amp; Description</th>
-                        <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Supporting File</th>
+                      <tr className="border-b-2 border-amber-400">
+                        <th className="px-5 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center w-36 border-r border-[#1a4373] text-amber-300">Metric / S.No</th>
+                        <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold border-r border-[#1a4373]">Document Title &amp; Description</th>
+                        <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center">Supporting File</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-sm">
-                      {extendedDocs.map((row, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="px-6 py-3.5 font-black text-indigo-700 text-xs">{row.sNo}</td>
-                          <td className="px-6 py-3.5 font-bold text-slate-800">{row.title}</td>
+                    <tbody className="text-sm">
+                      {extendedDocs.map((row, idx) => {
+                        const isEven = idx % 2 === 0;
+                        return (
+                        <tr
+                          key={idx}
+                          className={`border-b border-blue-200 transition-colors duration-150 ${
+                            isEven
+                              ? "bg-blue-50 hover:bg-amber-50/90"
+                              : "bg-blue-100/75 hover:bg-amber-50/90"
+                          }`}
+                        >
+                          <td className="px-5 py-3.5 font-black text-[#002147] text-xs text-center border-r border-blue-200 bg-[#002147]/[0.04]">
+                            <span className="inline-flex px-2.5 py-1 items-center justify-center rounded-md bg-[#002147]/10 text-[#002147] font-extrabold border border-blue-300">
+                              {row.sNo}
+                            </span>
+                          </td>
+                          <td className="px-6 py-3.5 font-bold text-[#002147] border-r border-blue-200">{row.title}</td>
                           <td className="px-6 py-3.5 text-center">
                             <button
                               onClick={() => {
                                 setActivePdfUrl(row.docUrl || DEFAULT_PDF);
                                 setActivePdfTitle(`${row.sNo} - ${row.title}`);
                               }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               View Document
                             </button>
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               </div>
-            </div>
+            </SectionCard>
 
             {/* Section 3: DVV Clarifications */}
             <div id="dvv-clarifications" className="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col gap-3">
@@ -2086,10 +2042,10 @@ function AqarReportsRenderer({
   const aqarReports = qaData.aqarReports || [];
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans flex flex-col">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans flex flex-col">
       {/* Header Banner */}
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"
@@ -2111,102 +2067,120 @@ function AqarReportsRenderer({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 md:p-10 bg-white flex flex-col gap-10">
+      <div className="p-3.5 sm:p-5 bg-white flex flex-col gap-5 sm:gap-6">
 
         {/* Master AQAR Table (2018-19 to 2025-26) */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                AQAR Master Reports &amp; Portfolios
-              </h3>
-              <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Year-wise AQAR submissions to NAAC with associated criterion checklists and verification portfolios.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+        <SectionCard
+          as="h3"
+          flush
+          icon={<FileText className="h-4 w-4" />}
+          title="AQAR Master Reports & Portfolios"
+          subtitle="Year-wise AQAR submissions to NAAC with associated criterion checklists and verification portfolios."
+          rightSlot={
+            <span className="text-xs font-bold text-[#002147] bg-white px-3 py-1 rounded-full border border-blue-200 shadow-2xs">
               8 Academic Years (2018–19 to 2025–26)
             </span>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white">
+          }
+        >
+          <div className="overflow-hidden rounded-2xl border-2 border-[#002147]/35 shadow-md bg-blue-50">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-left border-collapse font-sans">
                 <thead className="bg-[#002147] text-white">
-                  <tr>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">S.No</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold">Academic Year</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">AQAR Report (PDF)</th>
-                    <th className="px-6 py-4 font-outfit text-xs uppercase tracking-wider font-bold text-center">Supporting Documents Portfolio</th>
+                  <tr className="border-b-2 border-amber-400">
+                    <th className="px-5 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center w-16 border-r border-[#1a4373] text-amber-300">
+                      S.No
+                    </th>
+                    <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold border-r border-[#1a4373]">
+                      Academic Year
+                    </th>
+                    <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center border-r border-[#1a4373]">
+                      AQAR Report (PDF)
+                    </th>
+                    <th className="px-6 py-3.5 font-outfit text-xs uppercase tracking-wider font-extrabold text-center">
+                      Supporting Documents Portfolio
+                    </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
-                  {aqarMaster.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
-                      <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
-                      <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.aqarUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`AQAR Report ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View AQAR Report
-                        </button>
-                      </td>
-                      <td className="px-6 py-3.5 text-center">
-                        {row.supportingDocsAvailable ? (
-                          <button
-                            onClick={() => setShowExplorer(true)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                          >
-                            <FolderOpen className="h-3.5 w-3.5" />
-                            Explore 207 Documents (8 Criteria)
-                          </button>
-                        ) : (
+                <tbody className="text-sm">
+                  {aqarMaster.map((row, idx) => {
+                    const isEven = idx % 2 === 0;
+                    return (
+                      <tr
+                        key={idx}
+                        className={`border-b border-blue-200 transition-colors duration-150 ${
+                          isEven
+                            ? "bg-blue-50 hover:bg-amber-50/90"
+                            : "bg-blue-100/75 hover:bg-amber-50/90"
+                        }`}
+                      >
+                        <td className="px-5 py-3.5 font-bold text-[#002147] text-xs text-center border-r border-blue-200 bg-[#002147]/[0.04]">
+                          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#002147]/10 text-[#002147] font-extrabold border border-blue-300">
+                            {idx + 1}
+                          </span>
+                        </td>
+                        <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap border-r border-blue-200">
+                          {row.year}
+                        </td>
+                        <td className="px-6 py-3.5 text-center border-r border-blue-200">
                           <button
                             onClick={() => {
-                              setActivePdfUrl(DEFAULT_PDF);
-                              setActivePdfTitle(`Supporting Documents ${row.year}`);
+                              setActivePdfUrl(row.aqarUrl || DEFAULT_PDF);
+                              setActivePdfTitle(`AQAR Report ${row.year}`);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all border border-slate-200"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
                           >
-                            <FileText className="h-3.5 w-3.5 text-slate-500" />
-                            View Documents
+                            <Eye className="h-3.5 w-3.5" />
+                            View AQAR Report
                           </button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="px-6 py-3.5 text-center">
+                          {row.supportingDocsAvailable ? (
+                            <button
+                              onClick={() => setShowExplorer(true)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                            >
+                              <FolderOpen className="h-3.5 w-3.5" />
+                              Explore 207 Documents (8 Criteria)
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => {
+                                setActivePdfUrl(DEFAULT_PDF);
+                                setActivePdfTitle(`Supporting Documents ${row.year}`);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-[#002147] text-xs font-bold transition-all border border-blue-300 shadow-xs active:scale-95 cursor-pointer"
+                            >
+                              <FileText className="h-3.5 w-3.5 text-blue-700" />
+                              View Documents
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </div>
-        </div>
+        </SectionCard>
 
         {/* Detailed Interactive Criterion & Metrics Explorer */}
         {(showExplorer || activeSubSlug) && (
-          <div className="flex flex-col gap-4 pt-6 border-t-2 border-slate-200 animate-fade-in">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <h3 className="font-outfit font-black text-xl md:text-2xl text-[#002147] tracking-tight">
-                  AQAR Criteria &amp; Supporting Documents Explorer
-                </h3>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">
-                  Complete criteria checklists, departmental parameters, and 207 verified supporting files.
-                </p>
-              </div>
+          <SectionCard
+            as="h3"
+            className="animate-fade-in"
+            icon={<Compass className="h-4 w-4" />}
+            title="AQAR Criteria & Supporting Documents Explorer"
+            subtitle="Complete criteria checklists, departmental parameters, and 207 verified supporting files."
+            rightSlot={
               <button
                 onClick={() => setShowExplorer(false)}
-                className="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200"
+                className="text-xs font-bold text-[#002147] hover:bg-blue-50 bg-white px-3 py-1.5 rounded-xl border border-blue-300 shadow-2xs cursor-pointer transition-colors"
               >
                 Hide Explorer
               </button>
-            </div>
-
+            }
+          >
             <CriterionViewer
               type="aqar"
               tagline="AQAR Reports"
@@ -2214,7 +2188,7 @@ function AqarReportsRenderer({
               aqarReports={aqarReports}
               activeSubSlug={activeSubSlug}
             />
-          </div>
+          </SectionCard>
         )}
 
       </div>
@@ -2778,9 +2752,9 @@ function GenericQualityRenderer({ slug }: { slug: string }) {
   const Icon = meta.icon;
 
   return (
-    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-[2.5rem] overflow-hidden shadow-sm font-sans">
+    <section className="bg-[#eaeff5] border-2 border-slate-200/90 rounded-2xl overflow-hidden shadow-sm font-sans">
       <div
-        className="text-white px-6 py-6 sm:px-8 sm:py-6 md:px-10 md:py-7 w-full flex flex-col justify-center border-b transition-colors duration-200"
+        className="text-white px-5 py-3.5 sm:px-6 sm:py-4 w-full flex flex-col justify-center border-b transition-colors duration-200"
         style={{
           backgroundColor: "var(--level2-bg, #002147)",
           borderColor: "var(--level2-border, rgba(49, 46, 129, 0.2))"

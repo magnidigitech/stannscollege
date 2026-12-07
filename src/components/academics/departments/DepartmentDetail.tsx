@@ -7,6 +7,7 @@ import {
   ExternalLink, Calendar, Award, BookOpen, GraduationCap, Briefcase, Trophy, FileCheck
 } from "lucide-react";
 import { SubtextBox } from "@/components/ui/Heading1Notch";
+import { PageBannerHeading, SectionCard } from "@/components/ui/CollegiateHeadings";
 import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
 import academicsData from "@/components/academics/academics-data.json";
 import { getDepartment } from "@/lib/sanity";
@@ -651,36 +652,22 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
     <div className="flex flex-col gap-5 sm:gap-6 animate-fadeIn font-sans pb-16">
 
       {/* ============================================================== */}
-      {/* 1. DEPARTMENT HEADING & SUBTEXT (Specified Departments Only)    */}
+      {/* 1. DEPARTMENT HEADING (LEVEL 1 COLLEGIATE NAVY BANNER)         */}
       {/* ============================================================== */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 border-b border-slate-200/90 pb-4">
-        <div className="flex flex-col gap-1">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Building className="h-3.5 w-3.5 text-[#002147]" /> Academic Department
-          </span>
-          <h1 className="font-outfit text-2xl sm:text-3xl md:text-4xl font-black text-[#002147] tracking-tight">
-            {deptName}
-          </h1>
-
-          {/* Subtext rendered strictly when present for specified departments */}
-          {deptSubtext && (
-            <div className="mt-0.5">
-              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 italic bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">
-                {deptSubtext}
-              </span>
-            </div>
-          )}
-
-          <div className="h-1 w-16 bg-[#002147] rounded-full mt-1.5"></div>
-        </div>
-
-        <button
-          onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
-          className="inline-flex items-center justify-center gap-2 bg-[#002147] hover:bg-[#00387a] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95 cursor-pointer shrink-0 self-start sm:self-auto"
-        >
-          <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
-        </button>
-      </div>
+      <PageBannerHeading
+        eyebrow="Academic Department"
+        icon={<Building className="h-4 w-4" />}
+        title={deptName}
+        subtitle={deptSubtext || undefined}
+        rightSlot={
+          <button
+            onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
+            className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
+          >
+            <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
+          </button>
+        }
+      />
 
       {/* ============================================================== */}
       {/* 2. AUTHENTIC INTRO PARAGRAPH                                   */}
@@ -693,15 +680,7 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
       {/* ============================================================== */}
       {/* SECTION 1: PROGRAMMES OFFERED (6 COLUMNS)                       */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Programmes Offered
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-        </div>
+      <SectionCard flush title={<>Programmes Offered</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -731,20 +710,14 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* SECTION 2: FACULTY DIRECTORY                                   */}
       {/* ============================================================== */}
-      <div className="flex flex-col gap-2">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Faculty Directory
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Faculty Directory</>}>
 
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#002147]/40 transition-all">
+        <div className="bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#002147]/40 transition-all">
           <div className="flex items-start gap-3.5">
             <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-[#002147]/5 text-[#002147] flex items-center justify-center shrink-0 border border-[#002147]/10">
               <Users className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -766,74 +739,67 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             View Faculty Profiles <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </SectionCard>
 
       {/* ============================================================== */}
       {/* SECTION 3: CURRICULUM & LEARNING OUTCOMES (TABLE 2 WITH YEAR)  */}
       {/* ============================================================== */}
       {renderedCurriculumDocs.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Curriculum &amp; Learning Outcomes
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
+      <SectionCard flush icon={<BookOpen className="h-4 w-4" />}
+          title="Curriculum & Learning Outcomes"
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-2.5">
+              {table2Years.length > 1 ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider flex items-center gap-1">
+                    <Calendar className="h-3 w-3 text-[#002147]" /> Year:
+                  </span>
+                  <select
+                    value={table2Year}
+                    onChange={(e) => setTable2Year(e.target.value)}
+                    aria-label="Select Academic Year"
+                    className="bg-white border-2 border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
+                  >
+                    {table2Years.map((y) => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                </div>
+              ) : table2Years.length === 1 ? (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider flex items-center gap-1">
+                    <Calendar className="h-3 w-3 text-[#002147]" /> Year:
+                  </span>
+                  <span className="bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
+                    {table2Years[0]}
+                  </span>
+                </div>
+              ) : null}
 
-          {/* Academic Year Dropdown for Table 2 */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {table2Years.length > 1 ? (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                  <Calendar className="h-3 w-3 text-[#002147]" /> Year:
-                </span>
-                <select
-                  value={table2Year}
-                  onChange={(e) => setTable2Year(e.target.value)}
-                  aria-label="Select Academic Year"
-                  className="bg-white border-2 border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
-                >
-                  {table2Years.map((y) => (
-                    <option key={y} value={y}>{y}</option>
-                  ))}
-                </select>
-              </div>
-            ) : table2Years.length === 1 ? (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                  <Calendar className="h-3 w-3 text-[#002147]" /> Year:
-                </span>
-                <span className="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
-                  {table2Years[0]}
-                </span>
-              </div>
-            ) : null}
-
-            {programmes.length > 1 && (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Programme:</span>
-                <select
-                  value={curriculumProg}
-                  onChange={(e) => setCurriculumProg(e.target.value)}
-                  aria-label="Select Programme"
-                  className="bg-white border-2 border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
-                >
-                  {programmes.map((p, idx) => (
-                    <option key={idx} value={p.name}>{p.name}</option>
-                  ))}
-                </select>
-              </div>
-            )}
-          </div>
-        </div>
+              {programmes.length > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Programme:</span>
+                  <select
+                    value={curriculumProg}
+                    onChange={(e) => setCurriculumProg(e.target.value)}
+                    aria-label="Select Programme"
+                    className="bg-white border-2 border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
+                  >
+                    {programmes.map((p, idx) => (
+                      <option key={idx} value={p.name}>{p.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          }>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="p-3 px-4 sm:px-5 border-b border-[#001733] bg-[#002147] text-white flex items-center justify-between">
-            <span className="text-xs font-black text-white uppercase tracking-wider">
+          <div className="py-2 px-4 sm:px-5 border-b border-blue-200 bg-blue-50/95 text-[#002147] flex items-center justify-between">
+            <span className="text-xs font-extrabold text-[#002147] uppercase tracking-wider">
               Curriculum Documents ({table2Year})
             </span>
-            <span className="text-[11px] text-blue-200 font-bold">{curriculumProg}</span>
+            <span className="text-[11px] text-blue-700 font-bold">{curriculumProg}</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
@@ -874,47 +840,40 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 4: STUDENT STRENGTH, RESULTS & PASS PERCENTAGE (TABLE 3)*/}
       {/* ============================================================== */}
       {table3AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Student Strength, Results &amp; Pass Percentage
-            </h2>
-            <p className="text-xs text-slate-500 font-semibold mt-0.5">Outgoing Batch – Student Strength and Pass Percentage</p>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table3Years.length > 1 ? (
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
-              <select
-                value={table3Year}
-                onChange={(e) => setTable3Year(e.target.value)}
-                aria-label="Filter Outgoing Batch Year"
-                className="bg-white border-2 border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
-              >
-                <option value="All">All Years</option>
-                {table3Years.map((y) => (
-                  <option key={y} value={y}>{y}</option>
-                ))}
-              </select>
-            </div>
-          ) : table3Years.length === 1 ? (
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Academic Year:</span>
-              <span className="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
-                {table3Years[0]}
-              </span>
-            </div>
-          ) : null}
-        </div>
+      <SectionCard flush title="Student Strength, Results & Pass Percentage"
+          subtitle="Outgoing Batch – Student Strength and Pass Percentage"
+          rightSlot={
+            table3Years.length > 1 ? (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Year:</span>
+                <select
+                  value={table3Year}
+                  onChange={(e) => setTable3Year(e.target.value)}
+                  aria-label="Filter Outgoing Batch Year"
+                  className="bg-white border-2 border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147] shadow-xs cursor-pointer focus:outline-none focus:border-[#002147]"
+                >
+                  <option value="All">All Years</option>
+                  {table3Years.map((y) => (
+                    <option key={y} value={y}>{y}</option>
+                  ))}
+                </select>
+              </div>
+            ) : table3Years.length === 1 ? (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#002147] uppercase tracking-wider">Academic Year:</span>
+                <span className="bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-xs font-bold text-[#002147]">
+                  {table3Years[0]}
+                </span>
+              </div>
+            ) : undefined
+          }>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -956,23 +915,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 5: UNIVERSITY RANKS & ACHIEVEMENTS (TABLE 4 WITH YEAR) */}
       {/* ============================================================== */}
       {table4AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              University Ranks &amp; Academic Achievements
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table4Years.length > 1 ? (
+      <SectionCard flush
+          title={<>University Ranks &amp; Academic Achievements</>}
+          rightSlot={table4Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -994,8 +946,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table4Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1046,23 +998,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 6: YEAR-WISE PLACEMENT SUMMARY (TABLE 5 WITH YEAR)     */}
       {/* ============================================================== */}
       {table5AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Year-wise Placement Summary
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table5Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Year-wise Placement Summary</>}
+          rightSlot={table5Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1084,8 +1029,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table5Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1121,23 +1066,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 7: STUDENT PROGRESSION TO HIGHER EDUCATION (TABLE 6)   */}
       {/* ============================================================== */}
       {table6AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Student Progression to Higher Education
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table6Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Student Progression to Higher Education</>}
+          rightSlot={table6Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1159,8 +1097,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table6Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1205,23 +1143,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 8: COMPETITIVE EXAMINATIONS SUMMARY (TABLE 7)          */}
       {/* ============================================================== */}
       {table7AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Students Qualifying in Competitive Examinations
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table7Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Students Qualifying in Competitive Examinations</>}
+          rightSlot={table7Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1243,8 +1174,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table7Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1294,23 +1225,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 9: MEMORANDA OF UNDERSTANDING (TABLE 8 WITH YEAR)      */}
       {/* ============================================================== */}
       {table8AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Memoranda of Understanding (MoUs) &amp; Collaborations
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table8Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Memoranda of Understanding (MoUs) &amp; Collaborations</>}
+          rightSlot={table8Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1332,8 +1256,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table8Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1383,23 +1307,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 10: DEPARTMENTAL BEST PRACTICES (TABLE 9 WITH YEAR)    */}
       {/* ============================================================== */}
       {table9AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Departmental Best Practices
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table9Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Departmental Best Practices</>}
+          rightSlot={table9Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1421,8 +1338,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table9Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1467,23 +1384,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 11: ADD-ON / CERTIFICATE COURSES (TABLE 10)            */}
       {/* ============================================================== */}
       {table10AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Departmental Add-on / Certificate Courses
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table10Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Departmental Add-on / Certificate Courses</>}
+          rightSlot={table10Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1505,8 +1415,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table10Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1557,23 +1467,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 12: ACTIVITIES, EVENTS & PROGRAMMES (TABLE 11 WITH YEAR)*/}
       {/* ============================================================== */}
       {table11AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Departmental Activities, Events &amp; Celebrations
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table11Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Departmental Activities, Events &amp; Celebrations</>}
+          rightSlot={table11Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1595,8 +1498,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table11Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1641,23 +1544,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 13: STUDENT EXTERNAL ACHIEVEMENTS (TABLE 12 WITH YEAR) */}
       {/* ============================================================== */}
       {table12AllData.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Student External Achievements &amp; Participation
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {table12Years.length > 1 ? (
+      <SectionCard flush
+          title={<>Student External Achievements &amp; Participation</>}
+          rightSlot={table12Years.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1679,8 +1575,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {table12Years[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1733,20 +1629,14 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 14: YEAR-WISE ANNUAL ACTIVITY REPORTS (TABLE 13)       */}
       {/* ============================================================== */}
       {table13Data.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div>
-          <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-            Year-wise Annual Activity Reports
-          </h2>
-          <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-        </div>
+      <SectionCard flush title={<>Year-wise Annual Activity Reports</>}>
 
         <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -1779,23 +1669,16 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </table>
           </div>
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* ============================================================== */}
       {/* SECTION 15: PHOTO GALLERY (WITH YEAR & CAPTIONS)               */}
       {/* ============================================================== */}
       {uploadedPhotos.length > 0 && (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="font-outfit text-lg sm:text-xl font-black text-[#002147] tracking-tight">
-              Photo Gallery
-            </h2>
-            <div className="h-0.5 w-12 bg-[#002147] rounded-full mt-1"></div>
-          </div>
-
-          {galleryYears.length > 1 ? (
+      <SectionCard
+          title={<>Photo Gallery</>}
+          rightSlot={galleryYears.length > 1 ? (
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Year:</span>
               <select
@@ -1817,8 +1700,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                 {galleryYears[0]}
               </span>
             </div>
-          ) : null}
-        </div>
+          ) : undefined}
+        >
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 mt-1">
           {filteredGallery.map((photo, idx) => (
@@ -1855,7 +1738,7 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
             </div>
           ))}
         </div>
-      </div>
+      </SectionCard>
       )}
 
       {/* PDF Document Preview Modal */}
