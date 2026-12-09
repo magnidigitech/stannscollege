@@ -7,6 +7,13 @@ const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -46,13 +53,13 @@ export async function GET() {
         certificatesUrl: d.certificatesUrl || "",
         displayOrder: d.displayOrder || 0,
       }));
-      return NextResponse.json({ success: true, documents: formatted });
+      return NextResponse.json({ success: true, documents: formatted }, { headers: NO_STORE_HEADERS });
     }
 
-    return NextResponse.json({ success: true, documents: DEFAULT_FACULTY_POLICY_DOCS });
+    return NextResponse.json({ success: true, documents: DEFAULT_FACULTY_POLICY_DOCS }, { headers: NO_STORE_HEADERS });
   } catch (err: any) {
     console.error("Failed to fetch faculty policy documents from Sanity:", err);
-    return NextResponse.json({ success: true, documents: DEFAULT_FACULTY_POLICY_DOCS });
+    return NextResponse.json({ success: true, documents: DEFAULT_FACULTY_POLICY_DOCS }, { headers: NO_STORE_HEADERS });
   }
 }
 

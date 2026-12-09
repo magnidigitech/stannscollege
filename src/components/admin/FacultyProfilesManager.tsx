@@ -624,7 +624,7 @@ export function FacultyProfilesManager() {
 
     try {
 
-      const res = await fetch("/api/admin/faculty-gallery");
+      const res = await fetch("/api/admin/faculty-gallery", { cache: "no-store" });
 
       const data = await res.json();
 
@@ -926,7 +926,7 @@ export function FacultyProfilesManager() {
 
     try {
 
-      const res = await fetch("/api/admin/faculty-policies");
+      const res = await fetch("/api/admin/faculty-policies", { cache: "no-store" });
 
       const data = await res.json();
 
@@ -1172,7 +1172,7 @@ export function FacultyProfilesManager() {
 
     try {
 
-      const res = await fetch("/api/admin/faculty");
+      const res = await fetch("/api/admin/faculty", { cache: "no-store" });
 
       const data = await res.json();
 

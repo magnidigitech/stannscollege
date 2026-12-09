@@ -274,6 +274,94 @@ function getEmbedUrl(url: string) {
   return url;
 }
 
+function normalizeDeptText(val: string): string {
+  return (val || "")
+    .toLowerCase()
+    .replace(/^\d+\.\s*/, "")
+    .replace(/^department\s+of\s+/i, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function matchesDepartment(memberDeptRaw: string, dept: DepartmentItem): boolean {
+  const m = normalizeDeptText(memberDeptRaw);
+  const d = normalizeDeptText(dept.name);
+  const slug = (dept.slug || "").toLowerCase();
+  if (!m) return false;
+
+  if (slug.includes("mca") || d.includes("(mca)")) {
+    return m === "mca" || m.includes("master of computer applications");
+  }
+  if (slug.includes("mba") || d.includes("business administration")) {
+    return m === "mba" || m.includes("business administration");
+  }
+  if (slug.includes("computer-science-applications") || d.includes("computer science & applications")) {
+    return (
+      !m.includes("mca") &&
+      (m.includes("computer science") || m === "bca" || m.includes("artificial intelligence") || m === "ai")
+    );
+  }
+  if (slug.includes("oriental") || d.includes("oriental")) {
+    return m.includes("oriental") || m.includes("telugu") || m.includes("sanskrit") || m.includes("hindi");
+  }
+  if (slug.includes("library") || d.includes("library")) {
+    return m.includes("library");
+  }
+  return m === d || m.includes(d) || d.includes(m);
+}
+
+function CategoryUploadedDocsPanel({
+  title,
+  docs,
+  onOpenPdf,
+}: {
+  title: string;
+  docs: any[];
+  onOpenPdf: (url?: string, title?: string) => void;
+}) {
+  if (!docs || docs.length === 0) return null;
+  return (
+    <div className="space-y-3 pt-2 border-t border-slate-100">
+      <div className="flex items-center justify-between gap-2">
+        <h5 className="font-outfit font-extrabold text-[#002147] text-sm sm:text-base">{title}</h5>
+        <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Live Sanity Documents ({docs.length})
+        </span>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {docs.map((doc: any, idx: number) => (
+          <div
+            key={doc._id || doc.id || idx}
+            className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-between gap-3 hover:border-blue-300 transition-all"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                {doc.year && (
+                  <span className="text-[10px] font-black uppercase text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">
+                    {doc.year}
+                  </span>
+                )}
+                <h6 className="font-outfit font-bold text-xs sm:text-sm text-[#002147] truncate">
+                  {doc.title}
+                </h6>
+              </div>
+              {doc.subtitle && <p className="text-[11px] text-slate-500 truncate">{doc.subtitle}</p>}
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenPdf(doc.fileUrl, doc.title)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] text-white hover:bg-blue-900 font-bold text-xs shrink-0 cursor-pointer transition-all"
+            >
+              <Eye className="w-3.5 h-3.5 text-amber-300" />
+              <span>View PDF</span>
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 interface FacultyClientPortalProps {
   initialMembers?: any[];
   initialSections?: any[];
@@ -440,7 +528,7 @@ export default function FacultyClientPortal({
   useEffect(() => {
     async function fetchPolicies() {
       try {
-        const res = await fetch("/api/faculty-policies");
+        const res = await fetch("/api/faculty-policies", { cache: "no-store" });
         const data = await res.json();
         if (data.success && Array.isArray(data.documents) && data.documents.length > 0) {
           setLivePolicyDocs(data.documents);
@@ -496,53 +584,70 @@ export default function FacultyClientPortal({
     );
   }, [allFdpReports, fdpArchiveSearchQuery]);
 
-  // Compute teaching members list with dynamic photo, profile slug, PDF & details lookup
+  const hasLiveSanityFaculty = Array.isArray(initialMembers) && initialMembers.length > 0;
+
+  const staticTeachingLookup = useMemo(() => {
+    const map = new Map<string, any>();
+    (FACULTY_DATA.teachingFaculty || []).forEach((m) => {
+      if (m.employeeId && m.employeeId !== "—") {
+        map.set(m.employeeId.trim().toUpperCase(), m);
+      }
+      map.set(normalizeKey(m.name), m);
+    });
+    return map;
+  }, []);
+
+  // Compute teaching members list with Sanity as single source of truth when available
   const teachingStaff = useMemo(() => {
-    const rawList = FACULTY_DATA.teachingFaculty || [];
-    return rawList.map((member) => {
+    const enrichMember = (member: any, fallbackIdx: number) => {
       const normName = normalizeKey(member.name);
       const empId = (member.employeeId || "").trim().toUpperCase();
+      const staticExtra =
+        (empId && staticTeachingLookup.get(empId)) || staticTeachingLookup.get(normName);
 
       // Look up slug
       let slug = member.slug || "";
-      if (empId && profileSlugMap[empId]) {
-        slug = profileSlugMap[empId];
-      } else {
-        for (const [key, val] of Object.entries(profileSlugMap)) {
-          if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
-            slug = val;
-            break;
+      if (!slug) {
+        if (empId && profileSlugMap[empId]) slug = profileSlugMap[empId];
+        else {
+          for (const [key, val] of Object.entries(profileSlugMap)) {
+            if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
+              slug = val;
+              break;
+            }
           }
         }
       }
 
-      // Look up photo by employeeId first, then name
+      // Look up photo
       let photo = member.imageUrl || "";
-      if (empId && profilePhotoMap[empId]) {
-        photo = profilePhotoMap[empId];
-      } else {
-        for (const [key, val] of Object.entries(profilePhotoMap)) {
-          if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
-            photo = val;
-            break;
+      if (!photo) {
+        if (empId && profilePhotoMap[empId]) photo = profilePhotoMap[empId];
+        else {
+          for (const [key, val] of Object.entries(profilePhotoMap)) {
+            if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
+              photo = val;
+              break;
+            }
           }
         }
       }
 
-      // Look up custom uploaded PDF from Admin by employeeId first, then name
-      let pdf = (member as any).pdfUrl || "";
-      if (empId && profilePdfMap[empId]) {
-        pdf = profilePdfMap[empId];
-      } else {
-        for (const [key, val] of Object.entries(profilePdfMap)) {
-          if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
-            pdf = val;
-            break;
+      // Look up custom uploaded PDF
+      let pdf = member.profilePdfUrl || member.pdfUrl || "";
+      if (!pdf) {
+        if (empId && profilePdfMap[empId]) pdf = profilePdfMap[empId];
+        else {
+          for (const [key, val] of Object.entries(profilePdfMap)) {
+            if (normalizeKey(key) === normName || normName.includes(normalizeKey(key)) || normalizeKey(key).includes(normName)) {
+              pdf = val;
+              break;
+            }
           }
         }
       }
 
-      // Look up full details from Sanity / Admin by employeeId first, then name
+      // Look up full details
       let details: any = null;
       if (empId && profileDetailsMap[empId]) {
         details = profileDetailsMap[empId];
@@ -555,21 +660,92 @@ export default function FacultyClientPortal({
         }
       }
 
-      // If custom uploaded PDF exists, use it; otherwise, use default Faculty Website Profile View.pdf
       const finalPdfUrl = pdf && (pdf.startsWith("http") || pdf.startsWith("/")) ? pdf : DEFAULT_PDF;
 
       return {
         ...member,
+        sNo: fallbackIdx + 1,
+        employeeId: member.employeeId || staticExtra?.employeeId || "—",
+        department: member.department || staticExtra?.department || "Academic Department",
+        designation: member.designation || staticExtra?.designation || "Faculty Member",
+        qualification: member.qualification || staticExtra?.qualification || "Postgraduate / Doctoral",
+        dateOfJoining: member.dateOfJoining || staticExtra?.dateOfJoining || "—",
+        rejoiningDate: member.rejoiningDate || staticExtra?.rejoiningDate || "",
+        experience: member.experience || staticExtra?.experience || "—",
         profileSlug: slug || undefined,
         imageUrl: photo || details?.profilePhotoUrl || undefined,
         pdfUrl: finalPdfUrl,
-        frsId: details?.frsId || (member as any).frsId || "",
-        aicteId: details?.aicteId || (member as any).aicteId || "",
-        institutionalRole: details?.institutionalRole || (member as any).institutionalRole || "",
-        committeeRoles: details?.committeeRoles || (member as any).committeeRoles || []
+        frsId: member.frsId || details?.frsId || "",
+        aicteId: member.aicteId || details?.aicteId || "",
+        institutionalRole: member.institutionalRole || details?.institutionalRole || "",
+        committeeRoles:
+          member.committeeRoles?.length ? member.committeeRoles : details?.committeeRoles || [],
+      };
+    };
+
+    if (hasLiveSanityFaculty) {
+      const liveTeaching = (initialMembers || []).filter(
+        (m: any) => (m.staffType === "teaching" || !m.staffType) && m.showOnWebsite !== false
+      );
+      return liveTeaching.map((m: any, idx: number) => enrichMember(m, idx));
+    }
+
+    const rawList = FACULTY_DATA.teachingFaculty || [];
+    return rawList.map((member, idx) => enrichMember(member, idx));
+  }, [hasLiveSanityFaculty, initialMembers, staticTeachingLookup, profileSlugMap, profilePhotoMap, profilePdfMap, profileDetailsMap]);
+
+  // Section B Department Cards synchronized from live teachingStaff when Sanity is active
+  const departmentCards = useMemo(() => {
+    return (FACULTY_DATA.departments || []).map((dept) => {
+      if (!hasLiveSanityFaculty) {
+        return {
+          ...dept,
+          membersList: dept.members && dept.members.length > 0 ? dept.members : dept.facultyNames.map((name) => ({ name })),
+          memberCount: dept.facultyNames.length,
+        };
+      }
+
+      let matched = teachingStaff.filter((m) => matchesDepartment(m.department || "", dept));
+      if (matched.length === 0 && dept.slug === "department-of-mca" && dept.facultyNames.length > 0) {
+        const mcaNameSet = new Set(dept.facultyNames.map((n) => normalizeKey(n)));
+        matched = teachingStaff.filter((m) => mcaNameSet.has(normalizeKey(m.name)));
+      }
+
+      return {
+        ...dept,
+        membersList: matched,
+        memberCount: matched.length,
       };
     });
-  }, [profileSlugMap, profilePhotoMap, profilePdfMap, profileDetailsMap]);
+  }, [hasLiveSanityFaculty, teachingStaff]);
+
+  // Non-Teaching Staff grouped by category from Sanity when active (Section C)
+  const nonTeachingStaffByCategory = useMemo(() => {
+    if (!hasLiveSanityFaculty) {
+      return FACULTY_DATA.nonTeachingStaff;
+    }
+
+    const nonTeachingAll = (initialMembers || []).filter(
+      (m: any) => m.staffType !== "teaching" && m.staffType !== "visiting" && m.showOnWebsite !== false
+    );
+
+    const administrative: any[] = [];
+    const technical: any[] = [];
+    const support: any[] = [];
+
+    nonTeachingAll.forEach((m: any) => {
+      const deptLower = (m.department || "").toLowerCase();
+      if (m.staffType === "technical" || deptLower.includes("technical") || deptLower.includes("laboratory")) {
+        technical.push({ ...m, sNo: technical.length + 1 });
+      } else if (m.staffType === "support" || deptLower.includes("support") || deptLower.includes("contingent")) {
+        support.push({ ...m, sNo: support.length + 1 });
+      } else {
+        administrative.push({ ...m, sNo: administrative.length + 1 });
+      }
+    });
+
+    return { administrative, technical, support };
+  }, [hasLiveSanityFaculty, initialMembers]);
 
   // Map of faculty by Employee ID and Normalized Name for quick department lookups
   const facultyLookupMap = useMemo(() => {
@@ -593,22 +769,17 @@ export default function FacultyClientPortal({
       "mr. p. venkata subbaiah"
     ];
 
-    const dynamicVisiting = (initialMembers || []).filter(
-      (m: any) =>
-        m.staffType === "visiting" &&
-        !DUMMY_VISITING_NAMES.includes((m.name || m.facultyName || "").trim().toLowerCase())
-    );
-    const staticVisiting = FACULTY_DATA.visitingFaculty?.members || [];
-    const combined: any[] = [];
-    const seen = new Set<string>();
-
-    dynamicVisiting.forEach((m: any) => {
-      const key = (m.employeeId || m.facultyId || m.name || "").trim().toLowerCase();
-      if (key && !seen.has(key)) {
-        seen.add(key);
-        combined.push({
-          sNo: combined.length + 1,
-          employeeId: m.employeeId || m.facultyId || `SACW-VF-${String(combined.length + 1).padStart(3, "0")}`,
+    if (hasLiveSanityFaculty) {
+      return (initialMembers || [])
+        .filter(
+          (m: any) =>
+            m.staffType === "visiting" &&
+            m.showOnWebsite !== false &&
+            !DUMMY_VISITING_NAMES.includes((m.name || m.facultyName || "").trim().toLowerCase())
+        )
+        .map((m: any, idx: number) => ({
+          sNo: idx + 1,
+          employeeId: m.employeeId || m.facultyId || `SACW-VF-${String(idx + 1).padStart(3, "0")}`,
           name: m.name || m.facultyName,
           designation: m.designation || "Adjunct Faculty",
           department: m.department || "Academic Department",
@@ -618,36 +789,17 @@ export default function FacultyClientPortal({
           specialization: m.specialization || (Array.isArray(m.areaOfExpertise) ? m.areaOfExpertise.join(", ") : m.areaOfExpertise) || "",
           profilePdfUrl: m.profilePdfUrl || m.facultyProfilePdfUrl || DEFAULT_PDF,
           imageUrl: m.imageUrl || m.profilePhotoUrl || "/images/Crest_Logo.png",
-        });
-      }
-    });
+        }));
+    }
 
-    staticVisiting.forEach((m: any) => {
-      const key = (m.employeeId || m.name || "").trim().toLowerCase();
-      if (key && !seen.has(key)) {
-        seen.add(key);
-        const normName = normalizeKey(m.name);
-        const empId = (m.employeeId || "").trim().toUpperCase();
-
-        let photo = m.imageUrl || "/images/Crest_Logo.png";
-        if (empId && profilePhotoMap[empId]) photo = profilePhotoMap[empId];
-        else if (profilePhotoMap[normName]) photo = profilePhotoMap[normName];
-
-        let pdf = m.profilePdfUrl || "";
-        if (empId && profilePdfMap[empId]) pdf = profilePdfMap[empId];
-        else if (profilePdfMap[normName]) pdf = profilePdfMap[normName];
-
-        combined.push({
-          ...m,
-          sNo: combined.length + 1,
-          imageUrl: photo || "/images/Crest_Logo.png",
-          profilePdfUrl: pdf || m.profilePdfUrl || DEFAULT_PDF,
-        });
-      }
-    });
-
-    return combined;
-  }, [initialMembers, profilePhotoMap, profilePdfMap]);
+    const staticVisiting = FACULTY_DATA.visitingFaculty?.members || [];
+    return staticVisiting.map((m: any, idx: number) => ({
+      ...m,
+      sNo: idx + 1,
+      imageUrl: m.imageUrl || "/images/Crest_Logo.png",
+      profilePdfUrl: m.profilePdfUrl || DEFAULT_PDF,
+    }));
+  }, [hasLiveSanityFaculty, initialMembers]);
 
   // Event Gallery & Toast States
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -662,7 +814,7 @@ export default function FacultyClientPortal({
   useEffect(() => {
     async function loadLiveAlbums() {
       try {
-        const res = await fetch("/api/faculty-gallery");
+        const res = await fetch("/api/faculty-gallery", { cache: "no-store" });
         const data = await res.json();
         if (data.success && Array.isArray(data.albums) && data.albums.length > 0) {
           setEventAlbums(data.albums);
@@ -971,9 +1123,9 @@ export default function FacultyClientPortal({
                               }}
                               className="w-full bg-slate-50 border-2 border-slate-200 rounded-xl pl-4 pr-10 py-2.5 text-xs sm:text-sm font-extrabold text-[#002147] focus:outline-none focus:ring-2 focus:ring-[#002147]/20 focus:border-[#002147] appearance-none cursor-pointer shadow-sm"
                             >
-                              {FACULTY_DATA.departments.map((dept) => (
+                              {departmentCards.map((dept) => (
                                 <option key={dept.name} value={dept.name}>
-                                  {dept.name} ({dept.facultyNames.length} Faculty)
+                                  {dept.name} ({dept.memberCount} Faculty)
                                 </option>
                               ))}
                             </select>
@@ -983,7 +1135,7 @@ export default function FacultyClientPortal({
 
                         {/* Department Card */}
                         <div className="flex flex-col gap-8">
-                          {FACULTY_DATA.departments
+                          {departmentCards
                             .filter((dept) => dept.name === selectedDeptCard)
                             .map((dept) => (
                               <div
@@ -1009,7 +1161,7 @@ export default function FacultyClientPortal({
                                     </div>
                                   </div>
                                   <span className="px-3 py-1 rounded-xl bg-blue-50 border border-blue-200 text-[#002147] text-xs font-black shrink-0 self-start sm:self-auto">
-                                    {dept.facultyNames.length} Faculty Member{dept.facultyNames.length !== 1 ? "s" : ""}
+                                    {dept.memberCount} Faculty Member{dept.memberCount !== 1 ? "s" : ""}
                                   </span>
                                 </div>
 
@@ -1021,7 +1173,7 @@ export default function FacultyClientPortal({
 
                                 {/* Member Cards */}
                                 <div className="flex flex-col gap-4">
-                                  {(dept.members && dept.members.length > 0 ? dept.members : dept.facultyNames.map(name => ({ name }))).map((rawMem: any, mIdx) => {
+                                  {dept.membersList.map((rawMem: any, mIdx: number) => {
                                     const facultyName = typeof rawMem === 'string' ? rawMem : rawMem.name;
                                     const rawEmpId = (typeof rawMem === 'object' && rawMem.employeeId ? rawMem.employeeId : "").trim().toUpperCase();
                                     const normName = normalizeKey(facultyName);
@@ -1142,7 +1294,7 @@ export default function FacultyClientPortal({
                                 Non-Teaching &amp; Administrative Staff
                               </h4>
                               <p className="text-xs text-slate-500 font-medium">
-                                Total Staff: {FACULTY_DATA.nonTeachingStaff.administrative.length + FACULTY_DATA.nonTeachingStaff.technical.length + FACULTY_DATA.nonTeachingStaff.support.length} Members
+                                Total Staff: {nonTeachingStaffByCategory.administrative.length + nonTeachingStaffByCategory.technical.length + nonTeachingStaffByCategory.support.length} Members
                               </p>
                             </div>
                           </div>
@@ -1158,7 +1310,7 @@ export default function FacultyClientPortal({
                                 : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                             }`}
                           >
-                            Administrative Staff ({FACULTY_DATA.nonTeachingStaff.administrative.length})
+                            Administrative Staff ({nonTeachingStaffByCategory.administrative.length})
                           </button>
                           <button
                             onClick={() => setActiveNonTeachingTab("technical")}
@@ -1168,7 +1320,7 @@ export default function FacultyClientPortal({
                                 : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                             }`}
                           >
-                            Laboratory &amp; Technical Support Staff ({FACULTY_DATA.nonTeachingStaff.technical.length})
+                            Laboratory &amp; Technical Support Staff ({nonTeachingStaffByCategory.technical.length})
                           </button>
                           <button
                             onClick={() => setActiveNonTeachingTab("support")}
@@ -1178,7 +1330,7 @@ export default function FacultyClientPortal({
                                 : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                             }`}
                           >
-                            Contingent Staff ({FACULTY_DATA.nonTeachingStaff.support.length})
+                            Contingent Staff ({nonTeachingStaffByCategory.support.length})
                           </button>
                         </div>
 
@@ -1198,12 +1350,14 @@ export default function FacultyClientPortal({
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs sm:text-[13px]">
-                              {FACULTY_DATA.nonTeachingStaff[activeNonTeachingTab].map((m: any) => {
+                              {(nonTeachingStaffByCategory[
+                                activeNonTeachingTab === "contingent" ? "support" : activeNonTeachingTab
+                              ] || []).map((m: any) => {
                                 const normName = normalizeKey(m.name);
-                                const photo = profilePhotoMap[normName] || profilePhotoMap[m.name] || "";
-                                const pdf = profilePdfMap[normName] || profilePdfMap[m.name] || DEFAULT_PDF;
+                                const photo = m.imageUrl || profilePhotoMap[normName] || profilePhotoMap[m.name] || "";
+                                const pdf = m.profilePdfUrl || profilePdfMap[normName] || profilePdfMap[m.name] || DEFAULT_PDF;
                                 const staffClassification = activeNonTeachingTab === "administrative" ? "Administrative Staff" : activeNonTeachingTab === "technical" ? "Laboratory & Technical Support Staff" : "Contingent Staff";
-                                const staffDept = activeNonTeachingTab === "administrative" ? "Administration" : activeNonTeachingTab === "technical" ? "Technical & Laboratory Support" : "Campus Support & Maintenance";
+                                const staffDept = m.department || (activeNonTeachingTab === "administrative" ? "Administration" : activeNonTeachingTab === "technical" ? "Technical & Laboratory Support" : "Campus Support & Maintenance");
 
                                 const staffProfile = {
                                   ...m,
@@ -1655,6 +1809,12 @@ export default function FacultyClientPortal({
                             </table>
                           </div>
                         </div>
+
+                        <CategoryUploadedDocsPanel
+                          title="Uploaded Faculty Achievement & Publication Registers"
+                          docs={livePolicyDocs.filter((d) => d.category === "achievements")}
+                          onOpenPdf={handleOpenPdf}
+                        />
                       </div>
                     )}
 
@@ -1769,6 +1929,12 @@ export default function FacultyClientPortal({
                             </table>
                           </div>
                         </div>
+
+                        <CategoryUploadedDocsPanel
+                          title="Uploaded Academic Mobility & Exchange Records"
+                          docs={livePolicyDocs.filter((d) => d.category === "exchange")}
+                          onOpenPdf={handleOpenPdf}
+                        />
                       </div>
                     )}
 
@@ -1893,6 +2059,12 @@ export default function FacultyClientPortal({
                             </table>
                           </div>
                         </div>
+
+                        <CategoryUploadedDocsPanel
+                          title="Uploaded Appraisal & ASAR Framework Documents"
+                          docs={livePolicyDocs.filter((d) => d.category === "appraisal")}
+                          onOpenPdf={handleOpenPdf}
+                        />
                       </div>
                     )}
 
@@ -2017,6 +2189,12 @@ export default function FacultyClientPortal({
                             </table>
                           </div>
                         </div>
+
+                        <CategoryUploadedDocsPanel
+                          title="Uploaded Faculty Welfare Policies & Circulars"
+                          docs={livePolicyDocs.filter((d) => d.category === "welfare")}
+                          onOpenPdf={handleOpenPdf}
+                        />
                       </div>
                     )}
 

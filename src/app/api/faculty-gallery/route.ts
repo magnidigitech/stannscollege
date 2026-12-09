@@ -14,6 +14,11 @@ function getSanityClient() {
 }
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
 
 /**
  * GET /api/faculty-gallery
@@ -41,9 +46,9 @@ export async function GET(req: NextRequest) {
     }`;
 
     const albums = await client.fetch(query);
-    return NextResponse.json({ success: true, albums: albums || [] });
+    return NextResponse.json({ success: true, albums: albums || [] }, { headers: NO_STORE_HEADERS });
   } catch (err: any) {
     console.error("Failed to fetch faculty gallery events:", err);
-    return NextResponse.json({ success: false, albums: [] });
+    return NextResponse.json({ success: false, albums: [] }, { headers: NO_STORE_HEADERS });
   }
 }

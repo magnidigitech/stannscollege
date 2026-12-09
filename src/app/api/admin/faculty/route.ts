@@ -6,6 +6,13 @@ const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -39,6 +46,13 @@ function generateSlug(text: string): string {
  * Fetch all faculty & staff profiles from Sanity
  */
 export async function GET(req: NextRequest) {
+  if (!checkAdminAuth(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized: Admin session required." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
+  }
+
   try {
     const client = getSanityClient();
     const query = `*[_type == "facultyProfileNew" && !(_id in path("drafts.**"))] | order(sNo asc, facultyName asc) {
@@ -123,7 +137,7 @@ export async function GET(req: NextRequest) {
     }`;
 
     const facultyList = await client.fetch(query);
-    return NextResponse.json({ success: true, faculty: facultyList || [] });
+    return NextResponse.json({ success: true, faculty: facultyList || [] }, { headers: NO_STORE_HEADERS });
   } catch (err: any) {
     console.error("Failed to fetch faculty profiles from Sanity:", err);
     return NextResponse.json(

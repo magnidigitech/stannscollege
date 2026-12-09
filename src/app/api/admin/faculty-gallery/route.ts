@@ -6,6 +6,13 @@ const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -50,12 +57,12 @@ export async function GET(req: NextRequest) {
     }`;
 
     const albums = await client.fetch(query);
-    return NextResponse.json({ success: true, albums: albums || [] });
+    return NextResponse.json({ success: true, albums: albums || [] }, { headers: NO_STORE_HEADERS });
   } catch (err: any) {
     console.error("Failed to fetch faculty event albums:", err);
     return NextResponse.json(
       { success: false, error: err.message || "Failed to fetch event albums" },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

@@ -423,20 +423,34 @@ export async function getDepartment(slug: string) {
 
 export async function getFacultyMembers() {
   try {
-    const data = await sanityClient.fetch(`*[_type == "facultyProfileNew"] | order(sNo asc) {
-      sNo,
-      "name": facultyName,
-      staffType,
-      designation,
-      department,
-      "qualification": highestQualification,
-      dateOfJoining,
-      "experience": totalExperience,
-      "profilePdfUrl": facultyProfilePdf.asset->url,
-      "imageUrl": profilePhoto.asset->url,
-      "slug": slug.current
-    }`);
-    return data;
+    const data = await sanityClient.fetch(
+      `*[_type == "facultyProfileNew" && showOnWebsite != false && !(_id in path("drafts.**"))] | order(displayOrder asc, sNo asc, facultyName asc) {
+        _id,
+        sNo,
+        displayOrder,
+        "name": facultyName,
+        staffType,
+        designation,
+        department,
+        "employeeId": facultyId,
+        "qualification": highestQualification,
+        dateOfJoining,
+        rejoiningDate,
+        "experience": totalExperience,
+        "profilePdfUrl": coalesce(facultyProfilePdf.asset->url, cvPdf.asset->url),
+        "imageUrl": profilePhoto.asset->url,
+        "slug": slug.current,
+        frsId,
+        aicteId,
+        institutionalRole,
+        committeeRoles,
+        areaOfExpertise,
+        showOnWebsite
+      }`,
+      {},
+      { useCdn: false }
+    );
+    return data || [];
   } catch (err) {
     console.error("Sanity fetch error (facultyMembers):", err);
     return [];
@@ -737,7 +751,7 @@ export async function getAllFacultyProfiles() {
       featuredFaculty,
       sNo
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (getAllFacultyProfiles):", err);
@@ -885,7 +899,7 @@ export async function getFacultyPdfDocuments() {
       certificatesUrl,
       displayOrder
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (getFacultyPdfDocuments):", err);
