@@ -2434,7 +2434,7 @@ export async function getResearchData() {
       }
     }`;
 
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     if (data) {
       return {
         ...DEFAULT_RESEARCH_DATA,
@@ -2446,39 +2446,39 @@ export async function getResearchData() {
         rdc: {
           ...DEFAULT_RESEARCH_DATA.rdc,
           ...(data.rdc || {}),
-          activityReports: data.rdc?.activityReports?.length ? data.rdc.activityReports : DEFAULT_RESEARCH_DATA.rdc.activityReports
+          activityReports: Array.isArray(data.rdc?.activityReports) ? data.rdc.activityReports : DEFAULT_RESEARCH_DATA.rdc.activityReports
         },
         infrastructure: {
           ...DEFAULT_RESEARCH_DATA.infrastructure,
           ...(data.infrastructure || {}),
-          facilities: data.infrastructure?.facilities?.length ? data.infrastructure.facilities : DEFAULT_RESEARCH_DATA.infrastructure.facilities
+          facilities: Array.isArray(data.infrastructure?.facilities) ? data.infrastructure.facilities : DEFAULT_RESEARCH_DATA.infrastructure.facilities
         },
         scholarlyContributions: {
           ...DEFAULT_RESEARCH_DATA.scholarlyContributions,
           ...(data.scholarlyContributions || {}),
-          publications: data.scholarlyContributions?.publications?.length ? data.scholarlyContributions.publications : DEFAULT_RESEARCH_DATA.scholarlyContributions.publications,
-          paperPresentations: data.scholarlyContributions?.paperPresentations?.length ? data.scholarlyContributions.paperPresentations : DEFAULT_RESEARCH_DATA.scholarlyContributions.paperPresentations,
-          booksAndChapters: data.scholarlyContributions?.booksAndChapters?.length ? data.scholarlyContributions.booksAndChapters : DEFAULT_RESEARCH_DATA.scholarlyContributions.booksAndChapters
+          publications: Array.isArray(data.scholarlyContributions?.publications) ? data.scholarlyContributions.publications : DEFAULT_RESEARCH_DATA.scholarlyContributions.publications,
+          paperPresentations: Array.isArray(data.scholarlyContributions?.paperPresentations) ? data.scholarlyContributions.paperPresentations : DEFAULT_RESEARCH_DATA.scholarlyContributions.paperPresentations,
+          booksAndChapters: Array.isArray(data.scholarlyContributions?.booksAndChapters) ? data.scholarlyContributions.booksAndChapters : DEFAULT_RESEARCH_DATA.scholarlyContributions.booksAndChapters
         },
         patentsAndInnovations: {
           ...DEFAULT_RESEARCH_DATA.patentsAndInnovations,
           ...(data.patentsAndInnovations || {}),
-          activitiesMatrix: data.patentsAndInnovations?.activitiesMatrix?.length ? data.patentsAndInnovations.activitiesMatrix : DEFAULT_RESEARCH_DATA.patentsAndInnovations.activitiesMatrix
+          activitiesMatrix: Array.isArray(data.patentsAndInnovations?.activitiesMatrix) ? data.patentsAndInnovations.activitiesMatrix : DEFAULT_RESEARCH_DATA.patentsAndInnovations.activitiesMatrix
         },
         iprCell: {
           ...DEFAULT_RESEARCH_DATA.iprCell,
           ...(data.iprCell || {}),
-          activityReports: data.iprCell?.activityReports?.length ? data.iprCell.activityReports : DEFAULT_RESEARCH_DATA.iprCell.activityReports
+          activityReports: Array.isArray(data.iprCell?.activityReports) ? data.iprCell.activityReports : DEFAULT_RESEARCH_DATA.iprCell.activityReports
         },
         entrepreneurshipCentre: {
           ...DEFAULT_RESEARCH_DATA.entrepreneurshipCentre,
           ...(data.entrepreneurshipCentre || {}),
-          activityReports: data.entrepreneurshipCentre?.activityReports?.length ? data.entrepreneurshipCentre.activityReports : DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.activityReports
+          activityReports: Array.isArray(data.entrepreneurshipCentre?.activityReports) ? data.entrepreneurshipCentre.activityReports : DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.activityReports
         },
         iicCell: {
           ...DEFAULT_RESEARCH_DATA.iicCell,
           ...(data.iicCell || {}),
-          activityReports: data.iicCell?.activityReports?.length ? data.iicCell.activityReports : DEFAULT_RESEARCH_DATA.iicCell.activityReports
+          activityReports: Array.isArray(data.iicCell?.activityReports) ? data.iicCell.activityReports : DEFAULT_RESEARCH_DATA.iicCell.activityReports
         }
       };
     }

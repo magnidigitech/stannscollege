@@ -241,7 +241,7 @@ export default function ResearchInnovationPage() {
                         className="font-outfit font-black text-xl sm:text-2xl tracking-tight transition-colors duration-200"
                         style={{ color: "var(--sec1-title, var(--level2-title, #ffffff))" }}
                       >
-                        1. Research Promotion, Ethics &amp; Funding Policy
+                        {data?.researchPolicy?.title || "1. Research Promotion, Ethics & Funding Policy"}
                       </h2>
                       <p
                         className="text-sm font-medium mt-0.5 transition-colors duration-200"
@@ -280,20 +280,28 @@ export default function ResearchInnovationPage() {
                     </div>
                   </div>
 
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    At <strong className="text-slate-900 font-bold">St. Ann’s College for Women, Gorantla, Guntur</strong>, research is promoted as a key component of academic excellence, innovation, and societal development. The College encourages faculty and students to undertake meaningful, multidisciplinary, and socially relevant research.
-                  </p>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The policy provides a framework for research promotion, ethical conduct, plagiarism prevention, intellectual property, funding, publications, and collaborations, ensuring integrity, transparency, accountability, and originality in all research activities.
-                  </p>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The College is committed to fostering a responsible research culture that supports innovation, higher studies, women’s empowerment, and community development.
-                  </p>
+                  {data?.researchPolicy?.description ? (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify whitespace-pre-line">
+                      {data.researchPolicy.description}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        At <strong className="text-slate-900 font-bold">St. Ann’s College for Women, Gorantla, Guntur</strong>, research is promoted as a key component of academic excellence, innovation, and societal development. The College encourages faculty and students to undertake meaningful, multidisciplinary, and socially relevant research.
+                      </p>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The policy provides a framework for research promotion, ethical conduct, plagiarism prevention, intellectual property, funding, publications, and collaborations, ensuring integrity, transparency, accountability, and originality in all research activities.
+                      </p>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The College is committed to fostering a responsible research culture that supports innovation, higher studies, women’s empowerment, and community development.
+                      </p>
+                    </>
+                  )}
 
                   {/* Slogan box without quotation marks */}
                   <div className="p-4 rounded-xl bg-amber-50/90 border border-amber-200/80 text-center mt-2">
                     <p className="text-sm sm:text-base font-bold text-amber-900">
-                      Research with Integrity • Innovation with Purpose • Knowledge for Society
+                      {data?.researchPolicy?.tagline || "Research with Integrity • Innovation with Purpose • Knowledge for Society"}
                     </p>
                   </div>
                 </div>
@@ -363,12 +371,20 @@ export default function ResearchInnovationPage() {
                       <p className="text-xs text-slate-500 font-medium">Institutional Hub for Research &amp; Development</p>
                     </div>
                   </div>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The <strong className="text-slate-900 font-bold">Research &amp; Development Cell (RDC)</strong> of St. Ann’s College for Women, Gorantla, Guntur promotes a vibrant culture of research, innovation, consultancy, collaboration, and academic excellence in alignment with UGC guidelines, NEP-2020, and institutional quality initiatives.
-                  </p>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The RDC facilitates and monitors research activities, encourages ethical research practices, supports publications and funded projects, and provides opportunities for faculty and students to engage in innovative, interdisciplinary, and socially relevant research.
-                  </p>
+                  {data?.rdc?.description ? (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify whitespace-pre-line">
+                      {data.rdc.description}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The <strong className="text-slate-900 font-bold">Research &amp; Development Cell (RDC)</strong> of St. Ann’s College for Women, Gorantla, Guntur promotes a vibrant culture of research, innovation, consultancy, collaboration, and academic excellence in alignment with UGC guidelines, NEP-2020, and institutional quality initiatives.
+                      </p>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The RDC facilitates and monitors research activities, encourages ethical research practices, supports publications and funded projects, and provides opportunities for faculty and students to engage in innovative, interdisciplinary, and socially relevant research.
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 {/* 2.b Vision & Mission */}
@@ -531,7 +547,7 @@ export default function ResearchInnovationPage() {
                       <span>f. RDC Annual Activity Reports</span>
                     </h4>
                     <span className="text-xs text-slate-500 font-semibold">
-                      {data?.rdc?.activityReports?.length || 2} Reports Available
+                      {(data?.rdc?.activityReports?.length ?? 2)} Reports Available
                     </span>
                   </div>
 
@@ -1108,13 +1124,13 @@ export default function ResearchInnovationPage() {
                         className="font-outfit font-black text-xl sm:text-2xl tracking-tight transition-colors duration-200"
                         style={{ color: "var(--sec1-title, var(--level2-title, #ffffff))" }}
                       >
-                        6. Intellectual Property Rights (IPR) Cell
+                        {data?.iprCell?.title || "6. Intellectual Property Rights (IPR) Cell"}
                       </h2>
                       <p
                         className="text-sm font-medium mt-0.5 transition-colors duration-200"
                         style={{ color: "var(--sec1-subtitle, var(--level2-subtitle, rgba(219, 234, 254, 0.9)))" }}
                       >
-                        Constituted on 1 September 2022 to protect inventions and nurture ethical research practices.
+                        Constituted on {data?.iprCell?.constitutedDate || "1 September 2022"} to protect inventions and nurture ethical research practices.
                       </p>
                     </div>
                   </div>
@@ -1143,17 +1159,25 @@ export default function ResearchInnovationPage() {
                     </span>
                     <div>
                       <h4 className="font-outfit text-blue-600 font-extrabold text-base md:text-lg uppercase tracking-wider">
-                        a. About IPR Cell (Est. 01-09-2022)
+                        a. About IPR Cell (Est. {data?.iprCell?.constitutedDate || "01-09-2022"})
                       </h4>
                       <p className="text-xs text-slate-500 font-medium">Protection of intellectual assets, patents, and copyright literacy</p>
                     </div>
                   </div>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The <strong className="text-slate-900 font-bold">Intellectual Property Rights (IPR) Cell</strong> of St. Ann’s College for Women, Gorantla, Guntur, was constituted on <strong className="text-slate-900 font-bold">1 September 2022</strong> to create awareness and promote the effective protection of intellectual property among faculty and students. The Cell encourages innovation, creativity, research ethics, academic integrity, and responsible use of intellectual property.
-                  </p>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The IPR Cell provides awareness and guidance on patents, copyrights, trademarks, designs, plagiarism prevention, and related IPR procedures. It also supports research-oriented and innovation-driven academic activities in collaboration with departments and the IQAC.
-                  </p>
+                  {data?.iprCell?.description ? (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify whitespace-pre-line">
+                      {data.iprCell.description}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The <strong className="text-slate-900 font-bold">Intellectual Property Rights (IPR) Cell</strong> of St. Ann’s College for Women, Gorantla, Guntur, was constituted on <strong className="text-slate-900 font-bold">1 September 2022</strong> to create awareness and promote the effective protection of intellectual property among faculty and students. The Cell encourages innovation, creativity, research ethics, academic integrity, and responsible use of intellectual property.
+                      </p>
+                      <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                        The IPR Cell provides awareness and guidance on patents, copyrights, trademarks, designs, plagiarism prevention, and related IPR procedures. It also supports research-oriented and innovation-driven academic activities in collaboration with departments and the IQAC.
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 {/* 6.b Objectives */}
@@ -1268,7 +1292,7 @@ export default function ResearchInnovationPage() {
                       <span>e. Annual Activity Reports</span>
                     </h4>
                     <span className="text-xs text-slate-500 font-semibold">
-                      {data?.iprCell?.activityReports?.length || 3} Reports Available
+                      {(data?.iprCell?.activityReports?.length ?? 3)} Reports Available
                     </span>
                   </div>
 
@@ -1377,9 +1401,15 @@ export default function ResearchInnovationPage() {
                     </div>
                   </div>
 
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    <strong className="text-slate-900 font-bold">St. Ann’s College for Women, Gorantla, Guntur</strong> promotes entrepreneurship, innovation, creativity, leadership, and self-employment among students. The Entrepreneurship Development / Innovation &amp; Start-Up Centre facilitates entrepreneurial learning, skill development, industry interaction, and awareness of start-up opportunities, contributing to employability and women empowerment.
-                  </p>
+                  {data?.entrepreneurshipCentre?.description ? (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify whitespace-pre-line">
+                      {data.entrepreneurshipCentre.description}
+                    </p>
+                  ) : (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                      <strong className="text-slate-900 font-bold">St. Ann’s College for Women, Gorantla, Guntur</strong> promotes entrepreneurship, innovation, creativity, leadership, and self-employment among students. The Entrepreneurship Development / Innovation &amp; Start-Up Centre facilitates entrepreneurial learning, skill development, industry interaction, and awareness of start-up opportunities, contributing to employability and women empowerment.
+                    </p>
+                  )}
 
                   <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-900 to-blue-950 text-white space-y-1.5">
                     <div className="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
@@ -1552,7 +1582,7 @@ export default function ResearchInnovationPage() {
                       <span>f. Annual Activity Reports</span>
                     </h4>
                     <span className="text-xs text-slate-500 font-semibold">
-                      {data?.entrepreneurshipCentre?.activityReports?.length || 3} Reports Available
+                      {(data?.entrepreneurshipCentre?.activityReports?.length ?? 3)} Reports Available
                     </span>
                   </div>
 
@@ -1672,9 +1702,15 @@ export default function ResearchInnovationPage() {
                       <p className="text-xs text-slate-500 font-medium">Innovation ecosystem, hackathons, and industry linkages</p>
                     </div>
                   </div>
-                  <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    The <strong className="text-slate-900 font-bold">Institution Innovation Council (IIC) / Institution–Industry Cell</strong> of St. Ann’s College for Women, Gorantla, Guntur promotes innovation, entrepreneurship, creativity, skill development, and industry-oriented learning among students and faculty. The Cell facilitates industry interaction, expert engagement, innovative projects, start-up awareness, incubation support, and academic–industry collaboration in association with the IQAC and academic departments.
-                  </p>
+                  {data?.iicCell?.description ? (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify whitespace-pre-line">
+                      {data.iicCell.description}
+                    </p>
+                  ) : (
+                    <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
+                      The <strong className="text-slate-900 font-bold">Institution Innovation Council (IIC) / Institution–Industry Cell</strong> of St. Ann’s College for Women, Gorantla, Guntur promotes innovation, entrepreneurship, creativity, skill development, and industry-oriented learning among students and faculty. The Cell facilitates industry interaction, expert engagement, innovative projects, start-up awareness, incubation support, and academic–industry collaboration in association with the IQAC and academic departments.
+                    </p>
+                  )}
                 </div>
 
                 {/* 8.b Objectives */}
@@ -1779,7 +1815,7 @@ export default function ResearchInnovationPage() {
                       <span>e. Annual Activity Reports</span>
                     </h4>
                     <span className="text-xs text-slate-500 font-semibold">
-                      {data?.iicCell?.activityReports?.length || 3} Reports Available
+                      {(data?.iicCell?.activityReports?.length ?? 3)} Reports Available
                     </span>
                   </div>
 

@@ -124,7 +124,7 @@ export function ResearchManager({
 
     try {
 
-      const res = await fetch("/api/admin/research");
+      const res = await fetch("/api/admin/research", { cache: "no-store" });
 
       const json = await res.json();
 
@@ -216,6 +216,8 @@ export function ResearchManager({
 
     formData.append("file", file);
 
+    formData.append("type", "file");
+
     try {
 
       const res = await fetch("/api/admin/upload", {
@@ -234,7 +236,7 @@ export function ResearchManager({
         setFormState((prev: any) => ({
           ...prev,
           [fieldName]: uploadedUrl,
-          [`${fieldName.replace("Url", "")}AssetId`]: uploadedAssetId,
+          [fieldName === "fileUrl" ? "assetId" : `${fieldName.replace("FileUrl", "").replace("Url", "")}AssetId`]: uploadedAssetId,
         }));
         notify("File uploaded successfully!", "success");
       } else {
@@ -729,7 +731,7 @@ export function ResearchManager({
 
                     const fd = new FormData();
 
-                    fd.append("file", file);
+                    fd.append("file", file); fd.append("type", "file");
 
                     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
 
@@ -1471,7 +1473,7 @@ export function ResearchManager({
 
                       const fd = new FormData();
 
-                      fd.append("file", file);
+                      fd.append("file", file); fd.append("type", "file");
 
                       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
 
@@ -1675,7 +1677,7 @@ export function ResearchManager({
 
                       const fd = new FormData();
 
-                      fd.append("file", file);
+                      fd.append("file", file); fd.append("type", "file");
 
                       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
 
@@ -1931,7 +1933,7 @@ export function ResearchManager({
 
                       const fd = new FormData();
 
-                      fd.append("file", file);
+                      fd.append("file", file); fd.append("type", "file");
 
                       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
 

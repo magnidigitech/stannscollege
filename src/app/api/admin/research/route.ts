@@ -26,6 +26,9 @@ function checkAdminAuth(req: NextRequest): boolean {
   return !!session;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
  * GET /api/admin/research
  * Returns current research & innovation data
@@ -37,6 +40,10 @@ export async function GET(req: NextRequest) {
       { status: 401 }
     );
   }
+
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
 
   try {
     const client = getSanityClient();
@@ -184,28 +191,34 @@ export async function GET(req: NextRequest) {
 
     const data = await client.fetch(query);
     if (data) {
-      return NextResponse.json({
-        success: true,
-        data: {
-          ...DEFAULT_RESEARCH_DATA,
-          ...data,
-          researchPolicy: { ...DEFAULT_RESEARCH_DATA.researchPolicy, ...(data.researchPolicy || {}) },
-          rdc: { ...DEFAULT_RESEARCH_DATA.rdc, ...(data.rdc || {}) },
-          infrastructure: { ...DEFAULT_RESEARCH_DATA.infrastructure, ...(data.infrastructure || {}) },
-          scholarlyContributions: { ...DEFAULT_RESEARCH_DATA.scholarlyContributions, ...(data.scholarlyContributions || {}) },
-          patentsAndInnovations: { ...DEFAULT_RESEARCH_DATA.patentsAndInnovations, ...(data.patentsAndInnovations || {}) },
-          iprCell: { ...DEFAULT_RESEARCH_DATA.iprCell, ...(data.iprCell || {}) },
-          entrepreneurshipCentre: { ...DEFAULT_RESEARCH_DATA.entrepreneurshipCentre, ...(data.entrepreneurshipCentre || {}) },
-          iicCell: { ...DEFAULT_RESEARCH_DATA.iicCell, ...(data.iicCell || {}) }
-        }
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            ...DEFAULT_RESEARCH_DATA,
+            ...data,
+            researchPolicy: { ...DEFAULT_RESEARCH_DATA.researchPolicy, ...(data.researchPolicy || {}) },
+            rdc: { ...DEFAULT_RESEARCH_DATA.rdc, ...(data.rdc || {}) },
+            infrastructure: { ...DEFAULT_RESEARCH_DATA.infrastructure, ...(data.infrastructure || {}) },
+            scholarlyContributions: { ...DEFAULT_RESEARCH_DATA.scholarlyContributions, ...(data.scholarlyContributions || {}) },
+            patentsAndInnovations: { ...DEFAULT_RESEARCH_DATA.patentsAndInnovations, ...(data.patentsAndInnovations || {}) },
+            iprCell: { ...DEFAULT_RESEARCH_DATA.iprCell, ...(data.iprCell || {}) },
+            entrepreneurshipCentre: { ...DEFAULT_RESEARCH_DATA.entrepreneurshipCentre, ...(data.entrepreneurshipCentre || {}) },
+            iicCell: { ...DEFAULT_RESEARCH_DATA.iicCell, ...(data.iicCell || {}) }
+          }
+        },
+        { headers: noStoreHeaders }
+      );
     }
 
-    return NextResponse.json({
-      success: true,
-      data: DEFAULT_RESEARCH_DATA,
-      isDefault: true,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: DEFAULT_RESEARCH_DATA,
+        isDefault: true,
+      },
+      { headers: noStoreHeaders }
+    );
   } catch (err: any) {
     console.error("Admin API Error fetching Research data:", err);
     return NextResponse.json(
@@ -257,14 +270,17 @@ export async function POST(req: NextRequest) {
         commitment: body.rdc?.commitment || DEFAULT_RESEARCH_DATA.rdc.commitment,
         rdcPolicyFileUrl: body.rdc?.rdcPolicyFileUrl || "/documents/DefaultFile_1.pdf",
         ...(body.rdc?.rdcPolicyAssetId ? { rdcPolicyFile: { _type: "file", asset: { _type: "reference", _ref: body.rdc.rdcPolicyAssetId } } } : {}),
-        activityReports: (body.rdc?.activityReports || []).map((rep: any, idx: number) => ({
-          _key: rep._key || `rdc_ar_${idx}_${Date.now()}`,
-          year: rep.year || "",
-          title: rep.title || "",
-          fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: rep.redirectUrl || "",
-          ...(rep.assetId ? { file: { _type: "file", asset: { _type: "reference", _ref: rep.assetId } } } : {})
-        }))
+        activityReports: (body.rdc?.activityReports || []).map((rep: any, idx: number) => {
+          const refId = rep.assetId || rep.fileAssetId;
+          return {
+            _key: rep._key || `rdc_ar_${idx}_${Date.now()}`,
+            year: rep.year || "",
+            title: rep.title || "",
+            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: rep.redirectUrl || "",
+            ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
+          };
+        })
       },
 
       infrastructure: {
@@ -278,47 +294,63 @@ export async function POST(req: NextRequest) {
 
       scholarlyContributions: {
         description: body.scholarlyContributions?.description || DEFAULT_RESEARCH_DATA.scholarlyContributions.description,
-        publications: (body.scholarlyContributions?.publications || []).map((pub: any, idx: number) => ({
-          _key: pub._key || `pub_${idx}_${Date.now()}`,
-          year: pub.year || "",
-          facultyFileUrl: pub.facultyFileUrl || "/documents/DefaultFile_1.pdf",
-          studentFileUrl: pub.studentFileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: pub.redirectUrl || "",
-          ...(pub.facultyAssetId ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: pub.facultyAssetId } } } : {}),
-          ...(pub.studentAssetId ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: pub.studentAssetId } } } : {})
-        })),
-        paperPresentations: (body.scholarlyContributions?.paperPresentations || []).map((pres: any, idx: number) => ({
-          _key: pres._key || `pres_${idx}_${Date.now()}`,
-          year: pres.year || "",
-          facultyFileUrl: pres.facultyFileUrl || "/documents/DefaultFile_1.pdf",
-          studentFileUrl: pres.studentFileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: pres.redirectUrl || "",
-          ...(pres.facultyAssetId ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: pres.facultyAssetId } } } : {}),
-          ...(pres.studentAssetId ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: pres.studentAssetId } } } : {})
-        })),
-        booksAndChapters: (body.scholarlyContributions?.booksAndChapters || []).map((book: any, idx: number) => ({
-          _key: book._key || `book_${idx}_${Date.now()}`,
-          year: book.year || "",
-          title: book.title || "",
-          fileUrl: book.fileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: book.redirectUrl || "",
-          ...(book.assetId ? { file: { _type: "file", asset: { _type: "reference", _ref: book.assetId } } } : {})
-        }))
+        publications: (body.scholarlyContributions?.publications || []).map((pub: any, idx: number) => {
+          const facRef = pub.facultyAssetId || pub.facultyFileAssetId;
+          const stuRef = pub.studentAssetId || pub.studentFileAssetId;
+          return {
+            _key: pub._key || `pub_${idx}_${Date.now()}`,
+            year: pub.year || "",
+            facultyFileUrl: pub.facultyFileUrl || "/documents/DefaultFile_1.pdf",
+            studentFileUrl: pub.studentFileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: pub.redirectUrl || "",
+            ...(facRef ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: facRef } } } : {}),
+            ...(stuRef ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: stuRef } } } : {})
+          };
+        }),
+        paperPresentations: (body.scholarlyContributions?.paperPresentations || []).map((pres: any, idx: number) => {
+          const facRef = pres.facultyAssetId || pres.facultyFileAssetId;
+          const stuRef = pres.studentAssetId || pres.studentFileAssetId;
+          return {
+            _key: pres._key || `pres_${idx}_${Date.now()}`,
+            year: pres.year || "",
+            facultyFileUrl: pres.facultyFileUrl || "/documents/DefaultFile_1.pdf",
+            studentFileUrl: pres.studentFileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: pres.redirectUrl || "",
+            ...(facRef ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: facRef } } } : {}),
+            ...(stuRef ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: stuRef } } } : {})
+          };
+        }),
+        booksAndChapters: (body.scholarlyContributions?.booksAndChapters || []).map((book: any, idx: number) => {
+          const refId = book.assetId || book.fileAssetId;
+          return {
+            _key: book._key || `book_${idx}_${Date.now()}`,
+            year: book.year || "",
+            title: book.title || "",
+            fileUrl: book.fileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: book.redirectUrl || "",
+            ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
+          };
+        })
       },
 
       patentsAndInnovations: {
         description: body.patentsAndInnovations?.description || DEFAULT_RESEARCH_DATA.patentsAndInnovations.description,
         initiatives: body.patentsAndInnovations?.initiatives || DEFAULT_RESEARCH_DATA.patentsAndInnovations.initiatives,
-        activitiesMatrix: (body.patentsAndInnovations?.activitiesMatrix || []).map((act: any, idx: number) => ({
-          _key: act._key || `act_${idx}_${Date.now()}`,
-          year: act.year || "",
-          innovationFileUrl: act.innovationFileUrl || "/documents/DefaultFile_1.pdf",
-          startupFileUrl: act.startupFileUrl || "/documents/DefaultFile_1.pdf",
-          patentIprFileUrl: act.patentIprFileUrl || "/documents/DefaultFile_1.pdf",
-          ...(act.innovationAssetId ? { innovationFile: { _type: "file", asset: { _type: "reference", _ref: act.innovationAssetId } } } : {}),
-          ...(act.startupAssetId ? { startupFile: { _type: "file", asset: { _type: "reference", _ref: act.startupAssetId } } } : {}),
-          ...(act.patentIprAssetId ? { patentIprFile: { _type: "file", asset: { _type: "reference", _ref: act.patentIprAssetId } } } : {})
-        }))
+        activitiesMatrix: (body.patentsAndInnovations?.activitiesMatrix || []).map((act: any, idx: number) => {
+          const innRef = act.innovationAssetId || act.innovationFileAssetId;
+          const stRef = act.startupAssetId || act.startupFileAssetId;
+          const patRef = act.patentIprAssetId || act.patentIprFileAssetId;
+          return {
+            _key: act._key || `act_${idx}_${Date.now()}`,
+            year: act.year || "",
+            innovationFileUrl: act.innovationFileUrl || "/documents/DefaultFile_1.pdf",
+            startupFileUrl: act.startupFileUrl || "/documents/DefaultFile_1.pdf",
+            patentIprFileUrl: act.patentIprFileUrl || "/documents/DefaultFile_1.pdf",
+            ...(innRef ? { innovationFile: { _type: "file", asset: { _type: "reference", _ref: innRef } } } : {}),
+            ...(stRef ? { startupFile: { _type: "file", asset: { _type: "reference", _ref: stRef } } } : {}),
+            ...(patRef ? { patentIprFile: { _type: "file", asset: { _type: "reference", _ref: patRef } } } : {})
+          };
+        })
       },
 
       iprCell: {
@@ -331,14 +363,17 @@ export async function POST(req: NextRequest) {
         policyDescription: body.iprCell?.policyDescription || DEFAULT_RESEARCH_DATA.iprCell.policyDescription,
         policyFileUrl: body.iprCell?.policyFileUrl || "/documents/DefaultFile_1.pdf",
         ...(body.iprCell?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.iprCell.policyAssetId } } } : {}),
-        activityReports: (body.iprCell?.activityReports || []).map((rep: any, idx: number) => ({
-          _key: rep._key || `ipr_ar_${idx}_${Date.now()}`,
-          year: rep.year || "",
-          title: rep.title || "",
-          fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: rep.redirectUrl || "",
-          ...(rep.assetId ? { file: { _type: "file", asset: { _type: "reference", _ref: rep.assetId } } } : {})
-        }))
+        activityReports: (body.iprCell?.activityReports || []).map((rep: any, idx: number) => {
+          const refId = rep.assetId || rep.fileAssetId;
+          return {
+            _key: rep._key || `ipr_ar_${idx}_${Date.now()}`,
+            year: rep.year || "",
+            title: rep.title || "",
+            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: rep.redirectUrl || "",
+            ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
+          };
+        })
       },
 
       entrepreneurshipCentre: {
@@ -353,14 +388,17 @@ export async function POST(req: NextRequest) {
         policyDescription: body.entrepreneurshipCentre?.policyDescription || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.policyDescription,
         policyFileUrl: body.entrepreneurshipCentre?.policyFileUrl || "/documents/DefaultFile_1.pdf",
         ...(body.entrepreneurshipCentre?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.entrepreneurshipCentre.policyAssetId } } } : {}),
-        activityReports: (body.entrepreneurshipCentre?.activityReports || []).map((rep: any, idx: number) => ({
-          _key: rep._key || `ed_ar_${idx}_${Date.now()}`,
-          year: rep.year || "",
-          title: rep.title || "",
-          fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: rep.redirectUrl || "",
-          ...(rep.assetId ? { file: { _type: "file", asset: { _type: "reference", _ref: rep.assetId } } } : {})
-        }))
+        activityReports: (body.entrepreneurshipCentre?.activityReports || []).map((rep: any, idx: number) => {
+          const refId = rep.assetId || rep.fileAssetId;
+          return {
+            _key: rep._key || `ed_ar_${idx}_${Date.now()}`,
+            year: rep.year || "",
+            title: rep.title || "",
+            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: rep.redirectUrl || "",
+            ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
+          };
+        })
       },
 
       iicCell: {
@@ -373,14 +411,17 @@ export async function POST(req: NextRequest) {
         policyDescription: body.iicCell?.policyDescription || DEFAULT_RESEARCH_DATA.iicCell.policyDescription,
         policyFileUrl: body.iicCell?.policyFileUrl || "/documents/DefaultFile_1.pdf",
         ...(body.iicCell?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.iicCell.policyAssetId } } } : {}),
-        activityReports: (body.iicCell?.activityReports || []).map((rep: any, idx: number) => ({
-          _key: rep._key || `iic_ar_${idx}_${Date.now()}`,
-          year: rep.year || "",
-          title: rep.title || "",
-          fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
-          redirectUrl: rep.redirectUrl || "",
-          ...(rep.assetId ? { file: { _type: "file", asset: { _type: "reference", _ref: rep.assetId } } } : {})
-        }))
+        activityReports: (body.iicCell?.activityReports || []).map((rep: any, idx: number) => {
+          const refId = rep.assetId || rep.fileAssetId;
+          return {
+            _key: rep._key || `iic_ar_${idx}_${Date.now()}`,
+            year: rep.year || "",
+            title: rep.title || "",
+            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            redirectUrl: rep.redirectUrl || "",
+            ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
+          };
+        })
       }
     };
 
