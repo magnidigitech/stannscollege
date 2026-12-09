@@ -1,45 +1,62 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Award, ShieldCheck, BarChart3, Scale, Layers } from "lucide-react";
 import academicsData from "../academics-data.json";
 
 interface ExaminationEvaluationRendererProps {
   subSlug?: string;
+  data?: typeof academicsData.examinationEvaluation;
 }
 
-export function ExaminationEvaluationRenderer({ subSlug }: ExaminationEvaluationRendererProps) {
-  const ee = academicsData.examinationEvaluation;
+export function ExaminationEvaluationRenderer({ subSlug, data: incomingData }: ExaminationEvaluationRendererProps) {
+  const [ee, setEe] = useState(incomingData || academicsData.examinationEvaluation);
 
+  useEffect(() => {
+    if (incomingData) {
+      setEe(incomingData);
+    } else {
+      fetch("/api/academics", { cache: "no-store" })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json?.success && json?.data?.examinationEvaluation) {
+            setEe(json.data.examinationEvaluation);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [incomingData]);
+
+  const fallback = academicsData.examinationEvaluation;
   const topicsList = [
     {
       slug: "examination-system",
-      title: "Examination System",
-      summary: ee.examinationSystem.summary,
+      title: ee?.examinationSystem?.title || fallback.examinationSystem.title,
+      summary: ee?.examinationSystem?.summary || fallback.examinationSystem.summary,
       icon: Layers
     },
     {
       slug: "continuous-internal-assessment",
-      title: "Continuous Internal Assessment (CIA)",
-      summary: ee.continuousInternalAssessment.summary,
+      title: ee?.continuousInternalAssessment?.title || fallback.continuousInternalAssessment.title,
+      summary: ee?.continuousInternalAssessment?.summary || fallback.continuousInternalAssessment.summary,
       icon: Award
     },
     {
       slug: "university-examinations",
-      title: "University Examinations",
-      summary: ee.universityExaminations.summary,
+      title: ee?.universityExaminations?.title || fallback.universityExaminations.title,
+      summary: ee?.universityExaminations?.summary || fallback.universityExaminations.summary,
       icon: ShieldCheck
     },
     {
       slug: "results-performance",
-      title: "Results & Performance",
-      summary: ee.resultsPerformance.summary,
+      title: ee?.resultsPerformance?.title || fallback.resultsPerformance.title,
+      summary: ee?.resultsPerformance?.summary || fallback.resultsPerformance.summary,
       icon: BarChart3
     },
     {
       slug: "examination-regulations",
-      title: "Examination Regulations",
-      summary: ee.examinationRegulations.summary,
+      title: ee?.examinationRegulations?.title || fallback.examinationRegulations.title,
+      summary: ee?.examinationRegulations?.summary || fallback.examinationRegulations.summary,
       icon: Scale
     }
   ];

@@ -7,56 +7,72 @@ import academicsData from "../academics-data.json";
 
 interface AcademicQualityOutcomesRendererProps {
   subSlug?: string;
+  data?: typeof academicsData.academicQualityOutcomes;
 }
 
-export function AcademicQualityOutcomesRenderer({ subSlug }: AcademicQualityOutcomesRendererProps) {
+export function AcademicQualityOutcomesRenderer({ subSlug, data: incomingData }: AcademicQualityOutcomesRendererProps) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState<string>("");
+  const [aqo, setAqo] = useState(incomingData || academicsData.academicQualityOutcomes);
 
-  const aqo = academicsData.academicQualityOutcomes;
+  useEffect(() => {
+    if (incomingData) {
+      setAqo(incomingData);
+    } else {
+      fetch("/api/academics", { cache: "no-store" })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json?.success && json?.data?.academicQualityOutcomes) {
+            setAqo(json.data.academicQualityOutcomes);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [incomingData]);
 
+  const fallback = academicsData.academicQualityOutcomes;
   const topicsList = [
     {
       slug: "programme-outcomes",
-      title: "Programme Outcomes (POs)",
-      desc: aqo.pos.desc,
-      docUrl: aqo.pos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.pos?.title || fallback.pos.title,
+      desc: aqo?.pos?.desc || fallback.pos.desc,
+      docUrl: aqo?.pos?.docUrl || fallback.pos.docUrl || "/documents/DefaultFile_1.pdf",
       docLabel: "View POs: Programme Outcomes (POs)",
       icon: Target
     },
     {
       slug: "programme-specific-outcomes",
-      title: "Programme Specific Outcomes (PSOs)",
-      desc: aqo.psos.desc,
-      docUrl: aqo.psos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.psos?.title || fallback.psos.title,
+      desc: aqo?.psos?.desc || fallback.psos.desc,
+      docUrl: aqo?.psos?.docUrl || fallback.psos.docUrl || "/documents/DefaultFile_1.pdf",
       docLabel: "View PSOs: Programme Specific Outcomes (PSOs)",
       icon: Award
     },
     {
       slug: "course-outcomes",
-      title: "Course Outcomes (COs)",
-      desc: aqo.cos.desc,
-      docUrl: aqo.cos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.cos?.title || fallback.cos.title,
+      desc: aqo?.cos?.desc || fallback.cos.desc,
+      docUrl: aqo?.cos?.docUrl || fallback.cos.docUrl || "/documents/DefaultFile_1.pdf",
       docLabel: "View COs: Course Outcomes (COs)",
       icon: Layers
     },
     {
       slug: "co-po-pso-mapping",
-      title: "CO–PO/PSO Mapping",
-      desc: aqo.mapping.desc,
+      title: aqo?.mapping?.title || fallback.mapping.title,
+      desc: aqo?.mapping?.desc || fallback.mapping.desc,
       icon: BarChart3
     },
     {
       slug: "attainment-of-outcomes",
-      title: "Attainment of Outcomes",
-      desc: aqo.attainment.desc,
+      title: aqo?.attainment?.title || fallback.attainment.title,
+      desc: aqo?.attainment?.desc || fallback.attainment.desc,
       icon: CheckCircle2
     },
     {
       slug: "academic-audit",
-      title: "Academic Audit",
-      desc: aqo.audit.desc,
-      docUrl: aqo.audit.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.audit?.title || fallback.audit.title,
+      desc: aqo?.audit?.desc || fallback.audit.desc,
+      docUrl: aqo?.audit?.docUrl || fallback.audit.docUrl || "/documents/DefaultFile_1.pdf",
       docLabel: "View Document",
       icon: ShieldCheck
     }

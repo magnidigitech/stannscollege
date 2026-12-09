@@ -1,51 +1,68 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Sparkles, Award, BookOpen, Handshake, Mic, Presentation } from "lucide-react";
 import academicsData from "../academics-data.json";
 
 interface AcademicEnrichmentRendererProps {
   subSlug?: string;
+  data?: typeof academicsData.academicEnrichment;
 }
 
-export function AcademicEnrichmentRenderer({ subSlug }: AcademicEnrichmentRendererProps) {
-  const ae = academicsData.academicEnrichment;
+export function AcademicEnrichmentRenderer({ subSlug, data: incomingData }: AcademicEnrichmentRendererProps) {
+  const [ae, setAe] = useState(incomingData || academicsData.academicEnrichment);
 
+  useEffect(() => {
+    if (incomingData) {
+      setAe(incomingData);
+    } else {
+      fetch("/api/academics", { cache: "no-store" })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json?.success && json?.data?.academicEnrichment) {
+            setAe(json.data.academicEnrichment);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [incomingData]);
+
+  const fallback = academicsData.academicEnrichment;
   const topicsList = [
     {
       slug: "value-added-courses",
-      title: "Value-Added Courses",
-      summary: ae.valueAddedCourses.summary,
+      title: ae?.valueAddedCourses?.title || fallback.valueAddedCourses.title,
+      summary: ae?.valueAddedCourses?.summary || fallback.valueAddedCourses.summary,
       icon: Award
     },
     {
       slug: "certificate-courses",
-      title: "Certificate Courses",
-      summary: ae.certificateCourses.summary,
+      title: ae?.certificateCourses?.title || fallback.certificateCourses.title,
+      summary: ae?.certificateCourses?.summary || fallback.certificateCourses.summary,
       icon: BookOpen
     },
     {
       slug: "skill-development-programmes",
-      title: "Skill Development Programmes",
-      summary: ae.skillDevelopmentProgrammes.summary,
+      title: ae?.skillDevelopmentProgrammes?.title || fallback.skillDevelopmentProgrammes.title,
+      summary: ae?.skillDevelopmentProgrammes?.summary || fallback.skillDevelopmentProgrammes.summary,
       icon: Sparkles
     },
     {
       slug: "guest-lectures-workshops",
-      title: "Guest Lectures & Workshops",
-      summary: ae.guestLecturesWorkshops.summary,
+      title: ae?.guestLecturesWorkshops?.title || fallback.guestLecturesWorkshops.title,
+      summary: ae?.guestLecturesWorkshops?.summary || fallback.guestLecturesWorkshops.summary,
       icon: Mic
     },
     {
       slug: "seminars-conferences",
-      title: "Seminars & Conferences",
-      summary: ae.seminarsConferences.summary,
+      title: ae?.seminarsConferences?.title || fallback.seminarsConferences.title,
+      summary: ae?.seminarsConferences?.summary || fallback.seminarsConferences.summary,
       icon: Presentation
     },
     {
       slug: "academic-collaborations",
-      title: "Academic Collaborations",
-      summary: ae.academicCollaborations.summary,
+      title: ae?.academicCollaborations?.title || fallback.academicCollaborations.title,
+      summary: ae?.academicCollaborations?.summary || fallback.academicCollaborations.summary,
       icon: Handshake
     }
   ];

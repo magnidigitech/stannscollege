@@ -142,7 +142,7 @@ export function AdmissionsManager({
 
     try {
 
-      const res = await fetch("/api/admin/admissions");
+      const res = await fetch("/api/admin/admissions", { cache: "no-store" });
 
       const json = await res.json();
 
@@ -229,6 +229,10 @@ export function AdmissionsManager({
       const formData = new FormData();
 
       formData.append("file", file);
+
+      if (file.type.startsWith("image/")) {
+        formData.append("type", "image");
+      }
 
       const res = await fetch("/api/admin/upload", {
         method: "POST",

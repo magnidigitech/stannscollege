@@ -209,7 +209,7 @@ export default function AdmissionsClientPortal({
     if (initialData) {
       setAdmissionsData(initialData);
     }
-    fetch("/api/admissions")
+    fetch("/api/admissions", { cache: "no-store" })
       .then((res) => res.json())
       .then((res) => {
         if (res && res.success && res.data) {
@@ -1364,47 +1364,87 @@ export default function AdmissionsClientPortal({
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
-                              <Phone className="h-4 w-4" />
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Office Landline</span>
-                            <a href="tel:+918632236470" className="font-black text-sm text-slate-900 hover:text-blue-700 transition-colors">
-                              0863-2236470
-                            </a>
-                          </div>
+                          {(() => {
+                            const phones = deskInfo?.phoneNumbers?.length
+                              ? deskInfo.phoneNumbers
+                              : ADMISSION_DESK_INFO.phoneNumbers;
+                            const landline =
+                              phones.find((p: any) =>
+                                String(p?.label || "").toLowerCase().includes("landline")
+                              ) || phones[0];
+                            const mobilePhones = phones.filter((p: any) => p !== landline);
+                            const emails = deskInfo?.emails?.length
+                              ? deskInfo.emails
+                              : ADMISSION_DESK_INFO.emails;
 
-                          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800">
-                              <Phone className="h-4 w-4" />
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Mobile Helplines</span>
-                            <div className="flex flex-col text-xs font-extrabold text-slate-900">
-                              <a href="tel:+917382104655" className="hover:text-blue-700">7382104655</a>
-                              <a href="tel:+918500656134" className="hover:text-blue-700">8500656134</a>
-                              <a href="tel:+919441128178" className="hover:text-blue-700">9441128178</a>
-                            </div>
-                          </div>
+                            return (
+                              <>
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
+                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
+                                    <Phone className="h-4 w-4" />
+                                  </span>
+                                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                    {landline?.label || "Office Landline"}
+                                  </span>
+                                  {landline?.number ? (
+                                    <a
+                                      href={`tel:${landline.tel || landline.number}`}
+                                      className="font-black text-sm text-slate-900 hover:text-blue-700 transition-colors"
+                                    >
+                                      {landline.number}
+                                    </a>
+                                  ) : null}
+                                </div>
 
-                          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                              <Mail className="h-4 w-4" />
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Admissions Email</span>
-                            <a href="mailto:stannscollegegnt@gmail.com" className="font-extrabold text-xs text-slate-900 hover:text-blue-700 transition-colors truncate">
-                              stannscollegegnt@gmail.com
-                            </a>
-                          </div>
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
+                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800">
+                                    <Phone className="h-4 w-4" />
+                                  </span>
+                                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Mobile Helplines</span>
+                                  <div className="flex flex-col text-xs font-extrabold text-slate-900 gap-0.5">
+                                    {(mobilePhones.length > 0 ? mobilePhones : phones).map((p: any, idx: number) => (
+                                      <a
+                                        key={idx}
+                                        href={`tel:${p.tel || p.number}`}
+                                        className="hover:text-blue-700"
+                                      >
+                                        {p.number}
+                                      </a>
+                                    ))}
+                                  </div>
+                                </div>
 
-                          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
-                              <Clock className="h-4 w-4" />
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Working Hours</span>
-                            <span className="font-extrabold text-xs text-slate-900">
-                              {deskInfo.officeHours || "9:00 AM – 4:30 PM (Mon–Sat)"}
-                            </span>
-                          </div>
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
+                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                                    <Mail className="h-4 w-4" />
+                                  </span>
+                                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Admissions Email</span>
+                                  <div className="flex flex-col gap-1">
+                                    {emails.map((em: any, idx: number) => (
+                                      <a
+                                        key={idx}
+                                        href={`mailto:${em.email}`}
+                                        className="font-extrabold text-xs text-slate-900 hover:text-blue-700 transition-colors truncate"
+                                        title={em.label ? `${em.label}: ${em.email}` : em.email}
+                                      >
+                                        {em.email}
+                                      </a>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col gap-2">
+                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
+                                    <Clock className="h-4 w-4" />
+                                  </span>
+                                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Working Hours</span>
+                                  <span className="font-extrabold text-xs text-slate-900">
+                                    {deskInfo?.officeHours || ADMISSION_DESK_INFO.officeHours}
+                                  </span>
+                                </div>
+                              </>
+                            );
+                          })()}
                         </div>
                       </div>
 
@@ -1427,9 +1467,12 @@ export default function AdmissionsClientPortal({
 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="flex flex-col gap-1 text-slate-700 text-xs font-medium">
-                            <span className="font-bold text-slate-900 text-sm">{deskInfo.collegeAddress || "St. Ann’s College for Women"}</span>
-                            <span>Gorantla, Guntur – 522034, Andhra Pradesh, India.</span>
-                            <span className="text-blue-700 font-bold mt-1">Visiting Hours: Mon–Sat: 9:00 AM – 4:30 PM (Closed on Sundays &amp; Public Holidays)</span>
+                            <span className="font-bold text-slate-900 text-sm">
+                              {deskInfo?.collegeAddress || ADMISSION_DESK_INFO.collegeAddress}
+                            </span>
+                            <span className="text-blue-700 font-bold mt-1">
+                              Visiting Hours: {deskInfo?.officeHours || ADMISSION_DESK_INFO.officeHours} (Closed on Sundays &amp; Public Holidays)
+                            </span>
                           </div>
 
                           <a

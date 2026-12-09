@@ -2528,7 +2528,7 @@ export async function getStudentSupportPortalData() {
 export async function getAdmissionsPortalData() {
   try {
     const query = `*[_type == "admissionsPortal" && !(_id in path("drafts.**"))][0]`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     if (data && data.portalData) {
       return data.portalData;
     }

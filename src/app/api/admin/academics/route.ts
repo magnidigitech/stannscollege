@@ -10,6 +10,13 @@ const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const ACADEMICS_DOC_ID = "academics-portal-singleton";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -42,12 +49,15 @@ export async function GET(req: NextRequest) {
     const doc = await client.fetch(query);
 
     if (doc && doc.portalData) {
-      return NextResponse.json({
-        success: true,
-        data: doc.portalData,
-        lastUpdated: doc._updatedAt || null,
-        source: "sanity",
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: doc.portalData,
+          lastUpdated: doc._updatedAt || null,
+          source: "sanity",
+        },
+        { headers: NO_STORE_HEADERS }
+      );
     }
   } catch (err: any) {
     console.error("Error reading Sanity Academics data in admin:", err.message);
@@ -58,23 +68,29 @@ export async function GET(req: NextRequest) {
     const filePath = path.join(process.cwd(), "src/components/academics/academics-data.json");
     if (fs.existsSync(filePath)) {
       const fileContent = fs.readFileSync(filePath, "utf8");
-      return NextResponse.json({
-        success: true,
-        data: JSON.parse(fileContent),
-        lastUpdated: null,
-        source: "local-file",
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: JSON.parse(fileContent),
+          lastUpdated: null,
+          source: "local-file",
+        },
+        { headers: NO_STORE_HEADERS }
+      );
     }
   } catch (err) {
     console.error("Error reading local Academics file:", err);
   }
 
-  return NextResponse.json({
-    success: true,
-    data: defaultAcademicsData,
-    lastUpdated: null,
-    source: "static-fallback",
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      data: defaultAcademicsData,
+      lastUpdated: null,
+      source: "static-fallback",
+    },
+    { headers: NO_STORE_HEADERS }
+  );
 }
 
 export async function POST(req: NextRequest) {

@@ -37,6 +37,8 @@ function getWriteClient() {
   }
 }
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   if (!checkAuth(req)) {
     return NextResponse.json(
@@ -71,6 +73,9 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
 
     // 1. Try uploading to Sanity first
     const client = getWriteClient();

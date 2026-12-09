@@ -1,45 +1,62 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Lightbulb, BookOpen, Sparkles, Users, Laptop } from "lucide-react";
 import academicsData from "../academics-data.json";
 
 interface TeachingLearningRendererProps {
   subSlug?: string;
+  data?: typeof academicsData.teachingLearning;
 }
 
-export function TeachingLearningRenderer({ subSlug }: TeachingLearningRendererProps) {
-  const tl = academicsData.teachingLearning;
+export function TeachingLearningRenderer({ subSlug, data: incomingData }: TeachingLearningRendererProps) {
+  const [tl, setTl] = useState(incomingData || academicsData.teachingLearning);
 
+  useEffect(() => {
+    if (incomingData) {
+      setTl(incomingData);
+    } else {
+      fetch("/api/academics", { cache: "no-store" })
+        .then((res) => res.json())
+        .then((json) => {
+          if (json?.success && json?.data?.teachingLearning) {
+            setTl(json.data.teachingLearning);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [incomingData]);
+
+  const fallback = academicsData.teachingLearning;
   const topicsList = [
     {
       slug: "teaching-learning-practices",
-      title: "Teaching-Learning Practices",
-      summary: tl.teachingLearningPractices.summary,
+      title: tl?.teachingLearningPractices?.title || fallback.teachingLearningPractices.title,
+      summary: tl?.teachingLearningPractices?.summary || fallback.teachingLearningPractices.summary,
       icon: BookOpen
     },
     {
       slug: "innovative-teaching-practices",
-      title: "Innovative Teaching Practices",
-      summary: tl.innovativeTeachingPractices.summary,
+      title: tl?.innovativeTeachingPractices?.title || fallback.innovativeTeachingPractices.title,
+      summary: tl?.innovativeTeachingPractices?.summary || fallback.innovativeTeachingPractices.summary,
       icon: Sparkles
     },
     {
       slug: "experiential-participative-learning",
-      title: "Experiential & Participative Learning",
-      summary: tl.experientialParticipativeLearning.summary,
+      title: tl?.experientialParticipativeLearning?.title || fallback.experientialParticipativeLearning.title,
+      summary: tl?.experientialParticipativeLearning?.summary || fallback.experientialParticipativeLearning.summary,
       icon: Users
     },
     {
       slug: "ict-enabled-teaching",
-      title: "ICT-Enabled Teaching",
-      summary: tl.ictEnabledTeaching.summary,
+      title: tl?.ictEnabledTeaching?.title || fallback.ictEnabledTeaching.title,
+      summary: tl?.ictEnabledTeaching?.summary || fallback.ictEnabledTeaching.summary,
       icon: Laptop
     },
     {
       slug: "student-centric-learning",
-      title: "Student-Centric Learning",
-      summary: tl.studentCentricLearning.summary,
+      title: tl?.studentCentricLearning?.title || fallback.studentCentricLearning.title,
+      summary: tl?.studentCentricLearning?.summary || fallback.studentCentricLearning.summary,
       icon: Lightbulb
     }
   ];

@@ -348,19 +348,19 @@ export default function AcademicsDynamicPage({ params }: PageProps) {
     }
 
     if (catSlug === "teaching-learning") {
-      return <TeachingLearningRenderer subSlug={itemSlug} />;
+      return <TeachingLearningRenderer subSlug={itemSlug} data={portalData?.teachingLearning} />;
     }
 
     if (catSlug === "examination-evaluation") {
-      return <ExaminationEvaluationRenderer subSlug={itemSlug} />;
+      return <ExaminationEvaluationRenderer subSlug={itemSlug} data={portalData?.examinationEvaluation} />;
     }
 
     if (catSlug === "academic-enrichment") {
-      return <AcademicEnrichmentRenderer subSlug={itemSlug} />;
+      return <AcademicEnrichmentRenderer subSlug={itemSlug} data={portalData?.academicEnrichment} />;
     }
 
     if (catSlug === "academic-quality-outcomes") {
-      return <AcademicQualityOutcomesRenderer subSlug={itemSlug} />;
+      return <AcademicQualityOutcomesRenderer subSlug={itemSlug} data={portalData?.academicQualityOutcomes} />;
     }
     
     return <AcademicsClientFallback />;

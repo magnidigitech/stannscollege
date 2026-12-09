@@ -16,6 +16,13 @@ const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const ADMISSIONS_DOC_ID = "admissions-portal-singleton";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -55,26 +62,35 @@ export async function GET() {
     const doc = await client.fetch(query);
 
     if (doc && doc.portalData) {
-      return NextResponse.json({
-        success: true,
-        data: doc.portalData,
-        lastUpdated: doc._updatedAt || null,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: doc.portalData,
+          lastUpdated: doc._updatedAt || null,
+        },
+        { headers: NO_STORE_HEADERS }
+      );
     }
 
     // Return default structured data if not yet saved in Sanity
-    return NextResponse.json({
-      success: true,
-      data: DEFAULT_ADMISSIONS_DATA,
-      lastUpdated: null,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: DEFAULT_ADMISSIONS_DATA,
+        lastUpdated: null,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
     console.error("Error fetching admissions data:", err);
-    return NextResponse.json({
-      success: true,
-      data: DEFAULT_ADMISSIONS_DATA,
-      error: err.message,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: DEFAULT_ADMISSIONS_DATA,
+        error: err.message,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 }
 
