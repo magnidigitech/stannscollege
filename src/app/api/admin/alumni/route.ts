@@ -26,6 +26,9 @@ function checkAdminAuth(req: NextRequest): boolean {
   return !!session;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
  * GET /api/admin/alumni
  * Returns all current alumni records, tables, reports, and testimonials
@@ -37,6 +40,10 @@ export async function GET(req: NextRequest) {
       { status: 401 }
     );
   }
+
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
 
   try {
     const client = getSanityClient();
@@ -150,40 +157,46 @@ export async function GET(req: NextRequest) {
 
     const data = await client.fetch(query);
     if (data) {
-      return NextResponse.json({
-        success: true,
-        data: {
-          ...DEFAULT_ALUMNI_DATA,
-          ...data,
-          registrationFormUrl: data.registrationFormUrl || DEFAULT_ALUMNI_DATA.registrationFormUrl,
-          feedbackFormUrl: data.feedbackFormUrl || DEFAULT_ALUMNI_DATA.feedbackFormUrl,
-          googleFormUrl: data.googleFormUrl || DEFAULT_ALUMNI_DATA.googleFormUrl,
-          registrationDetails: {
-            ...DEFAULT_ALUMNI_DATA.registrationDetails,
-            ...(data.registrationDetails || {}),
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            ...DEFAULT_ALUMNI_DATA,
+            ...data,
+            registrationFormUrl: data.registrationFormUrl || DEFAULT_ALUMNI_DATA.registrationFormUrl,
+            feedbackFormUrl: data.feedbackFormUrl || DEFAULT_ALUMNI_DATA.feedbackFormUrl,
+            googleFormUrl: data.googleFormUrl || DEFAULT_ALUMNI_DATA.googleFormUrl,
+            registrationDetails: {
+              ...DEFAULT_ALUMNI_DATA.registrationDetails,
+              ...(data.registrationDetails || {}),
+            },
+            contactInfo: {
+              ...DEFAULT_ALUMNI_DATA.contactInfo,
+              ...(data.contactInfo || {}),
+            },
+            committeeMembers: Array.isArray(data.committeeMembers) ? data.committeeMembers : DEFAULT_ALUMNI_DATA.committeeMembers,
+            committeeReports: Array.isArray(data.committeeReports) ? data.committeeReports : DEFAULT_ALUMNI_DATA.committeeReports,
+            associationOfficeBearers: Array.isArray(data.associationOfficeBearers) ? data.associationOfficeBearers : DEFAULT_ALUMNI_DATA.associationOfficeBearers,
+            statutoryDocuments: Array.isArray(data.statutoryDocuments) ? data.statutoryDocuments : DEFAULT_ALUMNI_DATA.statutoryDocuments,
+            contributionsRegister: Array.isArray(data.contributionsRegister) ? data.contributionsRegister : DEFAULT_ALUMNI_DATA.contributionsRegister,
+            prideAlumni: Array.isArray(data.prideAlumni) ? data.prideAlumni : DEFAULT_ALUMNI_DATA.prideAlumni,
+            testimonials: Array.isArray(data.testimonials) ? data.testimonials : DEFAULT_ALUMNI_DATA.testimonials,
+            events: Array.isArray(data.events) ? data.events : DEFAULT_ALUMNI_DATA.events,
+            galleryCategories: Array.isArray(data.galleryCategories) ? data.galleryCategories : DEFAULT_ALUMNI_DATA.galleryCategories,
+            videos: Array.isArray(data.videos) ? data.videos : DEFAULT_ALUMNI_DATA.videos,
           },
-          contactInfo: {
-            ...DEFAULT_ALUMNI_DATA.contactInfo,
-            ...(data.contactInfo || {}),
-          },
-          committeeMembers: data.committeeMembers?.length ? data.committeeMembers : DEFAULT_ALUMNI_DATA.committeeMembers,
-          committeeReports: data.committeeReports?.length ? data.committeeReports : DEFAULT_ALUMNI_DATA.committeeReports,
-          associationOfficeBearers: data.associationOfficeBearers?.length ? data.associationOfficeBearers : DEFAULT_ALUMNI_DATA.associationOfficeBearers,
-          statutoryDocuments: data.statutoryDocuments?.length ? data.statutoryDocuments : DEFAULT_ALUMNI_DATA.statutoryDocuments,
-          contributionsRegister: data.contributionsRegister?.length ? data.contributionsRegister : DEFAULT_ALUMNI_DATA.contributionsRegister,
-          prideAlumni: data.prideAlumni?.length ? data.prideAlumni : DEFAULT_ALUMNI_DATA.prideAlumni,
-          testimonials: data.testimonials?.length ? data.testimonials : DEFAULT_ALUMNI_DATA.testimonials,
-          events: data.events?.length ? data.events : DEFAULT_ALUMNI_DATA.events,
-          galleryCategories: data.galleryCategories?.length ? data.galleryCategories : DEFAULT_ALUMNI_DATA.galleryCategories,
-          videos: data.videos?.length ? data.videos : DEFAULT_ALUMNI_DATA.videos,
         },
-      });
+        { headers: noStoreHeaders }
+      );
     }
 
-    return NextResponse.json({
-      success: true,
-      data: DEFAULT_ALUMNI_DATA,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: DEFAULT_ALUMNI_DATA,
+      },
+      { headers: noStoreHeaders }
+    );
   } catch (err: any) {
     console.error("Error fetching alumni in admin API:", err);
     return NextResponse.json(

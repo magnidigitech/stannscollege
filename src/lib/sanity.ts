@@ -576,7 +576,7 @@ export async function getAcademicProgrammes() {
       "aboutDocumentUrl": aboutDocument.asset->url,
       "brochureUrl": brochure.asset->url
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (academic programmes):", err);
@@ -595,7 +595,7 @@ export async function getCommittees() {
         "fileUrl": asset->url
       }
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (committees):", err);
@@ -610,7 +610,7 @@ export async function getCommitteeYearwiseLists() {
       "fileUrl": file.asset->url,
       order
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (committee year-wise lists):", err);
@@ -656,7 +656,7 @@ export async function getStudentHandbooks() {
       "fileUrl": file.asset->url,
       order
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (student handbooks):", err);
@@ -678,7 +678,7 @@ export async function getCollegeBrochures() {
       isImage,
       displayOrder
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (college brochures):", err);
@@ -698,7 +698,7 @@ export async function getCollegeProspectus() {
       highlights,
       displayOrder
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (college prospectus):", err);
@@ -713,7 +713,7 @@ export async function getPlacementSections() {
       title,
       content
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (placementSection):", err);
@@ -1044,7 +1044,7 @@ export async function getAlumniGallery() {
         caption
       }
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (getAlumniGallery):", err);
@@ -1119,7 +1119,7 @@ export async function getUniversityRankHolders() {
       achievement,
       displayOrder
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (getUniversityRankHolders):", err);
@@ -1138,7 +1138,7 @@ export async function getPlacementYearlyStats() {
       higherEducation,
       internships
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     return data || [];
   } catch (err) {
     console.error("Sanity fetch error (getPlacementYearlyStats):", err);
@@ -2058,7 +2058,7 @@ export async function getAlumniData() {
       contactInfo
     }`;
 
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     if (data) {
       return {
         ...DEFAULT_ALUMNI_DATA,
@@ -2074,16 +2074,16 @@ export async function getAlumniData() {
           ...DEFAULT_ALUMNI_DATA.contactInfo,
           ...(data.contactInfo || {}),
         },
-        committeeMembers: data.committeeMembers?.length ? data.committeeMembers : DEFAULT_ALUMNI_DATA.committeeMembers,
-        committeeReports: data.committeeReports?.length ? data.committeeReports : DEFAULT_ALUMNI_DATA.committeeReports,
-        associationOfficeBearers: data.associationOfficeBearers?.length ? data.associationOfficeBearers : DEFAULT_ALUMNI_DATA.associationOfficeBearers,
-        statutoryDocuments: data.statutoryDocuments?.length ? data.statutoryDocuments : DEFAULT_ALUMNI_DATA.statutoryDocuments,
-        contributionsRegister: data.contributionsRegister?.length ? data.contributionsRegister : DEFAULT_ALUMNI_DATA.contributionsRegister,
-        prideAlumni: data.prideAlumni?.length ? data.prideAlumni : DEFAULT_ALUMNI_DATA.prideAlumni,
-        testimonials: data.testimonials?.length ? data.testimonials : DEFAULT_ALUMNI_DATA.testimonials,
-        events: data.events?.length ? data.events : DEFAULT_ALUMNI_DATA.events,
-        galleryCategories: data.galleryCategories?.length ? data.galleryCategories : DEFAULT_ALUMNI_DATA.galleryCategories,
-        videos: data.videos?.length ? data.videos : DEFAULT_ALUMNI_DATA.videos,
+        committeeMembers: Array.isArray(data.committeeMembers) ? data.committeeMembers : DEFAULT_ALUMNI_DATA.committeeMembers,
+        committeeReports: Array.isArray(data.committeeReports) ? data.committeeReports : DEFAULT_ALUMNI_DATA.committeeReports,
+        associationOfficeBearers: Array.isArray(data.associationOfficeBearers) ? data.associationOfficeBearers : DEFAULT_ALUMNI_DATA.associationOfficeBearers,
+        statutoryDocuments: Array.isArray(data.statutoryDocuments) ? data.statutoryDocuments : DEFAULT_ALUMNI_DATA.statutoryDocuments,
+        contributionsRegister: Array.isArray(data.contributionsRegister) ? data.contributionsRegister : DEFAULT_ALUMNI_DATA.contributionsRegister,
+        prideAlumni: Array.isArray(data.prideAlumni) ? data.prideAlumni : DEFAULT_ALUMNI_DATA.prideAlumni,
+        testimonials: Array.isArray(data.testimonials) ? data.testimonials : DEFAULT_ALUMNI_DATA.testimonials,
+        events: Array.isArray(data.events) ? data.events : DEFAULT_ALUMNI_DATA.events,
+        galleryCategories: Array.isArray(data.galleryCategories) ? data.galleryCategories : DEFAULT_ALUMNI_DATA.galleryCategories,
+        videos: Array.isArray(data.videos) ? data.videos : DEFAULT_ALUMNI_DATA.videos,
       };
     }
     return DEFAULT_ALUMNI_DATA;

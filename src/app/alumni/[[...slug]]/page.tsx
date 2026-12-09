@@ -159,7 +159,7 @@ export default function AlumniPage() {
         if (liveData) {
           setData(liveData);
         }
-        if (liveGallery && liveGallery.length > 0) {
+        if (Array.isArray(liveGallery)) {
           setGalleryFolders(liveGallery);
         }
       } catch (err) {

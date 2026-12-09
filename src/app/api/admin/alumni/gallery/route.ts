@@ -24,6 +24,9 @@ function checkAdminAuth(req: NextRequest): boolean {
   return !!session;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
  * GET /api/admin/alumni/gallery
  * Returns all alumni gallery albums with populated image URLs and asset IDs
@@ -35,6 +38,10 @@ export async function GET(req: NextRequest) {
       { status: 401 }
     );
   }
+
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
 
   try {
     const client = getSanityClient();
@@ -53,10 +60,13 @@ export async function GET(req: NextRequest) {
     }`;
 
     const albums = await client.fetch(query);
-    return NextResponse.json({
-      success: true,
-      albums: albums || [],
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        albums: albums || [],
+      },
+      { headers: noStoreHeaders }
+    );
   } catch (err: any) {
     console.error("Error fetching alumni gallery in admin API:", err);
     return NextResponse.json(

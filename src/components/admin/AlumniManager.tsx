@@ -168,7 +168,7 @@ export function AlumniManager({
 
     try {
 
-      const res = await fetch("/api/admin/alumni");
+      const res = await fetch("/api/admin/alumni", { cache: "no-store" });
 
       const json = await res.json();
 
@@ -200,7 +200,7 @@ export function AlumniManager({
 
     try {
 
-      const res = await fetch("/api/admin/alumni/gallery");
+      const res = await fetch("/api/admin/alumni/gallery", { cache: "no-store" });
 
       const json = await res.json();
 
