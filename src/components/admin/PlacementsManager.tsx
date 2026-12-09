@@ -113,14 +113,14 @@ export function PlacementsManager({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/placements");
+      const res = await fetch("/api/admin/placements", { cache: "no-store" });
       const json = await res.json();
       if (json.success && json.data) {
         const loadedData = json.data;
-        if (!loadedData.internshipAlbums || loadedData.internshipAlbums.length === 0) {
+        if (!Array.isArray(loadedData.internshipAlbums)) {
           loadedData.internshipAlbums = defaultInternshipAlbums;
         }
-        if (!loadedData.competitiveAlbums || loadedData.competitiveAlbums.length === 0) {
+        if (!Array.isArray(loadedData.competitiveAlbums)) {
           loadedData.competitiveAlbums = defaultCompetitiveAlbums;
         }
         if (!loadedData.externalLinks) {
@@ -928,6 +928,22 @@ export function PlacementsManager({
                 </div>
               </div>
 
+              {/* Description, Vision & Mission */}
+              <div className="pt-2">
+                <label className="text-[11px] font-bold text-slate-600 block mb-1">Cell Overview Description</label>
+                <textarea
+                  rows={3}
+                  value={data.aboutOverview?.description || ""}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      aboutOverview: { ...data.aboutOverview, description: e.target.value },
+                    })
+                  }
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-900"
+                />
+              </div>
+
               {/* Vision & Mission */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <div>

@@ -10,6 +10,8 @@ import {
   competitiveExamsList,
   defaultInternshipGalleries,
   defaultCompetitiveGalleries,
+  defaultInternshipAlbums,
+  defaultCompetitiveAlbums,
   defaultPlacementExternalLinks
 } from "@/components/placements/staticData";
 
@@ -141,12 +143,14 @@ const DEFAULT_PLACEMENTS_DATA = {
     { year: "2024-2025", title: "Internships & Industry Exposure 2024–2025 Report", fileUrl: "/documents/DefaultFile_1.pdf" }
   ],
   internshipGalleries: [...defaultInternshipGalleries],
+  internshipAlbums: [...defaultInternshipAlbums],
   competitiveExamsList: [...competitiveExamsList],
   competitiveExamReports: [
     { year: "2025-2026", title: "Competitive Exam Coaching 2025–2026 Syllabus & Report", fileUrl: "/documents/DefaultFile_1.pdf" },
     { year: "2024-2025", title: "Competitive Exam Coaching 2024–2025 Syllabus & Report", fileUrl: "/documents/DefaultFile_1.pdf" }
   ],
   competitiveExamGalleries: [...defaultCompetitiveGalleries],
+  competitiveAlbums: [...defaultCompetitiveAlbums],
   externalLinks: { ...defaultPlacementExternalLinks },
   industryEngagementPdfUrl: "/documents/DefaultFile_1.pdf",
   internationalPolicyPdfUrl: "/documents/DefaultFile_1.pdf"
@@ -163,6 +167,10 @@ export async function GET(req: NextRequest) {
       { status: 401 }
     );
   }
+
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
 
   try {
     const client = getSanityClient();
@@ -182,9 +190,11 @@ export async function GET(req: NextRequest) {
       apssdcPdfUrl,
       internshipReports,
       internshipGalleries,
+      internshipAlbums,
       competitiveExamsList,
       competitiveExamReports,
       competitiveExamGalleries,
+      competitiveAlbums,
       externalLinks,
       industryEngagementPdfUrl,
       internationalPolicyPdfUrl
@@ -192,26 +202,39 @@ export async function GET(req: NextRequest) {
 
     const sanityDoc = await client.fetch(query);
     if (sanityDoc && sanityDoc._id) {
-      return NextResponse.json({
-        success: true,
-        data: {
-          ...DEFAULT_PLACEMENTS_DATA,
-          ...sanityDoc,
-          internshipGalleries: sanityDoc.internshipGalleries?.length ? sanityDoc.internshipGalleries : DEFAULT_PLACEMENTS_DATA.internshipGalleries,
-          competitiveExamGalleries: sanityDoc.competitiveExamGalleries?.length ? sanityDoc.competitiveExamGalleries : DEFAULT_PLACEMENTS_DATA.competitiveExamGalleries,
-          externalLinks: {
-            ...DEFAULT_PLACEMENTS_DATA.externalLinks,
-            ...(sanityDoc.externalLinks || {})
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            ...DEFAULT_PLACEMENTS_DATA,
+            ...sanityDoc,
+            internshipGalleries: Array.isArray(sanityDoc.internshipGalleries)
+              ? sanityDoc.internshipGalleries
+              : DEFAULT_PLACEMENTS_DATA.internshipGalleries,
+            internshipAlbums: Array.isArray(sanityDoc.internshipAlbums)
+              ? sanityDoc.internshipAlbums
+              : DEFAULT_PLACEMENTS_DATA.internshipAlbums,
+            competitiveExamGalleries: Array.isArray(sanityDoc.competitiveExamGalleries)
+              ? sanityDoc.competitiveExamGalleries
+              : DEFAULT_PLACEMENTS_DATA.competitiveExamGalleries,
+            competitiveAlbums: Array.isArray(sanityDoc.competitiveAlbums)
+              ? sanityDoc.competitiveAlbums
+              : DEFAULT_PLACEMENTS_DATA.competitiveAlbums,
+            externalLinks: {
+              ...DEFAULT_PLACEMENTS_DATA.externalLinks,
+              ...(sanityDoc.externalLinks || {})
+            }
           }
-        }
-      });
+        },
+        { headers: noStoreHeaders }
+      );
     }
 
     // Return default template
-    return NextResponse.json({ success: true, data: DEFAULT_PLACEMENTS_DATA });
+    return NextResponse.json({ success: true, data: DEFAULT_PLACEMENTS_DATA }, { headers: noStoreHeaders });
   } catch (err: any) {
     console.error("GET /api/admin/placements error:", err);
-    return NextResponse.json({ success: true, data: DEFAULT_PLACEMENTS_DATA, fallback: true });
+    return NextResponse.json({ success: true, data: DEFAULT_PLACEMENTS_DATA, fallback: true }, { headers: noStoreHeaders });
   }
 }
 
@@ -234,26 +257,28 @@ export async function POST(req: NextRequest) {
     const docToSave = {
       _id: PLACEMENTS_DOC_ID,
       _type: "placements-singleton",
-      tpoOfficer: body.tpoOfficer || DEFAULT_PLACEMENTS_DATA.tpoOfficer,
-      aboutOverview: body.aboutOverview || DEFAULT_PLACEMENTS_DATA.aboutOverview,
-      statistics: body.statistics || DEFAULT_PLACEMENTS_DATA.statistics,
-      recruiters: body.recruiters || DEFAULT_PLACEMENTS_DATA.recruiters,
-      mous: body.mous || DEFAULT_PLACEMENTS_DATA.mous,
-      mousMasterPdfUrl: body.mousMasterPdfUrl || DEFAULT_PLACEMENTS_DATA.mousMasterPdfUrl,
-      mouActivities: body.mouActivities || DEFAULT_PLACEMENTS_DATA.mouActivities,
-      annualReports: body.annualReports || DEFAULT_PLACEMENTS_DATA.annualReports,
-      skillDomains: body.skillDomains || DEFAULT_PLACEMENTS_DATA.skillDomains,
-      skillTrainingPdfUrl: body.skillTrainingPdfUrl || DEFAULT_PLACEMENTS_DATA.skillTrainingPdfUrl,
-      apssdcSupportAreas: body.apssdcSupportAreas || DEFAULT_PLACEMENTS_DATA.apssdcSupportAreas,
-      apssdcPdfUrl: body.apssdcPdfUrl || DEFAULT_PLACEMENTS_DATA.apssdcPdfUrl,
-      internshipReports: body.internshipReports || DEFAULT_PLACEMENTS_DATA.internshipReports,
-      internshipGalleries: body.internshipGalleries || DEFAULT_PLACEMENTS_DATA.internshipGalleries,
-      competitiveExamsList: body.competitiveExamsList || DEFAULT_PLACEMENTS_DATA.competitiveExamsList,
-      competitiveExamReports: body.competitiveExamReports || DEFAULT_PLACEMENTS_DATA.competitiveExamReports,
-      competitiveExamGalleries: body.competitiveExamGalleries || DEFAULT_PLACEMENTS_DATA.competitiveExamGalleries,
-      externalLinks: body.externalLinks || DEFAULT_PLACEMENTS_DATA.externalLinks,
-      industryEngagementPdfUrl: body.industryEngagementPdfUrl || DEFAULT_PLACEMENTS_DATA.industryEngagementPdfUrl,
-      internationalPolicyPdfUrl: body.internationalPolicyPdfUrl || DEFAULT_PLACEMENTS_DATA.internationalPolicyPdfUrl,
+      tpoOfficer: body.tpoOfficer ?? DEFAULT_PLACEMENTS_DATA.tpoOfficer,
+      aboutOverview: body.aboutOverview ?? DEFAULT_PLACEMENTS_DATA.aboutOverview,
+      statistics: body.statistics ?? DEFAULT_PLACEMENTS_DATA.statistics,
+      recruiters: body.recruiters ?? DEFAULT_PLACEMENTS_DATA.recruiters,
+      mous: body.mous ?? DEFAULT_PLACEMENTS_DATA.mous,
+      mousMasterPdfUrl: body.mousMasterPdfUrl ?? DEFAULT_PLACEMENTS_DATA.mousMasterPdfUrl,
+      mouActivities: body.mouActivities ?? DEFAULT_PLACEMENTS_DATA.mouActivities,
+      annualReports: body.annualReports ?? DEFAULT_PLACEMENTS_DATA.annualReports,
+      skillDomains: body.skillDomains ?? DEFAULT_PLACEMENTS_DATA.skillDomains,
+      skillTrainingPdfUrl: body.skillTrainingPdfUrl ?? DEFAULT_PLACEMENTS_DATA.skillTrainingPdfUrl,
+      apssdcSupportAreas: body.apssdcSupportAreas ?? DEFAULT_PLACEMENTS_DATA.apssdcSupportAreas,
+      apssdcPdfUrl: body.apssdcPdfUrl ?? DEFAULT_PLACEMENTS_DATA.apssdcPdfUrl,
+      internshipReports: body.internshipReports ?? DEFAULT_PLACEMENTS_DATA.internshipReports,
+      internshipGalleries: body.internshipGalleries ?? DEFAULT_PLACEMENTS_DATA.internshipGalleries,
+      internshipAlbums: Array.isArray(body.internshipAlbums) ? body.internshipAlbums : DEFAULT_PLACEMENTS_DATA.internshipAlbums,
+      competitiveExamsList: body.competitiveExamsList ?? DEFAULT_PLACEMENTS_DATA.competitiveExamsList,
+      competitiveExamReports: body.competitiveExamReports ?? DEFAULT_PLACEMENTS_DATA.competitiveExamReports,
+      competitiveExamGalleries: body.competitiveExamGalleries ?? DEFAULT_PLACEMENTS_DATA.competitiveExamGalleries,
+      competitiveAlbums: Array.isArray(body.competitiveAlbums) ? body.competitiveAlbums : DEFAULT_PLACEMENTS_DATA.competitiveAlbums,
+      externalLinks: body.externalLinks ?? DEFAULT_PLACEMENTS_DATA.externalLinks,
+      industryEngagementPdfUrl: body.industryEngagementPdfUrl ?? DEFAULT_PLACEMENTS_DATA.industryEngagementPdfUrl,
+      internationalPolicyPdfUrl: body.internationalPolicyPdfUrl ?? DEFAULT_PLACEMENTS_DATA.internationalPolicyPdfUrl,
       updatedAt: new Date().toISOString()
     };
 

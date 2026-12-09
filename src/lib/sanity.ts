@@ -2507,14 +2507,16 @@ export async function getPlacementsSingletonData() {
       apssdcPdfUrl,
       internshipReports,
       internshipGalleries,
+      internshipAlbums,
       competitiveExamsList,
       competitiveExamReports,
       competitiveExamGalleries,
+      competitiveAlbums,
       externalLinks,
       industryEngagementPdfUrl,
       internationalPolicyPdfUrl
     }`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     if (data && data._id) {
       return data;
     }

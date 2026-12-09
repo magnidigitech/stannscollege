@@ -190,7 +190,7 @@ export default function PlacementsClientPortal({
     if (initialPlacementsData) {
       setLivePlacementsData(initialPlacementsData);
     }
-    fetch("/api/placements")
+    fetch("/api/placements", { cache: "no-store" })
       .then((res) => res.json())
       .then((res) => {
         if (res && res.success && res.data) {
@@ -209,15 +209,18 @@ export default function PlacementsClientPortal({
   const [galleryModal, setGalleryModal] = useState<{ title: string; category: string } | null>(null);
 
   const currentTpo = placementsData?.tpoOfficer || tpoOfficer;
-  const currentRecruitersList = placementsData?.recruiters || RICH_RECRUITERS;
-  const currentAnnualReports = placementsData?.annualReports || annualReportsList;
+  const currentRecruitersList = Array.isArray(placementsData?.recruiters) ? placementsData.recruiters : RICH_RECRUITERS;
+  const currentAnnualReports = Array.isArray(placementsData?.annualReports) ? placementsData.annualReports : annualReportsList;
+  const currentSkillDomains = Array.isArray(placementsData?.skillDomains) ? placementsData.skillDomains : skillDomains;
+  const currentApssdcAreas = Array.isArray(placementsData?.apssdcSupportAreas) ? placementsData.apssdcSupportAreas : apssdcSupportAreas;
+  const currentCompetitiveExams = Array.isArray(placementsData?.competitiveExamsList) ? placementsData.competitiveExamsList : competitiveExamsList;
 
   // Helper to normalize academic year strings (handles en-dashes, em-dashes, spaces, AY prefixes)
   const normalizeYear = (y: string) => (y || "").trim().replace(/[\u2010\u2011\u2012\u2013\u2014\u2015]/g, "-").replace(/\s+/g, "").replace(/^AY/i, "");
 
   // Dynamic Company-wise and Programme-wise Statistics from Sanity with Fallbacks
   const liveCompanyStats = useMemo(() => {
-    if (placementsData?.statistics?.companyWiseStats && placementsData.statistics.companyWiseStats.length > 0) {
+    if (Array.isArray(placementsData?.statistics?.companyWiseStats)) {
       return placementsData.statistics.companyWiseStats;
     }
     return [
@@ -227,7 +230,7 @@ export default function PlacementsClientPortal({
   }, [placementsData]);
 
   const liveProgrammeStats = useMemo(() => {
-    if (placementsData?.statistics?.programmeWiseStats && placementsData.statistics.programmeWiseStats.length > 0) {
+    if (Array.isArray(placementsData?.statistics?.programmeWiseStats)) {
       return placementsData.statistics.programmeWiseStats;
     }
     return [
@@ -314,14 +317,14 @@ export default function PlacementsClientPortal({
   }, []);
 
   const liveInternshipReports = useMemo(() => {
-    if (placementsData?.internshipReports && placementsData.internshipReports.length > 0) {
+    if (Array.isArray(placementsData?.internshipReports)) {
       return sortLatestYearFirst(placementsData.internshipReports);
     }
     return defaultInternshipReportsList;
   }, [placementsData, defaultInternshipReportsList, sortLatestYearFirst]);
 
   const liveCompetitiveReports = useMemo(() => {
-    if (placementsData?.competitiveExamReports && placementsData.competitiveExamReports.length > 0) {
+    if (Array.isArray(placementsData?.competitiveExamReports)) {
       return sortLatestYearFirst(placementsData.competitiveExamReports);
     }
     return defaultCompetitiveReportsList;
@@ -329,21 +332,21 @@ export default function PlacementsClientPortal({
 
   // Dynamic Photo Galleries from Sanity with rich fallbacks
   const liveInternshipGalleries = useMemo<PlacementGalleryPhoto[]>(() => {
-    if (placementsData?.internshipGalleries && placementsData.internshipGalleries.length > 0) {
+    if (Array.isArray(placementsData?.internshipGalleries)) {
       return sortLatestYearFirst(placementsData.internshipGalleries);
     }
     return sortLatestYearFirst(defaultInternshipGalleries);
   }, [placementsData, sortLatestYearFirst]);
 
   const liveCompetitiveGalleries = useMemo<PlacementGalleryPhoto[]>(() => {
-    if (placementsData?.competitiveExamGalleries && placementsData.competitiveExamGalleries.length > 0) {
+    if (Array.isArray(placementsData?.competitiveExamGalleries)) {
       return sortLatestYearFirst(placementsData.competitiveExamGalleries);
     }
     return sortLatestYearFirst(defaultCompetitiveGalleries);
   }, [placementsData, sortLatestYearFirst]);
 
   const currentMouActivities = useMemo(() => {
-    return (placementsData?.mouActivities && placementsData.mouActivities.length > 0)
+    return Array.isArray(placementsData?.mouActivities)
       ? placementsData.mouActivities
       : mouActivitiesList;
   }, [placementsData]);
@@ -667,6 +670,22 @@ export default function PlacementsClientPortal({
   // Sample verified signed MoUs for tabular view
   // Dynamic Signed MoUs mapping
   const dynamicMous: Record<string, any[]> = useMemo(() => {
+    if (Array.isArray(placementsData?.mous)) {
+      const grouped: Record<string, any[]> = {};
+      placementsData.mous.forEach((m: any, idx: number) => {
+        const y = normalizeYear(m.year || "2025-2026");
+        if (!grouped[y]) grouped[y] = [];
+        grouped[y].push({
+          id: m.id || idx + 1,
+          title: m.title,
+          department: m.department || "Training & Placement Cell",
+          year: m.year,
+          fileUrl: m.fileUrl || DEFAULT_PDF
+        });
+      });
+      return grouped;
+    }
+
     const base: Record<string, any[]> = {
       "2025-2026": [
         { id: 1, title: "EXCER Edtech Pvt. Ltd. (Skill & Placement Integration)", department: "Institutional / Placement Cell", year: "2025-2026", fileUrl: DEFAULT_PDF },
@@ -685,22 +704,6 @@ export default function PlacementsClientPortal({
         { id: 7, title: "Hindu College Collaboration (Botany)", department: "Botany", year: "2024-2025", fileUrl: DEFAULT_PDF }
       ]
     };
-    if (placementsData?.mous && placementsData.mous.length > 0) {
-      placementsData.mous.forEach((m: any, idx: number) => {
-        const y = normalizeYear(m.year || "2025-2026");
-        if (!base[y]) base[y] = [];
-        const exists = base[y].some((item: any) => item.title === m.title);
-        if (!exists) {
-          base[y].push({
-            id: m.id || idx + 1,
-            title: m.title,
-            department: m.department || "Training & Placement Cell",
-            year: m.year,
-            fileUrl: m.fileUrl || DEFAULT_PDF
-          });
-        }
-      });
-    }
     return base;
   }, [placementsData]);
 
@@ -776,7 +779,7 @@ export default function PlacementsClientPortal({
                     </div>
 
                     <button
-                      onClick={() => openPdf(placementAboutDoc.fileUrl, placementAboutDoc.title)}
+                      onClick={() => openPdf(placementsData?.aboutOverview?.aboutPdfUrl || placementAboutDoc.fileUrl, placementAboutDoc.title)}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
                     >
                       <FileText className="h-4 w-4 text-blue-950" />
@@ -805,7 +808,8 @@ export default function PlacementsClientPortal({
                       </div>
 
                       <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">
-                        The Training &amp; Placement (T&amp;P) Cell of St. Ann’s College for Women, Gorantla, Guntur supports students in developing employability, career readiness and professional skills. It acts as a bridge between academics and the employment sector by facilitating training, career guidance, industry interaction, internships and placement opportunities.
+                        {placementsData?.aboutOverview?.description ||
+                          "The Training & Placement (T&P) Cell of St. Ann’s College for Women, Gorantla, Guntur supports students in developing employability, career readiness and professional skills. It acts as a bridge between academics and the employment sector by facilitating training, career guidance, industry interaction, internships and placement opportunities."}
                       </p>
                       <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">
                         The Cell conducts training in Aptitude, Logical Reasoning, Communication Skills, Soft Skills, Technical Skills, Resume Writing, Group Discussions and Personal Interviews. It also provides guidance for higher education, competitive examinations, professional courses, entrepreneurship and other career pathways.
@@ -818,7 +822,8 @@ export default function PlacementsClientPortal({
                             <Sparkles className="h-4 w-4 text-amber-500" /> Vision
                           </span>
                           <p className="text-sm text-slate-700 font-medium leading-relaxed">
-                            To empower women students with knowledge, skills, confidence and professional competence for successful careers and responsible citizenship.
+                            {placementsData?.aboutOverview?.vision ||
+                              "To empower women students with knowledge, skills, confidence and professional competence for successful careers and responsible citizenship."}
                           </p>
                         </div>
 
@@ -827,7 +832,8 @@ export default function PlacementsClientPortal({
                             <ShieldCheck className="h-4 w-4 text-emerald-600" /> Mission
                           </span>
                           <p className="text-sm text-slate-700 font-medium leading-relaxed">
-                            To provide systematic training, career guidance, industry exposure and placement support, enabling students to confidently pursue employment, higher education, entrepreneurship and lifelong learning.
+                            {placementsData?.aboutOverview?.mission ||
+                              "To provide systematic training, career guidance, industry exposure and placement support, enabling students to confidently pursue employment, higher education, entrepreneurship and lifelong learning."}
                           </p>
                         </div>
                       </div>
@@ -836,16 +842,19 @@ export default function PlacementsClientPortal({
                       <div className="p-5 bg-slate-50/90 rounded-2xl border border-slate-200 flex flex-col gap-3">
                         <span className="text-xs font-black uppercase tracking-wider text-slate-800">Objectives of the T&amp;P Cell:</span>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 font-medium">
-                          {[
-                            "Enhance students’ employability and career readiness.",
-                            "Facilitate campus placements, internships and industry interactions.",
-                            "Develop communication, aptitude, technical and soft skills.",
-                            "Provide training in resume preparation, GDs and interviews.",
-                            "Offer guidance for higher education and competitive examinations.",
-                            "Encourage entrepreneurship, innovation and self-employment.",
-                            "Strengthen interaction with recruiters, industries, alumni and professionals.",
-                            "Maintain placement and training records for quality improvement and institutional development."
-                          ].map((obj, i) => (
+                          {(Array.isArray(placementsData?.aboutOverview?.objectives)
+                            ? placementsData.aboutOverview.objectives
+                            : [
+                                "Enhance students’ employability and career readiness.",
+                                "Facilitate campus placements, internships and industry interactions.",
+                                "Develop communication, aptitude, technical and soft skills.",
+                                "Provide training in resume preparation, GDs and interviews.",
+                                "Offer guidance for higher education and competitive examinations.",
+                                "Encourage entrepreneurship, innovation and self-employment.",
+                                "Strengthen interaction with recruiters, industries, alumni and professionals.",
+                                "Maintain placement and training records for quality improvement and institutional development."
+                              ]
+                          ).map((obj: string, i: number) => (
                             <li key={i} className="flex items-start gap-2">
                               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                               <span>{obj}</span>
@@ -1057,6 +1066,21 @@ export default function PlacementsClientPortal({
                               <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
                             </div>
                           </div>
+                        </div>
+
+                        {/* KPI Highlights Row */}
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                          {[
+                            { label: "Highest Package", value: placementsData?.statistics?.highestPackage || "₹ 8.50 LPA", tone: "bg-blue-50 border-blue-200/80 text-blue-900" },
+                            { label: "Average Package", value: placementsData?.statistics?.averagePackage || "₹ 3.80 LPA", tone: "bg-emerald-50 border-emerald-200/80 text-emerald-900" },
+                            { label: "Placement Rate", value: placementsData?.statistics?.placementRate || "85%+", tone: "bg-amber-50 border-amber-200/80 text-amber-900" },
+                            { label: "Recruiting Companies", value: placementsData?.statistics?.recruitingCompaniesCount || "50+", tone: "bg-indigo-50 border-indigo-200/80 text-indigo-900" },
+                          ].map((kpi, idx) => (
+                            <div key={idx} className={`p-3.5 rounded-xl border ${kpi.tone} flex flex-col gap-0.5`}>
+                              <span className="text-[10px] font-black uppercase tracking-wider opacity-75">{kpi.label}</span>
+                              <span className="font-outfit font-black text-base sm:text-lg">{kpi.value}</span>
+                            </div>
+                          ))}
                         </div>
 
                         {/* Split Cards: Company-wise & Programme-wise */}
@@ -1351,15 +1375,27 @@ export default function PlacementsClientPortal({
                           </div>
                         </div>
 
-                        <a
-                          href={placementsData?.externalLinks?.nypunyamPortalUrl || "https://naipunyam.ap.gov.in/"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-xs shrink-0 self-start sm:self-auto cursor-pointer"
-                        >
-                          <span>View Nypunyam Portal</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+                          {placementsData?.apssdcPdfUrl && (
+                            <button
+                              type="button"
+                              onClick={() => openPdf(placementsData.apssdcPdfUrl, "APSSDC Skill Development & Employability Report")}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            >
+                              <FileText className="h-3.5 w-3.5 text-amber-300" />
+                              <span>View APSSDC Report PDF</span>
+                            </button>
+                          )}
+                          <a
+                            href={placementsData?.externalLinks?.nypunyamPortalUrl || "https://naipunyam.ap.gov.in/"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                          >
+                            <span>View Nypunyam Portal</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
                       </div>
 
                       <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">
@@ -1373,7 +1409,7 @@ export default function PlacementsClientPortal({
                       <div className="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 flex flex-col gap-3">
                         <span className="text-xs font-black uppercase tracking-wider text-slate-800">Major Areas of Support:</span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {apssdcSupportAreas.map((area, idx) => (
+                          {currentApssdcAreas.map((area: any, idx: number) => (
                             <div
                               key={idx}
                               className={`p-3 rounded-xl border flex items-start gap-2.5 transition-colors ${
@@ -1437,16 +1473,29 @@ export default function PlacementsClientPortal({
                       className="scroll-mt-52 border-2 border-indigo-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-6"
                       style={{ backgroundColor: "var(--card-alt-bg, #e8f1fd)" }}
                     >
-                      <div className="flex items-center gap-3 border-b border-indigo-200/60 pb-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-indigo-200/80 text-indigo-600 shadow-2xs">
-                          <Sparkles className="h-5 w-5" />
-                        </span>
-                        <div>
-                          <h4 className="font-outfit text-indigo-800 font-extrabold text-base md:text-lg uppercase tracking-wider">
-                            d. Skill Development Training Areas
-                          </h4>
-                          <p className="text-xs text-indigo-600/80 font-medium">11 comprehensive skill enhancement domains, career guidance &amp; alumni support</p>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-200/60 pb-3">
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-indigo-200/80 text-indigo-600 shadow-2xs shrink-0">
+                            <Sparkles className="h-5 w-5" />
+                          </span>
+                          <div>
+                            <h4 className="font-outfit text-indigo-800 font-extrabold text-base md:text-lg uppercase tracking-wider">
+                              d. Skill Development Training Areas
+                            </h4>
+                            <p className="text-xs text-indigo-600/80 font-medium">11 comprehensive skill enhancement domains, career guidance &amp; alumni support</p>
+                          </div>
                         </div>
+
+                        {placementsData?.skillTrainingPdfUrl && (
+                          <button
+                            type="button"
+                            onClick={() => openPdf(placementsData.skillTrainingPdfUrl, "Skill Development Training Plan")}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+                          >
+                            <FileText className="h-3.5 w-3.5 text-amber-300" />
+                            <span>View Training Plan PDF</span>
+                          </button>
+                        )}
                       </div>
 
                       <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
@@ -1455,7 +1504,7 @@ export default function PlacementsClientPortal({
 
                       {/* 11 Major Domains Grid - STRICT ALTERNATING BOXES */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {skillDomains.map((dom, idx) => (
+                        {currentSkillDomains.map((dom: any, idx: number) => (
                           <div
                             key={idx}
                             className={`p-5 rounded-2xl border shadow-2xs flex flex-col justify-between gap-3 transition-all ${
@@ -1467,26 +1516,28 @@ export default function PlacementsClientPortal({
                             <div>
                               <div className="flex items-center gap-2.5">
                                 <span className="flex h-6 w-6 rounded-full bg-[#002147] text-white text-[10px] items-center justify-center font-black shrink-0">
-                                  {dom.number}
+                                  {dom.number || String(idx + 1).padStart(2, "0")}
                                 </span>
                                 <h6 className="font-outfit font-black text-slate-900 text-sm">{dom.title}</h6>
                               </div>
                               <p className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">{dom.desc}</p>
                             </div>
-                            <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60">
-                              {dom.topics.map((t, tidx) => (
-                                <span
-                                  key={tidx}
-                                  className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-lg border ${
-                                    idx % 2 === 0
-                                      ? "bg-slate-100 text-slate-700 border-slate-200/80"
-                                      : "bg-white text-blue-900 border-blue-200/80"
-                                  }`}
-                                >
-                                  • {t}
-                                </span>
-                              ))}
-                            </div>
+                            {Array.isArray(dom.topics) && dom.topics.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60">
+                                {dom.topics.map((t: string, tidx: number) => (
+                                  <span
+                                    key={tidx}
+                                    className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-lg border ${
+                                      idx % 2 === 0
+                                        ? "bg-slate-100 text-slate-700 border-slate-200/80"
+                                        : "bg-white text-blue-900 border-blue-200/80"
+                                    }`}
+                                  >
+                                    • {t}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -1672,11 +1723,15 @@ export default function PlacementsClientPortal({
                         <div className="p-5 bg-white rounded-2xl border border-amber-200/80 shadow-2xs flex flex-col gap-2.5">
                           <span className="text-xs font-black uppercase text-amber-900 tracking-wider">Coaching Support For:</span>
                           <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
-                            <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" /> Banking Examinations (IBPS / SBI)</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" /> SSC Examinations (CGL, CHSL)</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" /> ICET / PGCET (State &amp; National Entrance)</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" /> Teacher Eligibility Tests (TET, DSC)</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" /> UPSC / State Public Service (APPSC)</li>
+                            {currentCompetitiveExams.map((item: any, idx: number) => (
+                              <li key={idx} className="flex items-start gap-2">
+                                <CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                                <span>
+                                  {item.exam || item.title}
+                                  {item.agency ? ` (${item.agency})` : ""}
+                                </span>
+                              </li>
+                            ))}
                           </ul>
                         </div>
 
@@ -1904,12 +1959,12 @@ export default function PlacementsClientPortal({
                             <tbody className="divide-y divide-slate-100 font-medium">
                               {((dynamicMous[mouYear] || dynamicMous[normalizeYear(mouYear)]) || []).map((mou, idx) => (
                                 <tr
-                                  key={mou.id}
+                                  key={mou.id || idx}
                                   className={`transition-colors ${
                                     idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-slate-50/90 hover:bg-blue-50/50"
                                   }`}
                                 >
-                                  <td className="py-3 px-4 text-center font-bold text-slate-900">{mou.id}</td>
+                                  <td className="py-3 px-4 text-center font-bold text-slate-900">{idx + 1}</td>
                                   <td className="py-3 px-4 font-bold text-slate-900">{mou.title}</td>
                                   <td className="py-3 px-4 text-slate-600">{mou.department}</td>
                                   <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -2118,12 +2173,17 @@ export default function PlacementsClientPortal({
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3.5">
                 <div className="h-12 w-12 rounded-2xl bg-[#002147] text-emerald-300 flex items-center justify-center font-outfit font-black text-lg shadow-sm">
-                  PR
+                  {(currentTpo.name || "PR")
+                    .split(/\s+/)
+                    .filter((w: string) => w && !w.includes("."))
+                    .slice(0, 2)
+                    .map((w: string) => w[0]?.toUpperCase() || "")
+                    .join("") || "TP"}
                 </div>
                 <div>
                   <span className="text-[10px] font-black uppercase text-emerald-600 tracking-wider">Training &amp; Placement Officer</span>
-                  <h4 className="font-outfit font-black text-slate-900 text-lg leading-tight">{tpoOfficer.name}</h4>
-                  <p className="text-xs text-slate-500 font-medium">{tpoOfficer.degrees} • {tpoOfficer.designation}</p>
+                  <h4 className="font-outfit font-black text-slate-900 text-lg leading-tight">{currentTpo.name}</h4>
+                  <p className="text-xs text-slate-500 font-medium">{currentTpo.degrees} • {currentTpo.designation}</p>
                 </div>
               </div>
               <button
@@ -2144,18 +2204,18 @@ export default function PlacementsClientPortal({
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Official Mobile</span>
-                    <span className="font-bold text-slate-900 text-sm">{tpoOfficer.mobile}</span>
+                    <span className="font-bold text-slate-900 text-sm">{currentTpo.mobile}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <a
-                    href={`tel:${tpoOfficer.mobile.replace(/\s+/g, "")}`}
+                    href={`tel:${(currentTpo.mobile || "").replace(/\s+/g, "")}`}
                     className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs transition-all"
                   >
                     <Phone className="h-3 w-3" /> Call
                   </a>
                   <button
-                    onClick={() => copySingle(tpoOfficer.mobile, "mobile")}
+                    onClick={() => copySingle(currentTpo.mobile, "mobile")}
                     className="p-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
                     title="Copy Number"
                   >
@@ -2172,18 +2232,18 @@ export default function PlacementsClientPortal({
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">College Landline</span>
-                    <span className="font-bold text-slate-900 text-sm">{tpoOfficer.landline}</span>
+                    <span className="font-bold text-slate-900 text-sm">{currentTpo.landline}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <a
-                    href={`tel:${tpoOfficer.landline.replace(/\s+/g, "")}`}
+                    href={`tel:${(currentTpo.landline || "").replace(/\s+/g, "")}`}
                     className="px-3 py-1.5 rounded-xl bg-[#002147] hover:bg-blue-900 text-white font-bold text-xs flex items-center gap-1 shadow-xs transition-all"
                   >
                     <Phone className="h-3 w-3" /> Dial
                   </a>
                   <button
-                    onClick={() => copySingle(tpoOfficer.landline, "landline")}
+                    onClick={() => copySingle(currentTpo.landline, "landline")}
                     className="p-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
                     title="Copy Landline"
                   >

@@ -37,9 +37,11 @@ export async function GET() {
       apssdcPdfUrl,
       internshipReports,
       internshipGalleries,
+      internshipAlbums,
       competitiveExamsList,
       competitiveExamReports,
       competitiveExamGalleries,
+      competitiveAlbums,
       externalLinks,
       industryEngagementPdfUrl,
       internationalPolicyPdfUrl
