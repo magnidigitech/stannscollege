@@ -391,27 +391,57 @@ export default function MandatoryDisclosuresPage() {
                         The institution publishes the prescribed Mandatory Disclosure containing essential information relating to the institution, management, academic programmes, approved intake, faculty, infrastructure, facilities and other relevant institutional particulars.
                       </p>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                        {[
-                          "Mandatory Disclosure",
-                          "Institutional Profile",
-                          "Programme Details",
-                          "Approved Intake / Sanctioned Strength",
-                          "Faculty and Infrastructure Details"
-                        ].map((title: string, idx: number) => (
+                      {(data.mandatoryDisclosureDocs || []).length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+                          {(data.mandatoryDisclosureDocs || []).map((doc: any, idx: number) => (
                             <div
-                              key={idx}
-                              className="flex items-center gap-3 bg-slate-50/90 px-4 py-3 rounded-xl border border-slate-200/80 shadow-2xs select-none"
+                              key={doc._key || idx}
+                              className="flex flex-col justify-between gap-2.5 bg-slate-50/90 px-4 py-3 rounded-xl border border-slate-200/80 shadow-2xs"
                             >
-                              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
-                                <CheckCircle2 className="h-3.5 w-3.5" />
-                              </span>
-                              <span className="text-xs font-bold text-slate-800 leading-snug">
-                                {title}
-                              </span>
+                              <div className="flex items-start gap-3">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 shrink-0 mt-0.5">
+                                  <CheckCircle2 className="h-3.5 w-3.5" />
+                                </span>
+                                <div className="min-w-0">
+                                  <span className="block text-xs font-bold text-slate-800 leading-snug">
+                                    {doc.title}
+                                  </span>
+                                  {doc.description && (
+                                    <span className="block text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                      {doc.description}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              {(doc.fileUrl || doc.redirectUrl) && (
+                                <div className="flex flex-wrap items-center gap-2 pl-9">
+                                  {doc.fileUrl && (
+                                    <button
+                                      type="button"
+                                      onClick={() => openPdf(doc.fileUrl, doc.title)}
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white rounded-lg text-[11px] font-bold transition-all border border-blue-100/80 cursor-pointer"
+                                    >
+                                      <Eye className="h-3 w-3" />
+                                      <span>View PDF</span>
+                                    </button>
+                                  )}
+                                  {doc.redirectUrl && (
+                                    <a
+                                      href={doc.redirectUrl}
+                                      target={doc.redirectUrl.startsWith("http") ? "_blank" : "_self"}
+                                      rel={doc.redirectUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-white text-blue-700 hover:bg-blue-50 rounded-lg text-[11px] font-bold transition-all border border-blue-200"
+                                    >
+                                      <ExternalLink className="h-3 w-3" />
+                                      <span>Link</span>
+                                    </a>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
+                      )}
                       </div>
 
                     {/* A.2 Institutional Profile & Programme Details */}
@@ -1280,14 +1310,7 @@ export default function MandatoryDisclosuresPage() {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {((data.studentWelfareCards && data.studentWelfareCards.length > 0) ? data.studentWelfareCards : [
-                        { id: "sec-welfare-antiragging", title: "Anti-Ragging Policy & Committee", href: "/student-support/anti-ragging-cell" },
-                        { id: "sec-welfare-grievance", title: "Grievance Redressal Cell", href: "/student-support/grievance-redressal-cell" },
-                        { id: "sec-welfare-icc", title: "Internal Complaints Committee (ICC)", href: "/student-support/internal-complaints-committee" },
-                        { id: "sec-welfare-women", title: "Women Empowerment & Safety", href: "/student-support/women-empowerment-cell" },
-                        { id: "sec-welfare-counseling", title: "Student Counselling & Support", href: "/student-support/counseling-centre" },
-                        { id: "sec-welfare-eoc", title: "EOC / SC / ST / Minority Cell", href: "/student-support/sc-st-minority-cell" },
-                      ]).map((item: any, idx: number) => {
+                      {(data.studentWelfareCards || []).map((item: any, idx: number) => {
                         const isBlue = idx % 2 === 1;
                         const targetHref = item.href || item.redirectUrl || "#";
                         const isExternal = targetHref.startsWith("http");
@@ -1479,18 +1502,7 @@ export default function MandatoryDisclosuresPage() {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {(((data.governanceCards && data.governanceCards.length > 0) ? data.governanceCards : [
-                        { id: "sec-gov-structure", title: "Governance Structure & Organogram", href: "/about/governance-administration" },
-                        { id: "sec-gov-policies", title: "Institutional Policies Compendium", href: "/about/policies" },
-                      ]) as any[])
-                        .filter((item: any) => {
-                          const t = (item.title || "").toLowerCase();
-                          return !t.includes("code of conduct") &&
-                                 !t.includes("service") &&
-                                 !t.includes("academic") &&
-                                 !t.includes("student charter");
-                        })
-                        .map((item: any, idx: number) => {
+                      {(data.governanceCards || []).map((item: any, idx: number) => {
                           const isBlue = idx % 2 === 1;
                           const targetHref = item.href || item.redirectUrl || "#";
                           const isExternal = targetHref.startsWith("http");
@@ -1626,10 +1638,7 @@ export default function MandatoryDisclosuresPage() {
 
                     {/* Data & Statistics Links */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {((data.dataStatsCards && data.dataStatsCards.length > 0) ? data.dataStatsCards : [
-                        { id: "sec-reports-stats", title: "2. Institutional Data & Statistics", description: "Access student intake, departmental statistics, faculty distributions, and academic metrics.", href: "/placements", linkText: "Explore Institutional Data & Statistics" },
-                        { id: "sec-reports-statutory", title: "3. Other Statutory Reports", description: "Periodic reviews and institutional returns submitted to competent statutory authorities.", fileUrl: "/documents/DefaultFile_1.pdf", linkText: "View Consolidated Statutory Reports (PDF)" },
-                      ]).map((statCard: any, idx: number) => {
+                      {(data.dataStatsCards || []).map((statCard: any, idx: number) => {
                         const isAlt = idx % 2 === 0;
                         const cardHref = statCard.href || statCard.redirectUrl;
                         return (

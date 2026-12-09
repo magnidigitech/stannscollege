@@ -146,7 +146,7 @@ export function MandatoryDisclosuresManager({
 
     try {
 
-      const res = await fetch("/api/admin/mandatory-disclosures");
+      const res = await fetch("/api/admin/mandatory-disclosures", { cache: "no-store" });
 
       const json = await res.json();
 
@@ -331,9 +331,8 @@ export function MandatoryDisclosuresManager({
     });
 
     setModalOpen(false);
-
+    setModalType("");
     setEditingItem(null);
-
     setEditIndex(null);
 
   };
@@ -344,7 +343,7 @@ export function MandatoryDisclosuresManager({
 
     if (!window.confirm("Are you sure you want to delete this record?")) return;
 
-    const updatedArray = [...(data[modalType || type] || [])];
+    const updatedArray = [...(data[type] || [])];
 
     updatedArray.splice(index, 1);
 
