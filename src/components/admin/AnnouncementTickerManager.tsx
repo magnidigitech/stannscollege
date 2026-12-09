@@ -52,7 +52,7 @@ export function AnnouncementTickerManager() {
     setLoading(true);
     setStatusMsg({ type: "", text: "" });
     try {
-      const res = await fetch("/api/admin/announcements");
+      const res = await fetch("/api/admin/announcements", { cache: "no-store" });
       const json = await res.json();
       if (json.success && json.data) {
         setData(json.data);

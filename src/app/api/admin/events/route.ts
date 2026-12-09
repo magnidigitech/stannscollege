@@ -6,6 +6,9 @@ const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -46,15 +49,26 @@ export async function GET(req: NextRequest) {
       isNew,
       displayOrder,
       "pdfUrl": pdfFile.asset->url,
-      "bannerUrl": coalesce(banner.asset->url, image.asset->url, null),
+      "pdfAssetId": pdfFile.asset->_id,
+      "bannerUrl": coalesce(banner.asset->url, image.asset->url, bannerUrl, imageUrl, null),
+      "bannerAssetId": coalesce(banner.asset->_id, image.asset->_id, null),
       documents[]{
+        _key,
         title,
-        "url": asset->url,
-        "originalFilename": asset->originalFilename
+        "url": coalesce(asset->url, url),
+        "originalFilename": asset->originalFilename,
+        "assetId": asset->_id
       }
     }`);
 
-    return NextResponse.json({ success: true, events: events || [] });
+    return NextResponse.json(
+      { success: true, events: events || [] },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("Failed to fetch events from Sanity:", err);
     return NextResponse.json(
@@ -112,14 +126,25 @@ export async function POST(req: NextRequest) {
           docsList.push(docEntry);
         }
       });
-    } else if (event.pdfUrl && typeof event.pdfUrl === "string" && event.pdfUrl.trim() !== "") {
-      docsList.push({
+    } else if ((event.pdfUrl && typeof event.pdfUrl === "string" && event.pdfUrl.trim() !== "") || event.pdfAssetId) {
+      const fallbackEntry: any = {
         _type: "file",
         _key: `doc-primary-${Date.now()}`,
         title: "Event Circular & Brochure (PDF)",
-        url: event.pdfUrl.trim(),
-      });
+      };
+      if (event.pdfAssetId) {
+        fallbackEntry.asset = { _type: "reference", _ref: event.pdfAssetId };
+      }
+      if (event.pdfUrl && typeof event.pdfUrl === "string" && event.pdfUrl.trim() !== "") {
+        fallbackEntry.url = event.pdfUrl.trim();
+      }
+      docsList.push(fallbackEntry);
     }
+
+    const parsedOrder =
+      event.displayOrder !== undefined && event.displayOrder !== null && event.displayOrder !== ""
+        ? Number(event.displayOrder)
+        : 10;
 
     const docToSave: { _id: string; _type: string; [key: string]: any } = {
       _id: docId,
@@ -134,7 +159,7 @@ export async function POST(req: NextRequest) {
       link: event.link?.trim() || null,
       linkLabel: event.linkLabel?.trim() || null,
       isNew: Boolean(event.isNew),
-      displayOrder: Number(event.displayOrder) || 10,
+      displayOrder: Number.isFinite(parsedOrder) ? parsedOrder : 10,
       documents: docsList.length > 0 ? docsList : undefined,
       pdfFile: docsList[0]?.asset ? { _type: "file", asset: docsList[0].asset } : undefined,
     };

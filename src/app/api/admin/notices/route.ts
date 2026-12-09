@@ -6,6 +6,9 @@ const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({
@@ -62,7 +65,14 @@ export async function GET(req: NextRequest) {
       }
     }`);
 
-    return NextResponse.json({ success: true, notices: notices || [] });
+    return NextResponse.json(
+      { success: true, notices: notices || [] },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("Failed to fetch notices from Sanity:", err);
     return NextResponse.json(

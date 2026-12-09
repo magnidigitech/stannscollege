@@ -52,13 +52,15 @@ export async function getEvents() {
       organizer,
       location,
       description,
+      link,
+      linkLabel,
       isNew,
       displayOrder,
-      "bannerUrl": coalesce(banner.asset->url, image.asset->url, null),
+      "bannerUrl": coalesce(banner.asset->url, image.asset->url, bannerUrl, imageUrl, null),
       "pdfUrl": pdfFile.asset->url,
       "documents": documents[]{
         "title": title,
-        "url": asset->url,
+        "url": coalesce(asset->url, url),
         "originalFilename": asset->originalFilename
       }
     }`);

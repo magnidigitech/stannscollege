@@ -74,6 +74,7 @@ interface EventItem {
   link?: string;
   linkLabel?: string;
   pdfUrl?: string;
+  pdfAssetId?: string;
   bannerUrl?: string;
   bannerAssetId?: string;
   imageAssetId?: string;
@@ -144,7 +145,7 @@ export default function EventsManager() {
 
     try {
 
-      const res = await fetch("/api/admin/events");
+      const res = await fetch("/api/admin/events", { cache: "no-store" });
 
       const data = await res.json();
 
@@ -339,6 +340,7 @@ export default function EventsManager() {
     let initialDocs: EventDocument[] = [];
     if (Array.isArray(evt.documents) && evt.documents.length > 0) {
       initialDocs = evt.documents.map((d: any) => ({
+        _key: d._key,
         title: d.title || d.originalFilename || "Event Document",
         url: d.url || "",
         originalFilename: d.originalFilename || "",
@@ -350,6 +352,7 @@ export default function EventsManager() {
         title: "Event Circular & Brochure (PDF)",
         url: evt.pdfUrl,
         originalFilename: "Event_Circular.pdf",
+        assetId: evt.pdfAssetId || "",
         uploading: false,
       }];
     }
@@ -366,11 +369,12 @@ export default function EventsManager() {
       link: evt.link || "",
       linkLabel: evt.linkLabel || "",
       pdfUrl: evt.pdfUrl || "",
+      pdfAssetId: evt.pdfAssetId || "",
       bannerUrl: evt.bannerUrl || "",
       bannerAssetId: evt.bannerAssetId || evt.imageAssetId || "",
       documents: initialDocs,
       isNew: evt.isNew || false,
-      displayOrder: evt.displayOrder || 10,
+      displayOrder: evt.displayOrder ?? 10,
     });
     setFormError(null);
     setIsModalOpen(true);

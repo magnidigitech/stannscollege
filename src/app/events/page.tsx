@@ -59,6 +59,7 @@ export default function EventsPage() {
     eventDate?: string;
     organizer?: string;
     description?: string;
+    links?: { title: string; url: string }[];
     documents: EventDocument[];
   } | null>(null);
 
@@ -71,6 +72,23 @@ export default function EventsPage() {
   // Handler for clicking event details / documents: Always open the contents modal
   const handleEventDocClick = (item: any) => {
     const docs = getEventDocuments(item);
+    const links: { title: string; url: string }[] = [];
+    if (item.link || item.eventUrl || item.registrationLink) {
+      links.push({
+        title: item.linkLabel || "Event Registration / Portal Link",
+        url: item.link || item.eventUrl || item.registrationLink,
+      });
+    }
+    if (Array.isArray(item.links)) {
+      item.links.forEach((l: any) => {
+        if (l?.url && !links.some((existing) => existing.url === l.url)) {
+          links.push({
+            title: l.title || l.url,
+            url: l.url,
+          });
+        }
+      });
+    }
 
     // Open the contents even if only one PDF
     setActiveDocModal({
@@ -79,6 +97,7 @@ export default function EventsPage() {
       eventDate: item.date || item.eventDate,
       organizer: item.organizer,
       description: item.description,
+      links,
       documents: docs,
     });
   };
@@ -592,6 +611,50 @@ export default function EventsPage() {
                   </div>
                 )}
               </div>
+
+              {/* Links List for Event */}
+              {activeDocModal.links && activeDocModal.links.length > 0 && (
+                <div>
+                  <h5 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5">
+                      <ExternalLink className="h-3.5 w-3.5 text-sky-600" />
+                      <span>Event Registration &amp; Official Links ({activeDocModal.links.length})</span>
+                    </span>
+                    <span className="text-[10px] font-bold text-sky-600 lowercase tracking-normal">
+                      Click to open link
+                    </span>
+                  </h5>
+                  <div className="space-y-2">
+                    {activeDocModal.links.map((link, idx) => (
+                      <a
+                        key={idx}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full text-left flex items-center justify-between p-3.5 rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 shadow-2xs hover:shadow-md transition-all group/link cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3 min-w-0 pr-3">
+                          <div className="h-10 w-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0 group-hover/link:bg-sky-100 transition-colors">
+                            <ExternalLink className="h-5 w-5 text-sky-600" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-bold text-slate-800 group-hover/link:text-[#002147] truncate">
+                              {link.title || link.url}
+                            </p>
+                            <p className="text-[11px] text-sky-600 underline font-mono truncate">
+                              {link.url}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] group-hover/link:bg-sky-700 text-white font-bold text-xs shadow-xs transition-colors">
+                          <span>Visit Link</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Documents List */}
               <div>

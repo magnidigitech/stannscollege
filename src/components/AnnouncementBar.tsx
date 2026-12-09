@@ -33,7 +33,7 @@ export function AnnouncementBar() {
     let isMounted = true;
     async function loadLiveAnnouncements() {
       try {
-        const res = await fetch("/api/admin/announcements");
+        const res = await fetch("/api/admin/announcements", { cache: "no-store" });
         const json = await res.json();
         if (json.success && json.data && isMounted) {
           setData(json.data);

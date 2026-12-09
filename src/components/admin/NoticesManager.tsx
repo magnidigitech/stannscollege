@@ -283,7 +283,7 @@ export default function NoticesManager() {
 
     try {
 
-      const res = await fetch("/api/admin/notices");
+      const res = await fetch("/api/admin/notices", { cache: "no-store" });
 
       const data = await res.json();
 
