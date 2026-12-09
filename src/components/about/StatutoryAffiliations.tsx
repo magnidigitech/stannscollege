@@ -205,7 +205,7 @@ export function StatutoryAffiliations({
 
           {/* Document List */}
           <div className="pt-2">
-            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+            <div className="w-fit max-w-full flex items-center bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2 mb-4 shadow-2xs">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
                   <FileText className="h-4 w-4" />
@@ -301,7 +301,7 @@ export function StatutoryAffiliations({
 
           {/* AICTE Documents */}
           <div className="pt-2">
-            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+            <div className="w-fit max-w-full flex items-center bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2 mb-4 shadow-2xs">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
                   <FileText className="h-4 w-4" />
@@ -452,7 +452,7 @@ export function StatutoryAffiliations({
 
           {/* NAAC Certificates Gallery */}
           <div className="pt-2">
-            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+            <div className="w-fit max-w-full flex items-center bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2 mb-4 shadow-2xs">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
                   <BookOpen className="h-4 w-4" />

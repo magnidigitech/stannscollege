@@ -47,7 +47,7 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
           </p>
           <div className="flex flex-col gap-4 text-sm text-slate-600 leading-relaxed font-normal">
             <div>
-              <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2.5">
+              <div className="w-fit max-w-full bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-4 py-1.5 mb-2.5">
                 <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Postgraduate (PG)</h5>
               </div>
               <div className="flex flex-col gap-2">
@@ -67,7 +67,7 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
             </div>
 
             <div>
-              <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2.5">
+              <div className="w-fit max-w-full bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-4 py-1.5 mb-2.5">
                 <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Undergraduate (UG)</h5>
               </div>
               <div className="flex flex-col gap-2">
@@ -108,7 +108,7 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
           </div>
 
           <div className="mt-4 pt-3">
-            <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2">
+            <div className="w-fit max-w-full bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-4 py-1.5 mb-2">
               <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Authorization Status</h5>
             </div>
             <p className="text-slate-500 text-xs md:text-sm leading-relaxed">
