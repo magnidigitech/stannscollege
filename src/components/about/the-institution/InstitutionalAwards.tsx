@@ -178,8 +178,10 @@ export function InstitutionalAwards() {
         </div>
 
         {/* NAAC Peer Team Visit Photo Gallery */}
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <h5 className="font-outfit text-xs font-black text-slate-400 uppercase tracking-wider mb-3">Photo Gallery: NAAC Peer Team Visit</h5>
+        <div className="mt-6 pt-2">
+          <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-2 mb-3">
+            <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Photo Gallery: NAAC Peer Team Visit</h5>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm aspect-[4/3] bg-slate-50 relative group">
               <img src="/images/about/the-institution/institutional-awards/naac/CHA_2048--1.jpg" alt="NAAC Peer Team Visit" className="w-full h-full object-cover transition duration-500 group-hover:scale-105" />

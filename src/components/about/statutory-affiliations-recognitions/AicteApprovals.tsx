@@ -47,7 +47,9 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
           </p>
           <div className="flex flex-col gap-4 text-sm text-slate-600 leading-relaxed font-normal">
             <div>
-              <h5 className="font-outfit text-sm font-black text-indigo-600 uppercase tracking-wide mb-2">Postgraduate (PG)</h5>
+              <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2.5">
+                <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Postgraduate (PG)</h5>
+              </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-1 border-b border-slate-50 pb-1.5">
                   <span className="font-bold flex items-center gap-1">
@@ -65,7 +67,9 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
             </div>
 
             <div>
-              <h5 className="font-outfit text-sm font-black text-indigo-600 uppercase tracking-wide mb-2">Undergraduate (UG)</h5>
+              <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2.5">
+                <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Undergraduate (UG)</h5>
+              </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-1 border-b border-slate-50 pb-1.5">
                   <span className="font-bold flex items-center gap-1">
@@ -103,8 +107,10 @@ export function AicteApprovals({ aicteApprovals = [] }: { aicteApprovals?: Aicte
             </ul>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-slate-100">
-            <h5 className="font-outfit text-sm font-bold text-slate-800 mb-1">Authorization Status:</h5>
+          <div className="mt-4 pt-3">
+            <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2">
+              <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Authorization Status</h5>
+            </div>
             <p className="text-slate-500 text-xs md:text-sm leading-relaxed">
               Approved under the AICTE Act, 1987 as a Private - Self Financing Institution.
             </p>

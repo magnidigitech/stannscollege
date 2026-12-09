@@ -112,7 +112,9 @@ export function Iqac() {
               To foster a culture of quality as the defining attribute of the institution by **institutionalizing best practices and promoting excellence**, supported by both internal and external stakeholders.
             </p>
 
-            <h5 className="font-outfit text-sm font-bold text-slate-800 border-b border-slate-50 pb-2 mb-3">Core Objectives:</h5>
+            <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-2 mb-3">
+              <h5 className="font-outfit text-sm font-black text-[#002147] tracking-wide">Core Objectives</h5>
+            </div>
             <div className="flex flex-col gap-3 text-xs md:text-sm font-normal text-slate-600">
               {coreObjectives.map((obj, i) => (
                 <div key={i} className="flex items-start gap-2 border-b border-slate-50 last:border-0 pb-1.5 last:pb-0">

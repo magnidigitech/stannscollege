@@ -118,8 +118,10 @@ export function AnuAffiliations({ anuAffiliations = [] }: { anuAffiliations?: An
             </ul>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-slate-100">
-            <h5 className="font-outfit text-sm font-bold text-slate-800 mb-1">Commitment to Quality:</h5>
+          <div className="mt-4 pt-3">
+            <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-1.5 mb-2">
+              <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Commitment to Quality</h5>
+            </div>
             <p className="text-slate-500 text-xs md:text-sm leading-relaxed">
               Qualified faculty, modern digital infrastructure, strict compliance with ANU benchmarks, and fully student-centric education.
             </p>

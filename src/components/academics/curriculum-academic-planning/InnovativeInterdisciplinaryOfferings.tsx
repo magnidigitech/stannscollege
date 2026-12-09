@@ -81,9 +81,13 @@ export function InnovativeInterdisciplinaryOfferings() {
       {/* Semesters Map */}
       <div className="space-y-8">
         {/* Semester 1 */}
-        <div className="bg-slate-50 rounded-3xl p-5 md:p-6 border border-slate-200/50">
-          <h4 className="font-outfit text-sm font-black text-slate-500 uppercase tracking-wider mb-2">Semester I</h4>
-          <p className="text-slate-400 font-medium text-xs italic">At present, no multidisciplinary course is offered in Semester I.</p>
+        <div className="bg-white border border-slate-200/60 rounded-3xl shadow-sm overflow-hidden">
+          <div className="p-5 bg-indigo-50/40 border-b border-slate-100">
+            <h4 className="font-outfit text-sm font-black text-[#002147] uppercase tracking-wider">Semester I</h4>
+          </div>
+          <div className="p-5">
+            <p className="text-slate-600 font-medium text-xs italic">At present, no multidisciplinary course is offered in Semester I.</p>
+          </div>
         </div>
 
         {/* Semester 2 */}

@@ -61,8 +61,10 @@ export function HistoryOfTheCollege() {
             <p className="font-sans text-xs md:text-sm text-slate-500 leading-relaxed font-normal">
               The college’s academic odyssey began at the Bharathpet campus with the formal affiliation from Acharya Nagarjuna University on September 16, 1997. With an initial approval from APSCHE for 140 seats, we welcomed our pioneer batch of 50 students. From day one, the institution set a high standard by offering all programs exclusively in the English medium, prioritizing professional readiness and global competence.
             </p>
-            <div className="mt-4 border-t border-slate-50 pt-3">
-              <h5 className="font-outfit text-xs font-black text-slate-400 uppercase tracking-wider mb-2">Pioneering Undergraduate Streams:</h5>
+            <div className="mt-4 pt-3">
+              <div className="bg-[#e0ecff] border border-blue-200 border-l-4 border-l-[#002147] rounded-xl px-3.5 py-2 mb-3">
+                <h5 className="font-outfit text-xs sm:text-sm font-black text-[#002147] tracking-wide">Pioneering Undergraduate Streams</h5>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold text-slate-600">
                 <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-indigo-500" /> B.Sc. (Mathematics, Physics, Chemistry)</div>
                 <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-indigo-500" /> B.Sc. (Microbiology, Botany, Chemistry)</div>
