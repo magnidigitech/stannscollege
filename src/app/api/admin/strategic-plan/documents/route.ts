@@ -7,6 +7,13 @@ const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const STRATEGIC_PLAN_DOC_ID = "strategic-plan-2024-2030";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 const DEFAULT_DOCUMENTS = [
   {
     _key: "doc_default_1",
@@ -77,18 +84,24 @@ export async function GET() {
       ? doc.documents
       : DEFAULT_DOCUMENTS;
 
-    return NextResponse.json({
-      success: true,
-      docId: doc?._id || STRATEGIC_PLAN_DOC_ID,
-      documents,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        docId: doc?._id || STRATEGIC_PLAN_DOC_ID,
+        documents,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
     console.error("Error fetching strategic plan documents:", err);
-    return NextResponse.json({
-      success: true,
-      docId: STRATEGIC_PLAN_DOC_ID,
-      documents: DEFAULT_DOCUMENTS,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        docId: STRATEGIC_PLAN_DOC_ID,
+        documents: DEFAULT_DOCUMENTS,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 }
 

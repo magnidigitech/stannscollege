@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
   Briefcase,
@@ -403,9 +403,186 @@ interface TopRecruitersSectionProps {
   customConfig?: any;
 }
 
+const STATIC_RECRUITER_BY_ID: Record<string, Recruiter> = [...ROW_1_RECRUITERS, ...ROW_2_RECRUITERS].reduce(
+  (acc, item) => {
+    acc[item.id] = item;
+    return acc;
+  },
+  {} as Record<string, Recruiter>
+);
+
+const STATIC_ID_ALIASES: Record<string, string> = {
+  techm: "tech-mahindra",
+  inf: "infosys",
+  wip: "wipro",
+  acn: "accenture",
+  suth: "sutherland",
+  fsl: "firstsource",
+  e4u: "english-for-you",
+  cn: "centillion",
+  iq: "info-quest",
+  sbi: "calibhr",
+};
+
+const FALLBACK_CARD_COLORS = [
+  "border-blue-200 hover:border-blue-400 bg-gradient-to-b from-white to-blue-50/30",
+  "border-indigo-200 hover:border-indigo-400 bg-gradient-to-b from-white to-indigo-50/30",
+  "border-sky-200 hover:border-sky-400 bg-gradient-to-b from-white to-sky-50/30",
+  "border-emerald-200 hover:border-emerald-400 bg-gradient-to-b from-white to-emerald-50/30",
+  "border-amber-200 hover:border-amber-400 bg-gradient-to-b from-white to-amber-50/30",
+  "border-teal-200 hover:border-teal-400 bg-gradient-to-b from-white to-teal-50/30",
+];
+
+function findStaticRecruiter(item: any): Recruiter | undefined {
+  const idKey = String(item?.id || "").trim().toLowerCase();
+  const shortKey = String(item?.short || "").trim().toLowerCase();
+  const mappedId = STATIC_ID_ALIASES[idKey] || STATIC_ID_ALIASES[shortKey] || idKey;
+  if (STATIC_RECRUITER_BY_ID[mappedId]) return STATIC_RECRUITER_BY_ID[mappedId];
+
+  const nameLower = String(item?.name || "").trim().toLowerCase();
+  if (!nameLower) return undefined;
+  return [...ROW_1_RECRUITERS, ...ROW_2_RECRUITERS].find(
+    (s) =>
+      nameLower === s.name.toLowerCase() ||
+      nameLower.includes(s.id.replace(/-/g, " ")) ||
+      s.name.toLowerCase().includes(nameLower)
+  );
+}
+
+function mapAdminRecruiter(item: any, idx: number): Recruiter {
+  const staticMatch = findStaticRecruiter(item);
+  const shortCode = (item?.short || item?.name?.slice(0, 3) || "REC").toUpperCase();
+  const displayName = item?.name || staticMatch?.name || "Corporate Partner";
+  const subLabel = item?.sector || item?.tag || staticMatch?.category || "Placement Partner";
+
+  const logoNode = item?.logoUrl ? (
+    <div className="flex items-center gap-2 min-w-0">
+      <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+        <img src={item.logoUrl} alt={displayName} className="w-full h-full object-contain" />
+      </div>
+      <div className="flex flex-col text-left leading-none min-w-0">
+        <span className="font-extrabold text-[12.5px] tracking-tight text-slate-900 truncate max-w-[140px] sm:max-w-[165px]">
+          {displayName}
+        </span>
+        <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider truncate max-w-[140px] sm:max-w-[165px] mt-0.5">
+          {shortCode} • {item?.tag || subLabel}
+        </span>
+      </div>
+    </div>
+  ) : staticMatch ? (
+    staticMatch.logo
+  ) : (
+    <div className="flex items-center gap-2 min-w-0">
+      <div
+        className={`w-8 h-8 rounded-lg bg-gradient-to-br ${
+          item?.color || "from-[#002147] to-blue-900"
+        } flex items-center justify-center text-white font-black text-[10px] shrink-0 shadow-xs`}
+      >
+        {shortCode}
+      </div>
+      <div className="flex flex-col text-left leading-none min-w-0">
+        <span className="font-extrabold text-[12.5px] tracking-tight text-slate-900 truncate max-w-[140px] sm:max-w-[165px]">
+          {displayName}
+        </span>
+        <span className="text-[8px] font-bold text-indigo-700 uppercase tracking-wider truncate max-w-[140px] sm:max-w-[165px] mt-0.5">
+          {item?.tag || subLabel}
+        </span>
+      </div>
+    </div>
+  );
+
+  const parsedCount =
+    item?.placedCount !== undefined && item?.placedCount !== "" && Number(item.placedCount) > 0
+      ? Number(item.placedCount)
+      : staticMatch?.placedCount;
+
+  return {
+    id: item?.id || `rec-${idx}`,
+    name: displayName,
+    category: item?.sector || item?.tag || staticMatch?.category || "Corporate Partner",
+    roles: item?.roles || staticMatch?.roles || "Graduate Trainee",
+    packageRange: item?.packageRange || staticMatch?.packageRange || item?.roles || "Campus Drive",
+    placedCount: parsedCount,
+    featuredColor: staticMatch?.featuredColor || FALLBACK_CARD_COLORS[idx % FALLBACK_CARD_COLORS.length],
+    logo: logoNode,
+  };
+}
+
+function buildMarqueeLoop(items: Recruiter[], minItems = 6): Recruiter[] {
+  if (items.length === 0) return [];
+  const padded = [...items];
+  while (padded.length < minItems) {
+    padded.push(...items);
+  }
+  return [...padded, ...padded];
+}
+
 export default function TopRecruitersSection({ customConfig }: TopRecruitersSectionProps) {
   const [statsModalOpen, setStatsModalOpen] = useState(false);
   const [selectedYear, setSelectedYear] = useState<"2024-25" | "2025-26">("2024-25");
+  const [liveRecruiters, setLiveRecruiters] = useState<Recruiter[] | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadRecruiters() {
+      try {
+        const res = await fetch("/api/placements", { cache: "no-store" });
+        const json = await res.json();
+        const rawList = json?.data?.recruiters;
+        if (isMounted && json?.success && Array.isArray(rawList) && rawList.length > 0) {
+          setLiveRecruiters(rawList.map((item: any, idx: number) => mapAdminRecruiter(item, idx)));
+        }
+      } catch {
+        // Retain static verified recruiters fallback on network error
+      }
+    }
+    loadRecruiters();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const { row1Loop, row2Loop } = useMemo(() => {
+    if (!liveRecruiters || liveRecruiters.length === 0) {
+      return {
+        row1Loop: buildMarqueeLoop(ROW_1_RECRUITERS),
+        row2Loop: buildMarqueeLoop(ROW_2_RECRUITERS),
+      };
+    }
+    const mid = Math.ceil(liveRecruiters.length / 2);
+    const firstHalf = liveRecruiters.slice(0, mid);
+    const secondHalf = liveRecruiters.length > 1 ? liveRecruiters.slice(mid) : liveRecruiters;
+    return {
+      row1Loop: buildMarqueeLoop(firstHalf),
+      row2Loop: buildMarqueeLoop(secondHalf),
+    };
+  }, [liveRecruiters]);
+
+  const renderRecruiterCard = (recruiter: Recruiter, idx: number) => (
+    <div
+      key={`${recruiter.id}-${idx}`}
+      className={`w-64 sm:w-80 shrink-0 p-3 sm:p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-2.5 sm:gap-3`}
+      onClick={() => setStatsModalOpen(true)}
+    >
+      <div className="flex items-center justify-between gap-2">
+        {recruiter.logo}
+        {recruiter.placedCount && (
+          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0 border border-slate-200">
+            {recruiter.placedCount} Placed
+          </span>
+        )}
+      </div>
+
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+        <span className="font-semibold text-slate-500 truncate max-w-[130px] sm:max-w-[150px]">
+          {recruiter.category}
+        </span>
+        <span className="font-bold text-slate-800 text-[10.5px] truncate max-w-[120px] sm:max-w-[140px]">
+          {recruiter.packageRange}
+        </span>
+      </div>
+    </div>
+  );
 
   const customPad =
     customConfig?.layout?.paddingY === "compact"
@@ -497,63 +674,14 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
           {/* ── ROW 1: FLOATING LEFT TO RIGHT ── */}
           <div className="overflow-hidden w-full flex">
             <div className="animate-marquee-ltr flex items-center gap-3 sm:gap-4 group">
-              {/* Render items twice to ensure seamless continuous infinite loop */}
-              {[...ROW_1_RECRUITERS, ...ROW_1_RECRUITERS].map((recruiter, idx) => (
-                <div
-                  key={`${recruiter.id}-${idx}`}
-                  className={`w-64 sm:w-80 shrink-0 p-3 sm:p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-2.5 sm:gap-3`}
-                  onClick={() => setStatsModalOpen(true)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    {recruiter.logo}
-                    {recruiter.placedCount && (
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0 border border-slate-200">
-                        {recruiter.placedCount} Placed
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-slate-500 truncate max-w-[130px] sm:max-w-[150px]">
-                      {recruiter.category}
-                    </span>
-                    <span className="font-bold text-slate-800 text-[10.5px]">
-                      {recruiter.packageRange}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              {row1Loop.map((recruiter, idx) => renderRecruiterCard(recruiter, idx))}
             </div>
           </div>
 
           {/* ── ROW 2: FLOATING IN OPPOSITE DIRECTION (RIGHT TO LEFT) ── */}
           <div className="overflow-hidden w-full flex">
             <div className="animate-marquee-rtl flex items-center gap-3 sm:gap-4 group">
-              {[...ROW_2_RECRUITERS, ...ROW_2_RECRUITERS].map((recruiter, idx) => (
-                <div
-                  key={`${recruiter.id}-${idx}`}
-                  className={`w-64 sm:w-80 shrink-0 p-3 sm:p-4 rounded-2xl border ${recruiter.featuredColor} shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer backdrop-blur-xs flex flex-col justify-between gap-2.5 sm:gap-3`}
-                  onClick={() => setStatsModalOpen(true)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    {recruiter.logo}
-                    {recruiter.placedCount && (
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0 border border-slate-200">
-                        {recruiter.placedCount} Placed
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-slate-500 truncate max-w-[130px] sm:max-w-[150px]">
-                      {recruiter.category}
-                    </span>
-                    <span className="font-bold text-slate-800 text-[10.5px]">
-                      {recruiter.packageRange}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              {row2Loop.map((recruiter, idx) => renderRecruiterCard(recruiter, idx))}
             </div>
           </div>
         </div>

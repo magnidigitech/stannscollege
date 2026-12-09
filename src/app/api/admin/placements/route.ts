@@ -18,6 +18,9 @@ const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const PLACEMENTS_DOC_ID = "placements-singleton";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN;
   return createClient({

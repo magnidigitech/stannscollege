@@ -1,19 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@sanity/client";
 import { verifyAdminSessionToken } from "@/lib/admin-auth";
+import {
+  DEFAULT_FEEDBACK_LINKS,
+  mergeFrameworkData,
+  mergeVision2047Data,
+} from "@/lib/strategic-plan-defaults";
 
 const PROJECT_ID = "fhjwqub5";
 const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const STRATEGIC_PLAN_DOC_ID = "strategic-plan-2024-2030";
 
-const DEFAULT_FEEDBACK_LINKS = {
-  studentFeedbackFormUrl: "https://forms.gle/n6QfA4roPrqtPWjM8",
-  facultyFeedbackFormUrl: "https://www.google.com",
-  parentFeedbackFormUrl: "https://www.google.com",
-  alumniFeedbackFormUrl: "https://www.google.com",
-  communityFeedbackFormUrl: "https://www.google.com",
-  employerFeedbackFormUrl: "https://www.google.com",
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
 };
 
 function getSanityClient() {
@@ -51,7 +54,9 @@ export async function GET() {
         parentFeedbackFormUrl,
         alumniFeedbackFormUrl,
         communityFeedbackFormUrl,
-        employerFeedbackFormUrl
+        employerFeedbackFormUrl,
+        frameworkData,
+        vision2047Data
       }`
     );
 
@@ -71,22 +76,32 @@ export async function GET() {
       employerFeedbackFormUrl: cleanUrl(doc?.employerFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.employerFeedbackFormUrl),
     };
 
-    return NextResponse.json({
-      success: true,
-      docId: doc?._id || STRATEGIC_PLAN_DOC_ID,
-      title: doc?.title || "Strategic Plans & Future Directions",
-      executiveSummary: doc?.executiveSummary || "",
-      links,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        docId: doc?._id || STRATEGIC_PLAN_DOC_ID,
+        title: doc?.title || "Strategic Plans & Future Directions",
+        executiveSummary: doc?.executiveSummary || "",
+        links,
+        frameworkData: mergeFrameworkData(doc?.frameworkData),
+        vision2047Data: mergeVision2047Data(doc?.vision2047Data),
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
     console.error("Error fetching strategic plan feedback links:", err);
-    return NextResponse.json({
-      success: true,
-      docId: STRATEGIC_PLAN_DOC_ID,
-      title: "Strategic Plans & Future Directions",
-      executiveSummary: "",
-      links: DEFAULT_FEEDBACK_LINKS,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        docId: STRATEGIC_PLAN_DOC_ID,
+        title: "Strategic Plans & Future Directions",
+        executiveSummary: "",
+        links: DEFAULT_FEEDBACK_LINKS,
+        frameworkData: mergeFrameworkData(null),
+        vision2047Data: mergeVision2047Data(null),
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 }
 
@@ -113,6 +128,8 @@ export async function POST(req: NextRequest) {
       alumniFeedbackFormUrl,
       communityFeedbackFormUrl,
       employerFeedbackFormUrl,
+      frameworkData,
+      vision2047Data,
     } = body;
 
     const client = getSanityClient();
@@ -149,6 +166,12 @@ export async function POST(req: NextRequest) {
     }
     if (title !== undefined) {
       patchPayload.title = title.trim();
+    }
+    if (frameworkData !== undefined) {
+      patchPayload.frameworkData = mergeFrameworkData(frameworkData);
+    }
+    if (vision2047Data !== undefined) {
+      patchPayload.vision2047Data = mergeVision2047Data(vision2047Data);
     }
 
     if (existing) {

@@ -35,7 +35,23 @@ import {
   PlacementAlbumImage,
 } from "@/components/placements/staticData";
 
-export function PlacementsManager() {
+interface PlacementsManagerProps {
+  currentTab?: string;
+  initialTab?: string;
+  currentSection?: string;
+  initialSection?: string;
+}
+
+export function PlacementsManager({
+  currentTab,
+  initialTab,
+  currentSection,
+  initialSection,
+}: PlacementsManagerProps = {}) {
+  const incomingTab = currentTab || initialTab || currentSection || initialSection;
+  const openRecruitersDirectly =
+    incomingTab === "top-recruiters" || incomingTab === "placements-recruitment";
+
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -46,7 +62,9 @@ export function PlacementsManager() {
   const [activeTier, setActiveTier] = useState<"I" | "II" | "III">("I");
 
   // Sub-tabs for each Tier
-  const [tierISub, setTierISub] = useState<string>("about-cell");
+  const [tierISub, setTierISub] = useState<string>(
+    openRecruitersDirectly ? "placements-recruitment" : "about-cell"
+  );
   const [tierIISub, setTierIISub] = useState<string>("industry-engagement");
   const [tierIIISub, setTierIIISub] = useState<string>("international-collaborations");
 
@@ -74,6 +92,22 @@ export function PlacementsManager() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (incomingTab === "top-recruiters" || incomingTab === "placements-recruitment") {
+      setActiveTier("I");
+      setTierISub("placements-recruitment");
+    }
+  }, [incomingTab]);
+
+  useEffect(() => {
+    if (!loading && incomingTab === "top-recruiters") {
+      const el = document.getElementById("recruiters-manager");
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      }
+    }
+  }, [loading, incomingTab]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -311,6 +345,8 @@ export function PlacementsManager() {
           short: "",
           sector: "IT & Digital Services",
           roles: "Graduate Trainee",
+          packageRange: "",
+          placedCount: "",
           color: "from-blue-900 to-indigo-950",
           tag: "IT Services",
           logoUrl: "",
@@ -1311,11 +1347,11 @@ export function PlacementsManager() {
               </div>
 
               {/* Recruiters Carousel Manager */}
-              <div className="flex flex-col gap-4 pt-4 border-t border-slate-100">
+              <div id="recruiters-manager" className="flex flex-col gap-4 pt-4 border-t border-slate-100">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h4 className="font-outfit font-black text-sm text-slate-900">Top Recruiters &amp; Corporate Partners</h4>
-                    <p className="text-xs text-slate-500">Recruiting partners featured on the interactive slide show carousel.</p>
+                    <p className="text-xs text-slate-500">Recruiting partners featured on the Home &amp; Placements interactive marquee carousels.</p>
                   </div>
                   <button
                     onClick={() => openModal("recruiter")}
@@ -1344,17 +1380,24 @@ export function PlacementsManager() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {(data.recruiters || [])
-                    .filter((r: any) => recruiterTagFilter === "all" || r.tag === recruiterTagFilter)
-                    .map((recruiter: any, idx: number) => (
+                    .map((recruiter: any, originalIdx: number) => ({ recruiter, originalIdx }))
+                    .filter(({ recruiter }: any) => recruiterTagFilter === "all" || recruiter.tag === recruiterTagFilter)
+                    .map(({ recruiter, originalIdx }: any) => (
                       <div
-                        key={recruiter.id || idx}
+                        key={recruiter.id || originalIdx}
                         className="p-3.5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-300 transition-all flex flex-col justify-between gap-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#002147] to-blue-900 text-emerald-300 flex items-center justify-center font-outfit font-black text-xs shrink-0">
-                              {recruiter.short || recruiter.name.slice(0, 3).toUpperCase()}
-                            </div>
+                            {recruiter.logoUrl ? (
+                              <div className="h-9 w-9 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                <img src={recruiter.logoUrl} alt={recruiter.name} className="h-full w-full object-contain" />
+                              </div>
+                            ) : (
+                              <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#002147] to-blue-900 text-emerald-300 flex items-center justify-center font-outfit font-black text-xs shrink-0">
+                                {recruiter.short || recruiter.name.slice(0, 3).toUpperCase()}
+                              </div>
+                            )}
                             <div className="min-w-0">
                               <span className="text-[10px] font-black uppercase text-blue-700 block">{recruiter.tag}</span>
                               <h5 className="font-outfit font-bold text-xs text-slate-900 truncate">{recruiter.name}</h5>
@@ -1362,22 +1405,29 @@ export function PlacementsManager() {
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
                             <button
-                              onClick={() => openModal("recruiter", recruiter, idx)}
+                              onClick={() => openModal("recruiter", recruiter, originalIdx)}
                               className="p-1 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer"
                             >
                               <Edit2 className="w-3 h-3" />
                             </button>
                             <button
-                              onClick={() => handleDeleteItem("recruiter", idx)}
+                              onClick={() => handleDeleteItem("recruiter", originalIdx)}
                               className="p-1 rounded-lg bg-white border border-slate-200 text-red-600 hover:bg-red-50 cursor-pointer"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
                           </div>
                         </div>
-                        <div className="text-[10px] text-slate-500 font-medium border-t border-slate-100 pt-1.5 flex flex-col">
+                        <div className="text-[10px] text-slate-500 font-medium border-t border-slate-100 pt-1.5 flex flex-col gap-0.5">
                           <span><strong>Sector:</strong> {recruiter.sector}</span>
                           <span><strong>Roles:</strong> {recruiter.roles}</span>
+                          {(recruiter.packageRange || recruiter.placedCount) && (
+                            <span className="text-slate-600">
+                              {recruiter.packageRange ? <><strong>Package:</strong> {recruiter.packageRange}</> : null}
+                              {recruiter.packageRange && recruiter.placedCount ? " • " : null}
+                              {recruiter.placedCount ? <><strong>Placed:</strong> {recruiter.placedCount}</> : null}
+                            </span>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -2659,6 +2709,29 @@ export function PlacementsManager() {
                     placeholder="e.g. Systems Engineer Trainee"
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold"
                   />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Package Range (Optional)</label>
+                    <input
+                      type="text"
+                      value={editingItem.packageRange || ""}
+                      onChange={(e) => setEditingItem({ ...editingItem, packageRange: e.target.value })}
+                      placeholder="e.g. Rs. 2,50,000/-"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600 block mb-1">Placed Count (Optional)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingItem.placedCount ?? ""}
+                      onChange={(e) => setEditingItem({ ...editingItem, placedCount: e.target.value ? Number(e.target.value) : "" })}
+                      placeholder="e.g. 12"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-slate-600 block mb-1">Category Tag</label>

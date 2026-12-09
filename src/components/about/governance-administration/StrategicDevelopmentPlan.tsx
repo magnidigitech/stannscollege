@@ -11,6 +11,15 @@ import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
 import { SubtextBox } from "@/components/ui/Heading1Notch";
 import { getStrategicPlan } from "@/lib/sanity";
 import AboutSidebar, { SidebarCategory } from "@/components/about/AboutSidebar";
+import {
+  DEFAULT_EXECUTIVE_SUMMARY,
+  DEFAULT_FRAMEWORK_DATA,
+  DEFAULT_VISION_2047_DATA,
+  StrategicFrameworkData,
+  Vision2047Data,
+  mergeFrameworkData,
+  mergeVision2047Data,
+} from "@/lib/strategic-plan-defaults";
 
 interface StrategicPlanDocument {
   title: string;
@@ -28,11 +37,13 @@ interface StrategicPlanData {
   communityFeedbackFormUrl?: string;
   employerFeedbackFormUrl?: string;
   documents?: StrategicPlanDocument[];
+  frameworkData?: StrategicFrameworkData;
+  vision2047Data?: Vision2047Data;
 }
 
 const defaultPlanData: StrategicPlanData = {
   title: "Strategic Plans & Future Directions",
-  executiveSummary: "St. Ann’s College for Women, Guntur, envisions a transformative future rooted in academic excellence, innovation, women empowerment, social responsibility, and nation-building. Guided by the values of the Congregation of the Sisters of St. Ann and aligned with the aspirations of Viksit Bharat @2047 and Swarna Andhra @2047, the institution is committed to nurturing globally competent, ethically grounded, and socially responsible women leaders.",
+  executiveSummary: DEFAULT_EXECUTIVE_SUMMARY,
   googleFormUrl: "https://www.google.com",
   studentFeedbackFormUrl: "https://forms.gle/n6QfA4roPrqtPWjM8",
   facultyFeedbackFormUrl: "https://www.google.com",
@@ -61,257 +72,9 @@ const defaultPlanData: StrategicPlanData = {
       title: "Annual Deployment Plan 2022–2023",
       fileUrl: "/documents/Annual Plan Deployment Report  2024-2025.pdf",
     }
-  ]
-};
-
-// Full Text Datasets from User Markdown for maximum fidelity
-const academicIndicators = [
-  "Consistent university examination pass percentage",
-  "Increasing number of university ranks and academic distinctions",
-  "Student progression to higher education and professional careers",
-  "Integration of multidisciplinary and skill-based courses",
-  "Internship participation and industry exposure",
-  "Digital learning adoption and ICT-enabled classrooms",
-  "Placement opportunities and career readiness initiatives",
-  "Student participation in seminars, workshops, hackathons, and competitions"
-];
-
-const researchIndicators = [
-  "Increase in faculty research publications and book chapters",
-  "Research collaborations with universities and industries",
-  "Student mini-projects and innovation-based learning",
-  "Establishment of incubation and entrepreneurship initiatives",
-  "Participation in national and international conferences",
-  "Promotion of patents, startups, and community-based innovations",
-  "Strengthening of research laboratories and digital resources"
-];
-
-const societalIndicators = [
-  "NSS, NCC, and extension activities",
-  "Rural outreach and community engagement programmes",
-  "Awareness campaigns on health, environment, and digital literacy",
-  "Women empowerment and leadership initiatives",
-  "Skill development programmes for underserved communities",
-  "Environmental sustainability and green campus practices",
-  "Community partnerships and social responsibility projects"
-];
-
-const excellenceIndicators = [
-  "NAAC quality enhancement initiatives",
-  "Participation in NIRF and national ranking frameworks",
-  "Academic and administrative audits",
-  "Digital governance and e-administration systems",
-  "Faculty development and professional training",
-  "Alumni engagement and institutional networking",
-  "International collaborations and global exposure programmes"
-];
-
-const academicPriorities = [
-  "Introduction of new interdisciplinary and emerging programmes",
-  "Strengthening Outcome-Based Education (OBE)",
-  "Expansion of skill development and value-added certification courses",
-  "Integration of Artificial Intelligence, Data Analytics, and Digital Technologies",
-  "Enhancement of employability and entrepreneurship training",
-  "Strengthening internship, industry, and research collaborations",
-  "Promotion of innovation-driven and experiential learning",
-  "Development of global competencies and communication skills"
-];
-
-const infraPriorities = [
-  "Smart classrooms and advanced ICT-enabled teaching spaces",
-  "Modernization of science and computer laboratories",
-  "Expansion of digital library and e-learning resources",
-  "Green campus and sustainable infrastructure development",
-  "Renewable energy and energy conservation initiatives",
-  "Improvement of sports, fitness, and wellness facilities",
-  "Enhanced safety, accessibility, and student support infrastructure",
-  "Establishment of innovation, incubation, and research centers"
-];
-
-const financialPriorities = [
-  "Strengthening resource mobilization strategies",
-  "Enhancing funding through research grants and projects",
-  "Industry partnerships and CSR collaborations",
-  "Infrastructure development through phased investments",
-  "Transparent and technology-driven financial management",
-  "Alumni contribution and endowment initiatives",
-  "Financial sustainability through strategic planning and optimization"
-];
-
-const globalPriorities = [
-  "International academic collaborations and MoUs",
-  "Student and faculty exchange programmes",
-  "Global certification and online learning opportunities",
-  "Cross-cultural learning and international exposure",
-  "Participation in global conferences and academic networks",
-  "Promotion of international internships and research collaborations",
-  "Strengthening English communication and professional skills",
-  "Alignment with Sustainable Development Goals (SDGs)"
-];
-
-const visionCommitments = [
-  "Empowering women through inclusive, equitable, and quality education",
-  "Promoting academic excellence and holistic development",
-  "Encouraging innovation, entrepreneurship, and research culture",
-  "Enhancing digital literacy and future-ready skills",
-  "Supporting environmental sustainability and green practices",
-  "Strengthening community engagement and social responsibility",
-  "Developing leadership, ethical values, and constitutional awareness",
-  "Aligning institutional practices with national education reforms and global standards"
-];
-
-const focusAreas = [
-  {
-    title: "Academic Excellence & NEP 2020 Implementation",
-    bullets: [
-      "Outcome-Based Education (OBE)",
-      "Multidisciplinary and skill-based learning",
-      "Value-added and certificate programmes",
-      "Internship and experiential learning opportunities",
-      "Digital learning and ICT-enabled education"
-    ],
-    links: [
-      { text: "National Education Policy (NEP 2020)", url: "https://www.education.gov.in/nep-2020" },
-      { text: "UGC – University Grants Commission", url: "https://www.ugc.gov.in" }
-    ]
-  },
-  {
-    title: "Women Empowerment & Leadership",
-    bullets: [
-      "Leadership development programmes",
-      "Entrepreneurship and employability training",
-      "Health, wellness, and legal awareness initiatives",
-      "Career guidance and mentoring support",
-      "Women innovation and leadership initiatives"
-    ],
-    links: []
-  },
-  {
-    title: "Research, Innovation & Entrepreneurship",
-    bullets: [
-      "Research and Innovation Cell",
-      "Student projects and publications",
-      "Startup and incubation awareness programmes",
-      "Industry collaborations and skill enhancement",
-      "Innovation-driven learning environment"
-    ],
-    links: [
-      { text: "AICTE Innovation Cell", url: "https://mic.gov.in" },
-      { text: "NAAC – National Assessment and Accreditation Council", url: "http://www.naac.gov.in" }
-    ]
-  },
-  {
-    title: "Digital & Green Campus Initiatives",
-    bullets: [
-      "Smart classrooms and digital learning platforms",
-      "Green campus and sustainability initiatives",
-      "Rainwater harvesting and energy conservation",
-      "Plastic-free and eco-friendly campus practices",
-      "Digital governance and e-administration"
-    ],
-    links: [
-      { text: "Sustainable Development Goals (SDGs) – United Nations", url: "https://sdgs.un.org" }
-    ]
-  },
-  {
-    title: "Community Engagement & Social Responsibility",
-    bullets: [
-      "NSS and outreach activities",
-      "Rural women empowerment initiatives",
-      "Environmental awareness programmes",
-      "Health, hygiene, and literacy campaigns",
-      "Social impact and extension activities"
-    ],
-    links: []
-  },
-  {
-    title: "Employability & Career Advancement",
-    bullets: [
-      "Placement training programmes",
-      "Career guidance and counselling support",
-      "Internship and industry interaction opportunities",
-      "Resume building and interview skill workshops",
-      "Soft skills and communication training",
-      "Competitive examination coaching",
-      "Alumni mentoring and networking initiatives",
-      "Entrepreneurship and startup awareness programmes"
-    ],
-    links: []
-  },
-  {
-    title: "Global Exposure & Internationalization",
-    bullets: [
-      "International webinars and virtual exchange programmes",
-      "Collaboration with foreign universities and institutions",
-      "Global certification and online learning opportunities",
-      "Cross-cultural learning and international exposure activities",
-      "International internships and collaborative projects",
-      "English communication and professional skill enhancement"
-    ],
-    links: []
-  },
-  {
-    title: "Institutional Quality Enhancement",
-    bullets: [
-      "Strengthening IQAC and quality assurance initiatives",
-      "Academic and administrative audits",
-      "Faculty development programmes (FDPs)",
-      "E-governance and digital administration systems",
-      "Data-driven institutional planning and review",
-      "Student feedback and satisfaction surveys",
-      "Documentation of best practices and institutional achievements"
-    ],
-    links: []
-  }
-];
-
-const signatureInitiatives = [
-  {
-    title: "Women for Viksit Bharat",
-    desc: "Leadership and personality development, community engagement, and women empowerment."
-  },
-  {
-    title: "Digital St. Ann’s 2047",
-    desc: "Smart classrooms, ICT-enabled teaching, and e-governance."
-  },
-  {
-    title: "Green Campus – Green Future",
-    desc: "Environmental sustainability, energy conservation, and eco-friendly campus development."
-  },
-  {
-    title: "Rural Women Empowerment Mission",
-    desc: "Skill development, literacy outreach, and community support."
-  },
-  {
-    title: "Innovation & Entrepreneurship Hub",
-    desc: "Startup initiatives, entrepreneurship development, and industry collaboration."
-  },
-  {
-    title: "Future Skills Academy",
-    desc: "AI, analytics, coding, digital skills training, and career readiness."
-  }
-];
-
-const futureVisions = [
-  "A leading women’s institution in Andhra Pradesh",
-  "A center for innovation, leadership, and entrepreneurship",
-  "A digitally empowered and sustainable campus",
-  "A socially responsible institution contributing to nation-building",
-  "A catalyst for women empowerment and community transformation"
-];
-
-const externalResources = {
-  viksit: [
-    { title: "MyGov – Viksit Bharat @2047", desc: "Government of India initiative inviting ideas and participation for developed India vision.", url: "https://www.mygov.in/viksitbharat2047/" },
-    { title: "MY Bharat Portal", desc: "Youth engagement, leadership, volunteering, and nation-building initiatives aligned with Viksit Bharat.", url: "https://mybharat.gov.in/" },
-    { title: "NITI Aayog – Work for Viksit Bharat", desc: "Opportunities and national development initiatives connected to Viksit Bharat goals.", url: "https://www.niti.gov.in" },
-    { title: "Viksit Bharat Overview", desc: "Overview explaining the vision of transforming India into a developed nation by 2047.", url: "https://www.india.gov.in" }
   ],
-  swarna: [
-    { title: "Swarna Andhra Official Portal", desc: "Andhra Pradesh Government vision portal for Swarna Andhra @2047.", url: "https://ap.gov.in" },
-    { title: "Guntur District – Swarna Andhra Vision @2047", desc: "District-level vision document and development roadmap.", url: "https://guntur.ap.gov.in" },
-    { title: "Swarna Andhra Vision Plan Document", desc: "Government document related to the Swarna Andhra 2047 vision plan.", url: "https://ap.gov.in" }
-  ]
+  frameworkData: DEFAULT_FRAMEWORK_DATA,
+  vision2047Data: DEFAULT_VISION_2047_DATA,
 };
 
 // Reorganized into 4 categories matching Image 1
@@ -445,8 +208,8 @@ export function StrategicDevelopmentPlan() {
         if (fetchedPlan) {
           setData({
             title: fetchedPlan.title || defaultPlanData.title,
-            executiveSummary: (fetchedPlan.executiveSummary && fetchedPlan.executiveSummary.includes("envisions a transformative future"))
-              ? fetchedPlan.executiveSummary
+            executiveSummary: fetchedPlan.executiveSummary?.trim()
+              ? fetchedPlan.executiveSummary.trim()
               : defaultPlanData.executiveSummary,
             googleFormUrl: fetchedPlan.googleFormUrl || defaultPlanData.googleFormUrl,
             studentFeedbackFormUrl: (fetchedPlan.studentFeedbackFormUrl && fetchedPlan.studentFeedbackFormUrl !== "https://www.google.com/search?q=%23")
@@ -467,7 +230,9 @@ export function StrategicDevelopmentPlan() {
             employerFeedbackFormUrl: (fetchedPlan.employerFeedbackFormUrl && fetchedPlan.employerFeedbackFormUrl !== "https://www.google.com/search?q=%23")
               ? fetchedPlan.employerFeedbackFormUrl
               : defaultPlanData.employerFeedbackFormUrl,
-            documents: (fetchedPlan.documents && fetchedPlan.documents.length > 0) ? fetchedPlan.documents : defaultPlanData.documents
+            documents: (fetchedPlan.documents && fetchedPlan.documents.length > 0) ? fetchedPlan.documents : defaultPlanData.documents,
+            frameworkData: mergeFrameworkData(fetchedPlan.frameworkData),
+            vision2047Data: mergeVision2047Data(fetchedPlan.vision2047Data),
           });
         }
       } catch (err) {
@@ -484,6 +249,9 @@ export function StrategicDevelopmentPlan() {
     setSelectedFileTitle(title);
   };
 
+  const framework = data.frameworkData || DEFAULT_FRAMEWORK_DATA;
+  const vision2047 = data.vision2047Data || DEFAULT_VISION_2047_DATA;
+
   const documentsList = data.documents || defaultPlanData.documents || [];
   const displayedDocs = documentsList.slice(0, 3);
   const filteredAllDocs = documentsList.filter((doc) =>
@@ -499,7 +267,7 @@ export function StrategicDevelopmentPlan() {
         <aside className="lg:col-span-3">
           <AboutSidebar
             categories={STRATEGIC_PLAN_CATEGORIES}
-            bannerTitle="Strategic Plans & Future Directions"
+            bannerTitle={data.title || "Strategic Plans & Future Directions"}
             bannerSubtitle="Sections on this Page"
             activeId={activeSectionId}
             onItemClick={(id) => setActiveSectionId(id)}
@@ -511,7 +279,7 @@ export function StrategicDevelopmentPlan() {
           <div className="flex flex-col gap-4">
             {/* Sub-text Box */}
             <SubtextBox variant="tricolor" icon="ashoka-chakra">
-              {data.executiveSummary && !data.executiveSummary.includes("envisions a transformative future") ? (
+              {data.executiveSummary && data.executiveSummary.trim() !== DEFAULT_EXECUTIVE_SUMMARY.trim() ? (
                 <div style={{ color: "var(--sidebar-bg, #1e40af)" }} className="font-medium">
                   {data.executiveSummary}
                 </div>
@@ -579,7 +347,7 @@ export function StrategicDevelopmentPlan() {
                       </h4>
                     </div>
                     <ul className="flex flex-col gap-2.5">
-                      {academicIndicators.map((item, i) => (
+                      {framework.academicIndicators.map((item, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-semibold leading-relaxed">
                           <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -603,7 +371,7 @@ export function StrategicDevelopmentPlan() {
                       </h4>
                     </div>
                     <ul className="flex flex-col gap-2.5">
-                      {researchIndicators.map((item, i) => (
+                      {framework.researchIndicators.map((item, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-semibold leading-relaxed">
                           <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -627,7 +395,7 @@ export function StrategicDevelopmentPlan() {
                       </h4>
                     </div>
                     <ul className="flex flex-col gap-2.5">
-                      {societalIndicators.map((item, i) => (
+                      {framework.societalIndicators.map((item, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-semibold leading-relaxed">
                           <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -651,7 +419,7 @@ export function StrategicDevelopmentPlan() {
                       </h4>
                     </div>
                     <ul className="flex flex-col gap-2.5">
-                      {excellenceIndicators.map((item, i) => (
+                      {framework.excellenceIndicators.map((item, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 font-semibold leading-relaxed">
                           <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -684,7 +452,7 @@ export function StrategicDevelopmentPlan() {
                   className="font-outfit font-black text-xl sm:text-2xl tracking-tight transition-colors duration-200"
                   style={{ color: "var(--sec3-title, var(--level2-title, #ffffff))" }}
                 >
-                  2. Strategic Priorities – 2026–2031
+                  {framework.prioritiesHeading}
                 </h2>
               </div>
               <p
@@ -708,7 +476,7 @@ export function StrategicDevelopmentPlan() {
                     a. Academic Priorities
                   </h4>
                   <ul className="flex flex-col gap-2">
-                    {academicPriorities.map((item, i) => (
+                    {framework.academicPriorities.map((item, i) => (
                       <li key={i} className="text-sm text-slate-700 font-semibold leading-relaxed flex items-start gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-2 shrink-0" />
                         <span>{item}</span>
@@ -727,7 +495,7 @@ export function StrategicDevelopmentPlan() {
                     b. Infrastructure Priorities
                   </h4>
                   <ul className="flex flex-col gap-2">
-                    {infraPriorities.map((item, i) => (
+                    {framework.infraPriorities.map((item, i) => (
                       <li key={i} className="text-sm text-slate-700 font-semibold leading-relaxed flex items-start gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-2 shrink-0" />
                         <span>{item}</span>
@@ -746,7 +514,7 @@ export function StrategicDevelopmentPlan() {
                     c. Financial Priorities
                   </h4>
                   <ul className="flex flex-col gap-2">
-                    {financialPriorities.map((item, i) => (
+                    {framework.financialPriorities.map((item, i) => (
                       <li key={i} className="text-sm text-slate-700 font-semibold leading-relaxed flex items-start gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-2 shrink-0" />
                         <span>{item}</span>
@@ -765,7 +533,7 @@ export function StrategicDevelopmentPlan() {
                     d. Global Goals &amp; Internationalization
                   </h4>
                   <ul className="flex flex-col gap-2">
-                    {globalPriorities.map((item, i) => (
+                    {framework.globalPriorities.map((item, i) => (
                       <li key={i} className="text-sm text-slate-700 font-semibold leading-relaxed flex items-start gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-2 shrink-0" />
                         <span>{item}</span>
@@ -1187,7 +955,14 @@ export function StrategicDevelopmentPlan() {
                 className="text-sm md:text-base font-semibold leading-relaxed mt-4 text-justify pl-0 sm:pl-15.5 transition-colors duration-200 text-slate-800 relative z-10"
                 style={{ color: "var(--sec5-subtitle, #1e293b)" }}
               >
-                St. Ann’s College for Women, Guntur envisions becoming a center of excellence in women’s higher education by contributing meaningfully to the national vision of <strong className="text-[#C25E00] font-black">Viksit Bharat @2047</strong> and the state vision of <strong className="text-[#138808] font-black">Swarna Andhra @2047</strong>. The institution is committed to empowering young women through quality education, innovation, leadership, sustainability, and social responsibility.
+                {vision2047.visionBannerText &&
+                vision2047.visionBannerText.trim() !== DEFAULT_VISION_2047_DATA.visionBannerText.trim() ? (
+                  vision2047.visionBannerText
+                ) : (
+                  <>
+                    St. Ann’s College for Women, Guntur envisions becoming a center of excellence in women’s higher education by contributing meaningfully to the national vision of <strong className="text-[#C25E00] font-black">Viksit Bharat @2047</strong> and the state vision of <strong className="text-[#138808] font-black">Swarna Andhra @2047</strong>. The institution is committed to empowering young women through quality education, innovation, leadership, sustainability, and social responsibility.
+                  </>
+                )}
               </p>
             </div>
 
@@ -1230,7 +1005,7 @@ export function StrategicDevelopmentPlan() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {visionCommitments.map((item, index) => {
+                  {vision2047.visionCommitments.map((item, index) => {
                     const mod = index % 3;
                     const borderClass = mod === 0 
                       ? "border-l-[6px] !border-l-[#FF9933] border-t border-r border-b border-amber-200/80" 
@@ -1270,7 +1045,7 @@ export function StrategicDevelopmentPlan() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {focusAreas.map((area, index) => {
+                  {vision2047.focusAreas.map((area, index) => {
                     const mod = index % 3;
                     const borderClass = mod === 0 
                       ? "border-l-[6px] !border-l-[#FF9933] border-t border-r border-b border-amber-200/80" 
@@ -1325,7 +1100,7 @@ export function StrategicDevelopmentPlan() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {signatureInitiatives.map((item, index) => {
+                  {vision2047.signatureInitiatives.map((item, index) => {
                     const mod = index % 3;
                     const cardBorder = mod === 0 
                       ? "border-l-[6px] !border-l-[#FF9933] border-t border-r border-b border-amber-200/80" 
@@ -1361,7 +1136,7 @@ export function StrategicDevelopmentPlan() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                  {futureVisions.map((item, index) => {
+                  {vision2047.futureVisions.map((item, index) => {
                     const mod = index % 3;
                     const cardBorder = mod === 0 
                       ? "border-l-[6px] !border-l-[#FF9933] border-t border-r border-b border-amber-200/80" 
@@ -1407,7 +1182,7 @@ export function StrategicDevelopmentPlan() {
                     </h5>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {externalResources.viksit.map((portal, index) => (
+                    {vision2047.externalResources.viksit.map((portal, index) => (
                       <a
                         key={index}
                         href={portal.url}
@@ -1441,7 +1216,7 @@ export function StrategicDevelopmentPlan() {
                     </h5>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {externalResources.swarna.map((portal, index) => (
+                    {vision2047.externalResources.swarna.map((portal, index) => (
                       <a
                         key={index}
                         href={portal.url}

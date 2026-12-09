@@ -616,6 +616,8 @@ export async function getStrategicPlan() {
       alumniFeedbackFormUrl,
       communityFeedbackFormUrl,
       employerFeedbackFormUrl,
+      frameworkData,
+      vision2047Data,
       documents[] {
         _key,
         title,

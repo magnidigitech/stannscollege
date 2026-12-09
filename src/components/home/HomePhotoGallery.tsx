@@ -57,7 +57,7 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
     let isMounted = true;
     async function loadCampusLife() {
       try {
-        const res = await fetch("/api/admin/campus-life");
+        const res = await fetch("/api/admin/campus-life", { cache: "no-store" });
         const json = await res.json();
         if (isMounted && json.success && json.data) {
           setCampusData(json.data);
@@ -82,18 +82,22 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
   const currentVideo = selectedModalVideo || activeVideo;
   const ytId = extractYouTubeId(currentVideo.youtubeId || currentVideo.youtubeUrl);
 
-  // Flatten images from Sanity or fallback to dynamic campusData.gallery
+  // Prioritize dynamic campusData.gallery from Admin Portal, fallback to legacy Sanity galleries or defaults
   const allImages: GalleryImageItem[] = React.useMemo(() => {
+    if (campusData?.gallery && campusData.gallery.length > 0) {
+      return [...campusData.gallery]
+        .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+        .filter((g) => g.imageUrl)
+        .map((g) => ({
+          id: g.id,
+          imageUrl: g.imageUrl,
+          caption: g.caption,
+          category: g.category,
+        }));
+    }
     if (galleries && galleries.length > 0) {
       const sanityImgs = galleries.flatMap((g) => g.images || []).filter((img) => img.imageUrl);
       if (sanityImgs.length > 0) return sanityImgs;
-    }
-    if (campusData?.gallery && campusData.gallery.length > 0) {
-      return campusData.gallery.map((g) => ({
-        imageUrl: g.imageUrl,
-        caption: g.caption,
-        category: g.category,
-      }));
     }
     return defaultCampusLife.gallery.map((g) => ({
       imageUrl: g.imageUrl,

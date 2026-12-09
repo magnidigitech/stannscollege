@@ -10,6 +10,13 @@ const DATASET = "production";
 const COOKIE_NAME = "stanns_admin_session";
 const DOC_ID = "site-campus-life-singleton";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 function getSanityClient() {
   const token = process.env.SANITY_WRITE_TOKEN || process.env.SANITY_API_TOKEN || process.env.SANITY_TOKEN;
   return createClient({
@@ -46,14 +53,14 @@ export async function GET() {
     const client = getSanityClient();
     const doc = await client.fetch(`*[_id == $id][0]`, { id: DOC_ID });
     if (doc && doc.data) {
-      return NextResponse.json({ success: true, data: doc.data });
+      return NextResponse.json({ success: true, data: doc.data }, { headers: NO_STORE_HEADERS });
     }
   } catch (err: any) {
     // Sanity query fallback
   }
 
   const localData = getLocalData();
-  return NextResponse.json({ success: true, data: localData });
+  return NextResponse.json({ success: true, data: localData }, { headers: NO_STORE_HEADERS });
 }
 
 export async function POST(req: NextRequest) {
