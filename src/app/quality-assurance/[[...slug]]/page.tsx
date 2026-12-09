@@ -69,7 +69,7 @@ export default function QualityAssurancePage({ params }: PageProps) {
 
   useEffect(() => {
     let isMounted = true;
-    fetch("/api/quality-assurance")
+    fetch("/api/quality-assurance", { cache: "no-store" })
       .then((r) => r.json())
       .then((res) => {
         if (res.success && res.data && isMounted) {

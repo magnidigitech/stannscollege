@@ -141,7 +141,7 @@ export const ContentRenderer = ({
     let isMounted = true;
     async function loadQaData() {
       try {
-        const res = await fetch("/api/quality-assurance");
+        const res = await fetch("/api/quality-assurance", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
           if (json.success && json.data && isMounted) {
@@ -367,6 +367,7 @@ function AboutIqacRenderer({
         </SectionCard>
 
         {/* 1. IQAC Committee Composition by Academic Year (2018-19 to 2026-27) */}
+        {committeeYears.length > 0 && (
         <SectionCard
           title="IQAC Committee Composition by Academic Year"
           icon={<Users className="h-4 w-4" />}
@@ -412,8 +413,10 @@ function AboutIqacRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Live Steering Committee Table */}
+        {steeringMembers.length > 0 && (
         <SectionCard
           title="IQAC Steering Committee"
           icon={<Users className="h-4 w-4" />}
@@ -453,8 +456,10 @@ function AboutIqacRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Live Criterion-wise Convenors */}
+        {convenorGroups.length > 0 && (
         <SectionCard
           title="Criterion-wise Convenors & Members"
           icon={<Layers className="h-4 w-4" />}
@@ -504,6 +509,7 @@ function AboutIqacRenderer({
             ))}
           </div>
         </SectionCard>
+        )}
 
         {/* Operational Functions of IQAC (12 Functions from Doc 10) */}
         <SectionCard
@@ -589,6 +595,7 @@ function IqacMeetingsPlanningRenderer({
       <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Table 1: IQAC Meetings & ATRs (Academic Years 2018-19 to 2026-27) */}
+        {meetingsTable.length > 0 && (
         <SectionCard
           title="IQAC Meetings & Action Taken Reports (ATRs)"
           subtitle="Action Taken Reports document the implementation and follow-up of decisions and recommendations made during IQAC meetings and quality initiatives."
@@ -707,8 +714,10 @@ function IqacMeetingsPlanningRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Table 2: Annual Action Plan (2022-23 to 2026-27) */}
+        {actionPlans.length > 0 && (
         <SectionCard
           title="IQAC Annual Action Plans"
           subtitle="Strategic annual targets formulated at the start of each academic year to steer institutional quality."
@@ -755,8 +764,10 @@ function IqacMeetingsPlanningRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Table 3: IQAC Annual Reports (2021-22 to 2025-26) */}
+        {annualReports.length > 0 && (
         <SectionCard
           title="IQAC Annual Reports"
           subtitle="Consolidated annual institutional performance evaluations documenting academic achievements and milestones."
@@ -803,6 +814,7 @@ function IqacMeetingsPlanningRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
       </div>
 
@@ -866,6 +878,7 @@ function IqacAuditsEnhancementRenderer({
       <div className="p-2.5 sm:p-4 bg-[#eaeff5]/75 flex flex-col gap-4">
 
         {/* Section 1: Academic & Administrative Audit (AAA) (2023-24 to 2025-26) */}
+        {aaaAudits.length > 0 && (
         <SectionCard
           title="Academic & Administrative Audit (AAA)"
           subtitle="Periodic external and internal audits reviewing academic delivery, departmental operations, and compliance."
@@ -923,8 +936,10 @@ function IqacAuditsEnhancementRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Section 2: Green, Energy & Environment Audits (2022-23 to 2026-27) */}
+        {greenAudits.length > 0 && (
         <SectionCard
           title="Green, Energy & Environment Audits"
           subtitle="Certified sustainability and energy conservation assessments tracking carbon neutrality, waste, and green campus."
@@ -982,8 +997,10 @@ function IqacAuditsEnhancementRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Section 3: IQAC Quality Initiatives (2021-22 to 2025-26) */}
+        {qualityInitiatives.length > 0 && (
         <SectionCard
           title="IQAC Quality Initiatives"
           subtitle="Proactive programmes on faculty enrichment, pedagogical modernization, and academic benchmarks."
@@ -1030,8 +1047,10 @@ function IqacAuditsEnhancementRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Section 4: Quality Enhancement Measures (2021-22 to 2025-26) */}
+        {qualityEnhancement.length > 0 && (
         <SectionCard
           title="Quality Enhancement Measures"
           subtitle="Strategic interventions and deployment documents aimed at elevating teaching-learning outcomes."
@@ -1078,6 +1097,7 @@ function IqacAuditsEnhancementRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
         {/* Section 5: Continuous Quality Improvement (CQI) Process */}
         <SectionCard
@@ -1135,6 +1155,7 @@ function IqacAuditsEnhancementRenderer({
           </div>
 
           {/* CQI Year-wise Table */}
+          {cqiActivities.length > 0 && (
           <div className="overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm bg-white mt-1">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
@@ -1170,6 +1191,7 @@ function IqacAuditsEnhancementRenderer({
               </table>
             </div>
           </div>
+          )}
         </SectionCard>
 
       </div>
@@ -1255,6 +1277,7 @@ function BestPracticesRenderer({
         </div>
 
         {/* Year-wise Best Practice Table (2018-19 to 2025-26) */}
+        {bestPractices.length > 0 && (
         <SectionCard
           title="Institutional Best Practice – I & II Records"
           subtitle="Year-wise deployment records, evidence of success, and resources allocated."
@@ -1318,6 +1341,7 @@ function BestPracticesRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
       </div>
 
@@ -1387,6 +1411,7 @@ function InstitutionalDistinctivenessRenderer({
         </SectionCard>
 
         {/* Year-wise Table (2023-24 to 2025-26) */}
+        {distinctivenessRows.length > 0 && (
         <SectionCard
           title="Institutional Distinctiveness Reports"
           subtitle="Annual priority area reports submitted to NAAC articulating distinctive institutional impact."
@@ -1433,6 +1458,7 @@ function InstitutionalDistinctivenessRenderer({
             </table>
           </div>
         </SectionCard>
+        )}
 
       </div>
 
@@ -1751,6 +1777,7 @@ function NaacCycle1Renderer({
             </div>
 
             {/* Table 1: Master Documents Table (Items 1 to 9 from Doc 10) */}
+            {masterDocs.length > 0 && (
             <SectionCard
               as="h3"
               flush
@@ -1860,8 +1887,10 @@ function NaacCycle1Renderer({
                 </div>
               </div>
             </SectionCard>
+            )}
 
             {/* Table 2: Extended Profile (Cycle-I) */}
+            {extendedDocs.length > 0 && (
             <SectionCard
               id="extended-profile"
               as="h3"
@@ -1923,6 +1952,7 @@ function NaacCycle1Renderer({
                 </div>
               </div>
             </SectionCard>
+            )}
 
             {/* Section 3: DVV Clarifications */}
             <div id="dvv-clarifications" className="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col gap-3">
@@ -2070,6 +2100,7 @@ function AqarReportsRenderer({
       <div className="p-3.5 sm:p-5 bg-white flex flex-col gap-5 sm:gap-6">
 
         {/* Master AQAR Table (2018-19 to 2025-26) */}
+        {aqarMaster.length > 0 && (
         <SectionCard
           as="h3"
           flush
@@ -2163,6 +2194,7 @@ function AqarReportsRenderer({
             </div>
           </div>
         </SectionCard>
+        )}
 
         {/* Detailed Interactive Criterion & Metrics Explorer */}
         {(showExplorer || activeSubSlug) && (

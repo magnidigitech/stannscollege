@@ -28,6 +28,9 @@ function checkAdminAuth(req: NextRequest): boolean {
   return !!session;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(req: NextRequest) {
   if (!checkAdminAuth(req)) {
     return NextResponse.json(
@@ -36,18 +39,25 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
+
   try {
     const client = getSanityClient();
     const query = `*[_type == "qualityAssurancePortal" && !(_id in path("drafts.**"))][0]`;
     const doc = await client.fetch(query);
 
     if (doc && doc.portalData) {
-      return NextResponse.json({
-        success: true,
-        data: doc.portalData,
-        lastUpdated: doc._updatedAt || null,
-        source: "sanity"
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: doc.portalData,
+          lastUpdated: doc._updatedAt || null,
+          source: "sanity"
+        },
+        { headers: noStoreHeaders }
+      );
     }
   } catch (err: any) {
     console.error("Error reading Sanity QA data in admin:", err.message);
@@ -58,23 +68,29 @@ export async function GET(req: NextRequest) {
     const filePath = path.join(process.cwd(), "src/components/quality-assurance/quality-assurance-data.json");
     if (fs.existsSync(filePath)) {
       const fileContent = fs.readFileSync(filePath, "utf8");
-      return NextResponse.json({
-        success: true,
-        data: JSON.parse(fileContent),
-        lastUpdated: null,
-        source: "local-file"
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: JSON.parse(fileContent),
+          lastUpdated: null,
+          source: "local-file"
+        },
+        { headers: noStoreHeaders }
+      );
     }
   } catch (err) {
     console.error("Error reading local QA file:", err);
   }
 
-  return NextResponse.json({
-    success: true,
-    data: defaultQaData,
-    lastUpdated: null,
-    source: "static-fallback"
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      data: defaultQaData,
+      lastUpdated: null,
+      source: "static-fallback"
+    },
+    { headers: noStoreHeaders }
+  );
 }
 
 export async function POST(req: NextRequest) {

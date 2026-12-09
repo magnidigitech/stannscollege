@@ -148,9 +148,9 @@ const ensureDocument10Fields = (loadedData: any): QualityAssuranceData => {
 
     ...loadedData,
 
-    iqacCommitteeYears: loadedData?.iqacCommitteeYears?.length ? loadedData.iqacCommitteeYears : fallback.iqacCommitteeYears || [],
+    iqacCommitteeYears: Array.isArray(loadedData?.iqacCommitteeYears) ? loadedData.iqacCommitteeYears : fallback.iqacCommitteeYears || [],
 
-    iqacMeetingsTable: (loadedData?.iqacMeetingsTable?.length ? loadedData.iqacMeetingsTable : fallback.iqacMeetingsTable || []).map((m: any) => ({
+    iqacMeetingsTable: (Array.isArray(loadedData?.iqacMeetingsTable) ? loadedData.iqacMeetingsTable : fallback.iqacMeetingsTable || []).map((m: any) => ({
 
       ...m,
 
@@ -164,31 +164,31 @@ const ensureDocument10Fields = (loadedData: any): QualityAssuranceData => {
 
     })),
 
-    iqacActionPlans: loadedData?.iqacActionPlans?.length ? loadedData.iqacActionPlans : fallback.iqacActionPlans || [],
+    iqacActionPlans: Array.isArray(loadedData?.iqacActionPlans) ? loadedData.iqacActionPlans : fallback.iqacActionPlans || [],
 
-    iqacAnnualReportsTable: loadedData?.iqacAnnualReportsTable?.length ? loadedData.iqacAnnualReportsTable : fallback.iqacAnnualReportsTable || [],
+    iqacAnnualReportsTable: Array.isArray(loadedData?.iqacAnnualReportsTable) ? loadedData.iqacAnnualReportsTable : fallback.iqacAnnualReportsTable || [],
 
-    aaaAuditsTable: loadedData?.aaaAuditsTable?.length ? loadedData.aaaAuditsTable : fallback.aaaAuditsTable || [],
+    aaaAuditsTable: Array.isArray(loadedData?.aaaAuditsTable) ? loadedData.aaaAuditsTable : fallback.aaaAuditsTable || [],
 
-    greenAuditsTable: loadedData?.greenAuditsTable?.length ? loadedData.greenAuditsTable : fallback.greenAuditsTable || [],
+    greenAuditsTable: Array.isArray(loadedData?.greenAuditsTable) ? loadedData.greenAuditsTable : fallback.greenAuditsTable || [],
 
-    qualityInitiativesTable: loadedData?.qualityInitiativesTable?.length ? loadedData.qualityInitiativesTable : fallback.qualityInitiativesTable || [],
+    qualityInitiativesTable: Array.isArray(loadedData?.qualityInitiativesTable) ? loadedData.qualityInitiativesTable : fallback.qualityInitiativesTable || [],
 
-    qualityEnhancementTable: loadedData?.qualityEnhancementTable?.length ? loadedData.qualityEnhancementTable : fallback.qualityEnhancementTable || [],
+    qualityEnhancementTable: Array.isArray(loadedData?.qualityEnhancementTable) ? loadedData.qualityEnhancementTable : fallback.qualityEnhancementTable || [],
 
-    cqiActivitiesTable: loadedData?.cqiActivitiesTable?.length ? loadedData.cqiActivitiesTable : fallback.cqiActivitiesTable || [],
+    cqiActivitiesTable: Array.isArray(loadedData?.cqiActivitiesTable) ? loadedData.cqiActivitiesTable : fallback.cqiActivitiesTable || [],
 
-    bestPracticesTable: loadedData?.bestPracticesTable?.length ? loadedData.bestPracticesTable : fallback.bestPracticesTable || [],
+    bestPracticesTable: Array.isArray(loadedData?.bestPracticesTable) ? loadedData.bestPracticesTable : fallback.bestPracticesTable || [],
 
-    institutionalDistinctivenessTable: loadedData?.institutionalDistinctivenessTable?.length ? loadedData.institutionalDistinctivenessTable : fallback.institutionalDistinctivenessTable || [],
+    institutionalDistinctivenessTable: Array.isArray(loadedData?.institutionalDistinctivenessTable) ? loadedData.institutionalDistinctivenessTable : fallback.institutionalDistinctivenessTable || [],
 
     iqacGalleryTable: Array.isArray(loadedData?.iqacGalleryTable) ? loadedData.iqacGalleryTable : fallback.iqacGalleryTable || [],
 
-    naacMasterDocs: loadedData?.naacMasterDocs?.length ? loadedData.naacMasterDocs : fallback.naacMasterDocs || [],
+    naacMasterDocs: Array.isArray(loadedData?.naacMasterDocs) ? loadedData.naacMasterDocs : fallback.naacMasterDocs || [],
 
-    extendedProfileDocs: loadedData?.extendedProfileDocs?.length ? loadedData.extendedProfileDocs : fallback.extendedProfileDocs || [],
+    extendedProfileDocs: Array.isArray(loadedData?.extendedProfileDocs) ? loadedData.extendedProfileDocs : fallback.extendedProfileDocs || [],
 
-    aqarMasterReports: loadedData?.aqarMasterReports?.length ? loadedData.aqarMasterReports : fallback.aqarMasterReports || []
+    aqarMasterReports: Array.isArray(loadedData?.aqarMasterReports) ? loadedData.aqarMasterReports : fallback.aqarMasterReports || []
 
   };
 
@@ -322,7 +322,7 @@ export function QualityAssuranceManager({
 
     try {
 
-      const res = await fetch("/api/admin/quality-assurance");
+      const res = await fetch("/api/admin/quality-assurance", { cache: "no-store" });
 
       const json = await res.json();
 
