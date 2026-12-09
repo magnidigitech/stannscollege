@@ -141,9 +141,6 @@ export function StatutoryAffiliations({
                 </h3>
               </div>
             </div>
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 text-xs font-bold">
-              <CheckCircle className="h-3.5 w-3.5" /> Permanent Affiliation
-            </span>
           </div>
 
           <p className="font-sans text-sm md:text-base text-slate-600 leading-relaxed font-normal mb-6">
@@ -152,29 +149,41 @@ export function StatutoryAffiliations({
 
           {/* Academic Programmes Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-slate-50/70 border border-slate-100 rounded-2xl p-5">
-              <h4 className="font-outfit text-sm font-black text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 text-indigo-600" /> Undergraduate Programmes (UG)
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm text-slate-600">
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (CS)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Math)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Physics)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Chemistry)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Statistics)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Biotechnology)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Microbiology)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> BCA Honours</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Com Honours (General)</div>
-                <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Com (Computer Apps)</div>
+            <div className="bg-white/90 border border-blue-200/80 rounded-2xl overflow-hidden shadow-xs">
+              <div className="bg-blue-100/75 border-b border-blue-200/80 border-l-4 border-l-[#002147] px-4 py-2.5 flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <h4 className="font-outfit text-sm font-black text-[#002147] uppercase tracking-wide">
+                  Undergraduate Programmes (UG)
+                </h4>
+              </div>
+              <div className="p-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm text-slate-700 font-medium">
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (CS)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Math)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Physics)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Chemistry)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Statistics)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Biotechnology)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Sc Honours (Microbiology)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> BCA Honours</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Com Honours (General)</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5 text-indigo-500 shrink-0" /> B.Com (Computer Apps)</div>
+                </div>
               </div>
             </div>
 
-            <div className="bg-slate-50/70 border border-slate-100 rounded-2xl p-5">
-              <h4 className="font-outfit text-sm font-black text-slate-800 uppercase tracking-wide mb-3 flex items-center gap-2">
-                <Award className="h-4 w-4 text-indigo-600" /> Postgraduate Programmes (PG)
-              </h4>
-              <div className="flex flex-col gap-3 text-xs md:text-sm text-slate-600">
+            <div className="bg-white/90 border border-blue-200/80 rounded-2xl overflow-hidden shadow-xs">
+              <div className="bg-blue-100/75 border-b border-blue-200/80 border-l-4 border-l-[#002147] px-4 py-2.5 flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0">
+                  <Award className="h-4 w-4" />
+                </span>
+                <h4 className="font-outfit text-sm font-black text-[#002147] uppercase tracking-wide">
+                  Postgraduate Programmes (PG)
+                </h4>
+              </div>
+              <div className="p-5 flex flex-col gap-3 text-xs md:text-sm text-slate-600">
                 <div className="flex items-start justify-between border-b border-slate-200/50 pb-2">
                   <span className="font-bold text-slate-800 flex items-center gap-1.5">
                     <CheckCircle className="h-3.5 w-3.5 text-indigo-500" /> Master of Business Administration (MBA)
@@ -187,7 +196,7 @@ export function StatutoryAffiliations({
                   </span>
                   <span className="text-slate-500 font-semibold">Intake: 120 Seats</span>
                 </div>
-                <p className="text-xs text-slate-400 mt-1 italic">
+                <p className="text-xs text-slate-500 mt-1 italic">
                   *Conducted in accordance with ANU and AICTE approved academic schedules.
                 </p>
               </div>
@@ -195,10 +204,17 @@ export function StatutoryAffiliations({
           </div>
 
           {/* Document List */}
-          <div className="border-t border-slate-100 pt-5">
-            <h5 className="font-outfit text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <FileText className="h-4 w-4 text-indigo-600" /> Official ANU Affiliation Orders
-            </h5>
+          <div className="pt-2">
+            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
+                  <FileText className="h-4 w-4" />
+                </span>
+                <h5 className="font-outfit text-sm sm:text-[15px] font-black text-[#002147] tracking-tight">
+                  Official ANU Affiliation Orders
+                </h5>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {anuList.map((doc, idx) => (
                 <div key={idx} className="p-4 bg-slate-50 hover:bg-white border border-slate-100 hover:border-indigo-100 rounded-2xl transition-all flex flex-col justify-between group shadow-2xs hover:shadow-sm">
@@ -262,32 +278,39 @@ export function StatutoryAffiliations({
 
           {/* Approved Programmes Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            <div className="p-4 bg-slate-50/70 border border-slate-100 rounded-2xl flex items-center justify-between">
+            <div className="p-4 bg-white/90 border border-blue-200/80 border-l-4 border-l-[#002147] rounded-2xl flex items-center justify-between shadow-2xs">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Postgraduate Technical</span>
-                <h5 className="font-outfit font-black text-slate-800 text-sm md:text-base mt-0.5">Master of Business Administration (MBA)</h5>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">Postgraduate Technical</span>
+                <h5 className="font-outfit font-black text-[#002147] text-sm md:text-base mt-0.5">Master of Business Administration (MBA)</h5>
               </div>
-              <span className="px-3 py-1 bg-white border border-slate-200 rounded-xl text-xs font-extrabold text-[#002147]">
+              <span className="px-3 py-1 bg-blue-50 border border-blue-200 rounded-xl text-xs font-extrabold text-[#002147] shrink-0">
                 Intake: 60
               </span>
             </div>
 
-            <div className="p-4 bg-slate-50/70 border border-slate-100 rounded-2xl flex items-center justify-between">
+            <div className="p-4 bg-white/90 border border-blue-200/80 border-l-4 border-l-[#002147] rounded-2xl flex items-center justify-between shadow-2xs">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Postgraduate Technical</span>
-                <h5 className="font-outfit font-black text-slate-800 text-sm md:text-base mt-0.5">Master of Computer Applications (MCA)</h5>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">Postgraduate Technical</span>
+                <h5 className="font-outfit font-black text-[#002147] text-sm md:text-base mt-0.5">Master of Computer Applications (MCA)</h5>
               </div>
-              <span className="px-3 py-1 bg-white border border-slate-200 rounded-xl text-xs font-extrabold text-[#002147]">
+              <span className="px-3 py-1 bg-blue-50 border border-blue-200 rounded-xl text-xs font-extrabold text-[#002147] shrink-0">
                 Intake: 120
               </span>
             </div>
           </div>
 
           {/* AICTE Documents */}
-          <div className="border-t border-slate-100 pt-5">
-            <h5 className="font-outfit text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <FileText className="h-4 w-4 text-indigo-600" /> AICTE Extension of Approval (EoA) Documents
-            </h5>
+          <div className="pt-2">
+            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
+                  <FileText className="h-4 w-4" />
+                </span>
+                <h5 className="font-outfit text-sm sm:text-[15px] font-black text-[#002147] tracking-tight">
+                  AICTE Extension of Approval (EoA) Documents
+                </h5>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {aicteList.map((doc, idx) => (
                 <div key={idx} className="p-4 bg-slate-50 hover:bg-white border border-slate-100 hover:border-indigo-100 rounded-2xl transition-all flex flex-col justify-between group shadow-2xs hover:shadow-sm">
@@ -428,10 +451,17 @@ export function StatutoryAffiliations({
           </p>
 
           {/* NAAC Certificates Gallery */}
-          <div className="border-t border-slate-100 pt-5">
-            <h5 className="font-outfit text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-indigo-600" /> Accreditation Certificates & Official Communications
-            </h5>
+          <div className="pt-2">
+            <div className="flex items-center justify-between bg-[#e0ecff] border border-blue-300 border-l-4 border-l-[#002147] rounded-xl px-4 py-2.5 mb-4 shadow-2xs">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#002147] text-amber-300 shrink-0 shadow-xs">
+                  <BookOpen className="h-4 w-4" />
+                </span>
+                <h5 className="font-outfit text-sm sm:text-[15px] font-black text-[#002147] tracking-tight">
+                  Accreditation Certificates &amp; Official Communications
+                </h5>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {naacList.map((doc, idx) => (
                 <div 
