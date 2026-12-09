@@ -2528,7 +2528,7 @@ export async function getPlacementsSingletonData() {
 export async function getStudentSupportPortalData() {
   try {
     const query = `*[_type == "studentSupportPortal" && !(_id in path("drafts.**"))][0]`;
-    const data = await sanityClient.fetch(query);
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
     if (data && data.portalData) {
       return data.portalData;
     }

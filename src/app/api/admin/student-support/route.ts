@@ -26,37 +26,60 @@ function checkAdminAuth(req: NextRequest): boolean {
   return !!session;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
  * GET /api/admin/student-support
  * Returns current student support data from Sanity or fallback
  */
 export async function GET(req: NextRequest) {
+  if (!checkAdminAuth(req)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized. Admin session required." },
+      { status: 401 }
+    );
+  }
+
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  };
+
   try {
     const client = getSanityClient();
     const query = `*[_type == "studentSupportPortal" && !(_id in path("drafts.**"))][0]`;
     const doc = await client.fetch(query);
 
     if (doc && doc.portalData) {
-      return NextResponse.json({
-        success: true,
-        data: doc.portalData,
-        lastUpdated: doc._updatedAt || null,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          data: doc.portalData,
+          lastUpdated: doc._updatedAt || null,
+        },
+        { headers: noStoreHeaders }
+      );
     }
 
     // Return default structured data if not yet saved to Sanity
-    return NextResponse.json({
-      success: true,
-      data: STUDENT_SUPPORT_DATA,
-      lastUpdated: null,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: STUDENT_SUPPORT_DATA,
+        lastUpdated: null,
+      },
+      { headers: noStoreHeaders }
+    );
   } catch (err: any) {
     console.error("Error fetching student support data:", err);
-    return NextResponse.json({
-      success: true,
-      data: STUDENT_SUPPORT_DATA,
-      error: err.message,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: STUDENT_SUPPORT_DATA,
+        error: err.message,
+      },
+      { headers: noStoreHeaders }
+    );
   }
 }
 

@@ -214,6 +214,108 @@ function normalizeToPhotoGroups(rawList: any[]): PhotoGroup[] {
 
 }
 
+function mergeStudentSupportData(raw: any) {
+  const defaults = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA));
+  if (!raw || typeof raw !== "object") return defaults;
+
+  const rawWelfareItems = Array.isArray(raw?.welfareServices?.items)
+    ? raw.welfareServices.items
+    : [];
+  const mergedWelfareItems = defaults.welfareServices.items.map((defCell: any) => {
+    const existing = rawWelfareItems.find((c: any) => c.slug === defCell.slug);
+    if (!existing) return defCell;
+    return {
+      ...defCell,
+      ...existing,
+      annualReports: Array.isArray(existing.annualReports)
+        ? existing.annualReports
+        : defCell.annualReports,
+    };
+  });
+  rawWelfareItems.forEach((c: any) => {
+    if (!mergedWelfareItems.some((m: any) => m.slug === c.slug)) {
+      mergedWelfareItems.push(c);
+    }
+  });
+
+  const rawPillars = Array.isArray(raw?.sportsAndGames?.pillars)
+    ? raw.sportsAndGames.pillars
+    : [];
+  const mergedPillars =
+    rawPillars.length > 0
+      ? defaults.sportsAndGames.pillars.map((defP: any) => {
+          const existing = rawPillars.find((p: any) => p.slug === defP.slug);
+          return existing ? { ...defP, ...existing } : defP;
+        })
+      : defaults.sportsAndGames.pillars;
+  rawPillars.forEach((p: any) => {
+    if (!mergedPillars.some((m: any) => m.slug === p.slug)) {
+      mergedPillars.push(p);
+    }
+  });
+
+  const rawWings = Array.isArray(raw?.extensionOutreach?.wings)
+    ? raw.extensionOutreach.wings
+    : [];
+  const mergedWings =
+    rawWings.length > 0
+      ? defaults.extensionOutreach.wings.map((defW: any) => {
+          const existing = rawWings.find((w: any) => w.slug === defW.slug);
+          return existing ? { ...defW, ...existing } : defW;
+        })
+      : defaults.extensionOutreach.wings;
+  rawWings.forEach((w: any) => {
+    if (!mergedWings.some((m: any) => m.slug === w.slug)) {
+      mergedWings.push(w);
+    }
+  });
+
+  return {
+    ...defaults,
+    ...raw,
+    header: { ...defaults.header, ...(raw.header || {}) },
+    welfareServices: {
+      ...defaults.welfareServices,
+      ...(raw.welfareServices || {}),
+      items: mergedWelfareItems,
+    },
+    sportsAndGames: {
+      ...defaults.sportsAndGames,
+      ...(raw.sportsAndGames || {}),
+      pillars: mergedPillars,
+    },
+    extensionOutreach: {
+      ...defaults.extensionOutreach,
+      ...(raw.extensionOutreach || {}),
+      wings: mergedWings,
+    },
+    capacityBuilding: {
+      ...defaults.capacityBuilding,
+      ...(raw.capacityBuilding || {}),
+      reports: Array.isArray(raw?.capacityBuilding?.reports)
+        ? raw.capacityBuilding.reports
+        : Array.isArray(raw?.capacityReports)
+        ? raw.capacityReports
+        : defaults.capacityBuilding.reports,
+      gallery: Array.isArray(raw?.capacityBuilding?.gallery)
+        ? raw.capacityBuilding.gallery
+        : defaults.capacityBuilding.gallery,
+    },
+    studentAchievements: {
+      ...defaults.studentAchievements,
+      ...(raw.studentAchievements || {}),
+      reports: Array.isArray(raw?.studentAchievements?.reports)
+        ? raw.studentAchievements.reports
+        : Array.isArray(raw?.laurelReports)
+        ? raw.laurelReports
+        : defaults.studentAchievements.reports,
+      gallery: Array.isArray(raw?.studentAchievements?.gallery)
+        ? raw.studentAchievements.gallery
+        : defaults.studentAchievements.gallery,
+    },
+  };
+}
+
 type StudentSupportSection = "welfare" | "sports" | "outreach" | "capacity" | "laurels";
 
 export interface StudentSupportManagerProps {
@@ -349,39 +451,22 @@ export function StudentSupportManager({
   }, []);
 
   const fetchData = async () => {
-
     setLoading(true);
-
     setError(null);
-
     try {
-
-      const res = await fetch("/api/admin/student-support");
-
+      const res = await fetch("/api/admin/student-support", { cache: "no-store" });
       const json = await res.json();
-
       if (json.success && json.data) {
-
-        setData(json.data);
-
+        setData(mergeStudentSupportData(json.data));
       } else {
-
-        setData(STUDENT_SUPPORT_DATA);
-
+        setData(mergeStudentSupportData(null));
       }
-
     } catch (err: any) {
-
       setError(err.message || "Network error loading student support data.");
-
-      setData(STUDENT_SUPPORT_DATA);
-
+      setData(mergeStudentSupportData(null));
     } finally {
-
       setLoading(false);
-
     }
-
   };
 
   const handleSaveToSanity = async () => {
@@ -716,61 +801,37 @@ export function StudentSupportManager({
       }
 
     } else if (modalType === "sports-pillar-report") {
-
-      if (!updated.sportsAndGames) updated.sportsAndGames = { pillars: [] };
-
+      if (!updated.sportsAndGames || !Array.isArray(updated.sportsAndGames.pillars) || updated.sportsAndGames.pillars.length === 0) {
+        updated.sportsAndGames = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.sportsAndGames));
+      }
       const pillarIndex = (updated.sportsAndGames.pillars || []).findIndex(
-
         (p: any) => p.slug === activeSportsPillar
-
       );
-
       if (pillarIndex !== -1) {
-
         const pillar = updated.sportsAndGames.pillars[pillarIndex];
-
         if (!pillar.reports) pillar.reports = [];
-
         if (editIndex !== null) {
-
           pillar.reports[editIndex] = editingDoc;
-
         } else {
-
           pillar.reports.unshift(editingDoc);
-
         }
-
       }
-
     } else if (modalType === "outreach-wing-report") {
-
-      if (!updated.extensionOutreach) updated.extensionOutreach = { wings: [] };
-
-      const wingIndex = (updated.extensionOutreach.wings || []).findIndex(
-
-        (w: any) => w.slug === activeOutreachWing
-
-      );
-
-      if (wingIndex !== -1) {
-
-        const wing = updated.extensionOutreach.wings[wingIndex];
-
-        if (!wing.reports) wing.reports = [];
-
-        if (editIndex !== null) {
-
-          wing.reports[editIndex] = editingDoc;
-
-        } else {
-
-          wing.reports.unshift(editingDoc);
-
-        }
-
+      if (!updated.extensionOutreach || !Array.isArray(updated.extensionOutreach.wings) || updated.extensionOutreach.wings.length === 0) {
+        updated.extensionOutreach = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.extensionOutreach));
       }
-
+      const wingIndex = (updated.extensionOutreach.wings || []).findIndex(
+        (w: any) => w.slug === activeOutreachWing
+      );
+      if (wingIndex !== -1) {
+        const wing = updated.extensionOutreach.wings[wingIndex];
+        if (!wing.reports) wing.reports = [];
+        if (editIndex !== null) {
+          wing.reports[editIndex] = editingDoc;
+        } else {
+          wing.reports.unshift(editingDoc);
+        }
+      }
     } else if (modalType === "capacity-report") {
 
       if (!updated.capacityBuilding) updated.capacityBuilding = { reports: [], gallery: [] };
@@ -992,65 +1053,39 @@ export function StudentSupportManager({
     const updated = JSON.parse(JSON.stringify(data));
 
     if (groupCategory === "sports") {
-
-      if (!updated.sportsAndGames) updated.sportsAndGames = { pillars: [] };
-
+      if (!updated.sportsAndGames || !Array.isArray(updated.sportsAndGames.pillars) || updated.sportsAndGames.pillars.length === 0) {
+        updated.sportsAndGames = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.sportsAndGames));
+      }
       const pillarIndex = (updated.sportsAndGames.pillars || []).findIndex(
-
         (p: any) => p.slug === (groupWingSlug || activeSportsPillar)
-
       );
-
       if (pillarIndex !== -1) {
-
         const pillar = updated.sportsAndGames.pillars[pillarIndex];
-
         const currentList = normalizeToPhotoGroups(pillar.gallery || []);
-
         if (editingGroupIndex !== null) {
-
           currentList[editingGroupIndex] = groupData;
-
         } else {
-
           currentList.unshift(groupData);
-
         }
-
         pillar.gallery = currentList;
-
       }
-
     } else if (groupCategory === "outreach") {
-
-      if (!updated.extensionOutreach) updated.extensionOutreach = { wings: [] };
-
-      const wingIndex = (updated.extensionOutreach.wings || []).findIndex(
-
-        (w: any) => w.slug === (groupWingSlug || activeOutreachWing)
-
-      );
-
-      if (wingIndex !== -1) {
-
-        const wing = updated.extensionOutreach.wings[wingIndex];
-
-        const currentList = normalizeToPhotoGroups(wing.gallery || []);
-
-        if (editingGroupIndex !== null) {
-
-          currentList[editingGroupIndex] = groupData;
-
-        } else {
-
-          currentList.unshift(groupData);
-
-        }
-
-        wing.gallery = currentList;
-
+      if (!updated.extensionOutreach || !Array.isArray(updated.extensionOutreach.wings) || updated.extensionOutreach.wings.length === 0) {
+        updated.extensionOutreach = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.extensionOutreach));
       }
-
+      const wingIndex = (updated.extensionOutreach.wings || []).findIndex(
+        (w: any) => w.slug === (groupWingSlug || activeOutreachWing)
+      );
+      if (wingIndex !== -1) {
+        const wing = updated.extensionOutreach.wings[wingIndex];
+        const currentList = normalizeToPhotoGroups(wing.gallery || []);
+        if (editingGroupIndex !== null) {
+          currentList[editingGroupIndex] = groupData;
+        } else {
+          currentList.unshift(groupData);
+        }
+        wing.gallery = currentList;
+      }
     } else if (groupCategory === "capacity") {
 
       if (!updated.capacityBuilding) updated.capacityBuilding = { reports: [], gallery: [] };
@@ -1198,45 +1233,32 @@ export function StudentSupportManager({
   // Helper to update sports pillar description
 
   const handleUpdateSportsPillarDesc = (desc: string) => {
-
     const updated = JSON.parse(JSON.stringify(data));
-
-    const pillarIndex = (updated.sportsAndGames?.pillars || []).findIndex(
-
-      (p: any) => p.slug === activeSportsPillar
-
-    );
-
-    if (pillarIndex !== -1) {
-
-      updated.sportsAndGames.pillars[pillarIndex].desc = desc;
-
-      setData(updated);
-
+    if (!updated.sportsAndGames || !Array.isArray(updated.sportsAndGames.pillars) || updated.sportsAndGames.pillars.length === 0) {
+      updated.sportsAndGames = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.sportsAndGames));
     }
-
+    const pillarIndex = (updated.sportsAndGames?.pillars || []).findIndex(
+      (p: any) => p.slug === activeSportsPillar
+    );
+    if (pillarIndex !== -1) {
+      updated.sportsAndGames.pillars[pillarIndex].desc = desc;
+      setData(updated);
+    }
   };
 
   // Helper to update wing description in outreach
-
   const handleUpdateWingDesc = (desc: string) => {
-
     const updated = JSON.parse(JSON.stringify(data));
-
-    const wingIndex = (updated.extensionOutreach?.wings || []).findIndex(
-
-      (w: any) => w.slug === activeOutreachWing
-
-    );
-
-    if (wingIndex !== -1) {
-
-      updated.extensionOutreach.wings[wingIndex].desc = desc;
-
-      setData(updated);
-
+    if (!updated.extensionOutreach || !Array.isArray(updated.extensionOutreach.wings) || updated.extensionOutreach.wings.length === 0) {
+      updated.extensionOutreach = JSON.parse(JSON.stringify(STUDENT_SUPPORT_DATA.extensionOutreach));
     }
-
+    const wingIndex = (updated.extensionOutreach?.wings || []).findIndex(
+      (w: any) => w.slug === activeOutreachWing
+    );
+    if (wingIndex !== -1) {
+      updated.extensionOutreach.wings[wingIndex].desc = desc;
+      setData(updated);
+    }
   };
 
   // Helper to update capacity description
@@ -1858,99 +1880,101 @@ export function StudentSupportManager({
                   </div>
 
                   <p className="text-xs text-slate-500 font-medium mt-1">
-
                     {currentWelfareCell.tagline}
-
                   </p>
-
                 </div>
 
                 {/* Form URL input if present */}
-
                 <div className="flex items-center gap-2 max-w-md w-full">
-
                   <div className="relative w-full">
-
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">
-
                       Form:
-
                     </span>
-
                     <input
-
                       type="text"
-
                       placeholder="Online Google Form URL..."
-
                       value={currentWelfareCell.formUrl || ""}
-
                       onChange={(e) => handleUpdateWelfareCellField("formUrl", e.target.value)}
-
                       className="w-full pl-14 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none"
-
                     />
-
                   </div>
-
                 </div>
+              </div>
 
+              {/* Editable Tagline & Description */}
+              <div className="grid grid-cols-1 gap-3 bg-slate-50/70 p-4 rounded-2xl border border-slate-200/80">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                    Cell Subtitle / Tagline
+                  </label>
+                  <input
+                    type="text"
+                    value={currentWelfareCell.tagline || ""}
+                    onChange={(e) => handleUpdateWelfareCellField("tagline", e.target.value)}
+                    placeholder="Cell tagline..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                    Cell Overview / Description
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={currentWelfareCell.description || ""}
+                    onChange={(e) => handleUpdateWelfareCellField("description", e.target.value)}
+                    placeholder="Description of this cell or welfare service..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
               </div>
 
               {/* 1. Core Institutional Documents Box */}
-
               <div className="space-y-4">
-
                 <div className="flex items-center gap-2">
-
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-100 text-blue-800">
-
                     <FileText className="h-3.5 w-3.5" />
-
                   </span>
-
                   <h4 className="font-outfit font-extrabold text-xs uppercase tracking-wider text-blue-900">
-
                     1. Core Institutional Policies &amp; Orders
-
                   </h4>
-
                 </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
                   {/* Committee Order */}
-
                   {currentWelfareCell.committeePdf !== undefined &&
-
                     renderCoreDocField("committeePdf", "Committee Order", "Official Order")}
 
                   {/* Institutional Policy */}
-
-                  {currentWelfareCell.policyPdf !== undefined &&
-
+                  {(currentWelfareCell.policyPdf !== undefined ||
+                    currentWelfareCell.slug === "scholarships-welfare" ||
+                    currentWelfareCell.slug === "divyangjan-support" ||
+                    currentWelfareCell.slug === "student-feedback") &&
                     renderCoreDocField("policyPdf", "Institutional Policy", "Policy Document")}
 
-                  {/* Guidelines / Schemes */}
-
-                  {currentWelfareCell.guidelinesPdf !== undefined &&
-
-                    renderCoreDocField("guidelinesPdf", "Committee Guidelines / Scheme", "Guidelines Document")}
+                  {/* Guidelines / Schemes / Access Audit */}
+                  {(currentWelfareCell.guidelinesPdf !== undefined ||
+                    currentWelfareCell.slug === "scholarships-welfare" ||
+                    currentWelfareCell.slug === "divyangjan-support") &&
+                    renderCoreDocField(
+                      "guidelinesPdf",
+                      currentWelfareCell.slug === "scholarships-welfare"
+                        ? "Freeships & Fee Concessions Scheme"
+                        : currentWelfareCell.slug === "divyangjan-support"
+                        ? "Barrier-Free Access Audit & Report"
+                        : "Committee Guidelines / Scheme",
+                      currentWelfareCell.slug === "divyangjan-support"
+                        ? "Audit Document"
+                        : "Guidelines / Scheme"
+                    )}
 
                   {/* SOP Document */}
-
                   {currentWelfareCell.sopPdf !== undefined &&
-
                     renderCoreDocField("sopPdf", "Standard Operating Procedure", "SOP Document")}
 
                   {/* About Document */}
-
                   {currentWelfareCell.aboutPdf !== undefined &&
-
                     renderCoreDocField("aboutPdf", "About / Charter Document", "Charter Document")}
-
                 </div>
-
               </div>
 
               {/* 2. Year-wise Annual Reports */}

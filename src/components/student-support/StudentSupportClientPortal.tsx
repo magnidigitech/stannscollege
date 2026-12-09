@@ -153,7 +153,7 @@ export default function StudentSupportClientPortal({
     if (portalData) {
       setPortal(portalData);
     }
-    fetch("/api/student-support")
+    fetch("/api/student-support", { cache: "no-store" })
       .then((res) => res.json())
       .then((res) => {
         if (res && res.success && res.data) {
@@ -1074,8 +1074,9 @@ export default function StudentSupportClientPortal({
                       const cell = getCellData("scholarships-welfare");
                       const coreDocs = [
                         { title: "Scholarships, Freeships & Financial Assistance Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/Scholarships,Freeships & Financial Assistance Polciy.pdf" },
-                        { title: "Institutional Freeships & Fee Concessions Scheme", subtitle: "Scheme Guidelines", year: "Scheme", fileUrl: DEFAULT_PDF },
+                        { title: "Institutional Freeships & Fee Concessions Scheme", subtitle: "Scheme Guidelines", year: "Scheme", fileUrl: cell.guidelinesPdf || DEFAULT_PDF },
                       ];
+                      const reports = cell.annualReports || [];
                       return (
                         <div
                           id="sec-scholarships-welfare"
@@ -1138,6 +1139,9 @@ export default function StudentSupportClientPortal({
                               {coreDocs.map((doc, idx) => renderDocCard(doc, idx, "core"))}
                             </div>
                           </div>
+
+                          {/* Year-wise Annual Reports (Newest First) */}
+                          {reports.length > 0 && renderYearlyReportsSection("Scholarships, Freeships & Welfare Reports", reports)}
                         </div>
                       );
                     })()}
@@ -1147,8 +1151,9 @@ export default function StudentSupportClientPortal({
                       const cell = getCellData("divyangjan-support");
                       const coreDocs = [
                         { title: "Divyangjan Facilities & Support Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || DEFAULT_PDF },
-                        { title: "Barrier-Free Access Audit & Report", subtitle: "Compliance Audit", year: "Audit", fileUrl: DEFAULT_PDF },
+                        { title: "Barrier-Free Access Audit & Report", subtitle: "Compliance Audit", year: "Audit", fileUrl: cell.guidelinesPdf || cell.sopPdf || DEFAULT_PDF },
                       ];
+                      const reports = cell.annualReports || [];
                       return (
                         <div
                           id="sec-divyangjan-support"
@@ -1210,6 +1215,9 @@ export default function StudentSupportClientPortal({
                               {coreDocs.map((doc, idx) => renderDocCard(doc, idx, "core"))}
                             </div>
                           </div>
+
+                          {/* Year-wise Annual Reports (Newest First) */}
+                          {reports.length > 0 && renderYearlyReportsSection("Divyangjan Accessibility & Support Reports", reports)}
                         </div>
                       );
                     })()}
@@ -1217,10 +1225,15 @@ export default function StudentSupportClientPortal({
                     {/* A.11 Student Feedback & Satisfaction */}
                     {(() => {
                       const cell = getCellData("student-feedback");
-                      const reports = cell.annualReports && cell.annualReports.length > 0 ? cell.annualReports : [
-                        { title: "Student Satisfaction Survey (SSS) Report 2025–2026", subtitle: "Official SSS Analysis", year: "2025–2026", fileUrl: DEFAULT_PDF },
-                        { title: "Student Satisfaction Survey (SSS) Report 2024–2025", subtitle: "Official SSS Analysis", year: "2024–2025", fileUrl: DEFAULT_PDF },
-                      ];
+                      const coreDocs = cell.policyPdf
+                        ? [{ title: "Student Feedback & SSS Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf }]
+                        : [];
+                      const reports = Array.isArray(cell.annualReports)
+                        ? cell.annualReports
+                        : [
+                            { title: "Student Satisfaction Survey (SSS) Report 2025–2026", subtitle: "Official SSS Analysis", year: "2025–2026", fileUrl: DEFAULT_PDF },
+                            { title: "Student Satisfaction Survey (SSS) Report 2024–2025", subtitle: "Official SSS Analysis", year: "2024–2025", fileUrl: DEFAULT_PDF },
+                          ];
                       return (
                         <div
                           id="sec-student-feedback"
@@ -1267,8 +1280,25 @@ export default function StudentSupportClientPortal({
                             ))}
                           </div>
 
+                          {/* Institutional Feedback Policy */}
+                          {coreDocs.length > 0 && (
+                            <div className="flex flex-col gap-3 pt-2">
+                              <div className="flex items-center gap-2">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100 text-blue-800 shrink-0">
+                                  <FileText className="h-3.5 w-3.5" />
+                                </span>
+                                <h5 className="font-outfit font-extrabold text-blue-900 text-xs md:text-sm uppercase tracking-wider">
+                                  Institutional Policies &amp; Frameworks
+                                </h5>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {coreDocs.map((doc, idx) => renderDocCard(doc, idx, "core"))}
+                              </div>
+                            </div>
+                          )}
+
                           {/* Year-wise Feedback Documentation (Newest First) */}
-                          {renderYearlyReportsSection("Student Satisfaction Survey (SSS) & Feedback Reports", reports)}
+                          {reports.length > 0 && renderYearlyReportsSection("Student Satisfaction Survey (SSS) & Feedback Reports", reports)}
                         </div>
                       );
                     })()}
@@ -1314,8 +1344,8 @@ export default function StudentSupportClientPortal({
                       {(portal?.sportsAndGames?.pillars || STUDENT_SUPPORT_DATA.sportsAndGames.pillars).map((item: any, idx: number) => {
                         const isAlt = idx % 2 === 1;
                         const staticPillar = STUDENT_SUPPORT_DATA.sportsAndGames.pillars.find((p: any) => p.slug === item.slug);
-                        const reports = (item.reports && item.reports.length > 0) ? item.reports : (staticPillar?.reports || []);
-                        const gallery = (item.gallery && item.gallery.length > 0) ? item.gallery : (staticPillar?.gallery || []);
+                        const reports = Array.isArray(item.reports) ? item.reports : (staticPillar?.reports || []);
+                        const gallery = Array.isArray(item.gallery) ? item.gallery : (staticPillar?.gallery || []);
                         return (
                           <div
                             key={idx}
@@ -1419,8 +1449,8 @@ export default function StudentSupportClientPortal({
                       {(portal?.extensionOutreach?.wings || STUDENT_SUPPORT_DATA.extensionOutreach.wings).map((item: any, idx: number) => {
                         const isAlt = idx % 2 === 1;
                         const staticWing = STUDENT_SUPPORT_DATA.extensionOutreach.wings.find((w: any) => w.slug === item.slug);
-                        const reports = (item.reports && item.reports.length > 0) ? item.reports : (staticWing?.reports || []);
-                        const gallery = (item.gallery && item.gallery.length > 0) ? item.gallery : (staticWing?.gallery || []);
+                        const reports = Array.isArray(item.reports) ? item.reports : (staticWing?.reports || []);
+                        const gallery = Array.isArray(item.gallery) ? item.gallery : (staticWing?.gallery || []);
                         return (
                           <div
                             key={idx}
