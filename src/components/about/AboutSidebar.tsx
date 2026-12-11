@@ -68,6 +68,7 @@ interface AboutSidebarProps {
   bannerSubtitle?: string;
   activeId?: string;
   onItemClick?: (id: string) => void;
+  basePath?: string;
   children?: React.ReactNode;
 }
 
@@ -79,6 +80,7 @@ export default function AboutSidebar({
   bannerSubtitle = "Institutional Directory",
   activeId,
   onItemClick,
+  basePath,
   children
 }: AboutSidebarProps) {
   const activeCategories = categories || ABOUT_CATEGORIES;
@@ -229,22 +231,41 @@ export default function AboutSidebar({
                     (item.slug === "strategic-development-plan" && currentItemSlug === "strategic-development-plan")
                   ));
 
+                const isPortalMode = Boolean(categories || onItemClick);
+
                 const handleClick = (e: React.MouseEvent) => {
+                  if (isPortalMode) {
+                    const targetKey = item.id || item.slug || cat.catSlug;
+                    e.preventDefault();
+                    if (item.id) {
+                      scrollToTarget(item.id);
+                    }
+                    if (onItemClick) {
+                      onItemClick(targetKey);
+                    } else if (item.id && typeof window !== "undefined") {
+                      window.history.pushState(null, "", `#${item.id}`);
+                    }
+                    return;
+                  }
+
                   if (item.id && currentCatSlug === cat.catSlug) {
                     e.preventDefault();
                     scrollToTarget(item.id);
                     if (typeof window !== "undefined") {
                       window.history.pushState(null, "", `#${item.id}`);
                     }
-                    if (onItemClick) onItemClick(item.id);
                   }
                 };
 
-                const href = item.id
-                  ? (currentCatSlug === cat.catSlug ? `#${item.id}` : `/about/${cat.catSlug}#${item.id}`)
-                  : item.slug === "strategic-development-plan"
-                    ? "/strategic-plans-and-future-directions"
-                    : `/about/${cat.catSlug}/${item.slug}`;
+                const href = isPortalMode
+                  ? basePath
+                    ? `${basePath}/${item.slug || item.id || cat.catSlug}`
+                    : `#${item.id || item.slug || cat.catSlug}`
+                  : item.id
+                    ? (currentCatSlug === cat.catSlug ? `#${item.id}` : `/about/${cat.catSlug}#${item.id}`)
+                    : item.slug === "strategic-development-plan"
+                      ? "/strategic-plans-and-future-directions"
+                      : `/about/${cat.catSlug}/${item.slug}`;
 
                 const subItemClasses = item.isSubItem
                   ? "pl-6 py-1.5 text-xs"

@@ -232,6 +232,7 @@ export default function InfrastructureClientPortal({
                 bannerTitle="Campus Infrastructure"
                 bannerSubtitle="Sections on this Page"
                 activeId={currentTab}
+                basePath="/infrastructure"
                 onItemClick={(id) => handleTabChange(id)}
               />
             </aside>
