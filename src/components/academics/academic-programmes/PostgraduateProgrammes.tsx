@@ -112,13 +112,13 @@ export function PostgraduateProgrammes({ data }: PostgraduateProgrammesProps = {
                   </td>
                 </tr>
               ))}
-              <tr className="bg-[#002147] text-white border-t-2 border-[#001733]">
-                <td colSpan={2} className="py-4 px-5 font-outfit font-black text-white text-right text-sm tracking-wide">Grand Total</td>
-                <td className="py-4 px-4 text-center font-outfit font-black text-amber-300 bg-[#001733] text-base">{totalSanctioned}</td>
-                <td className="py-4 px-4 text-center font-outfit font-black text-white text-sm">{totalConvener}</td>
-                <td className="py-4 px-4 text-center font-outfit font-black text-white text-sm">{totalManagement}</td>
-                <td className="py-4 px-4 text-center font-outfit font-black text-white text-sm">{totalEws}</td>
-                <td colSpan={2} className="py-4 px-4 bg-[#001e40]"></td>
+              <tr className="bg-blue-100 text-[#002147] border-t-2 border-blue-400">
+                <td colSpan={2} className="py-4 px-5 font-outfit font-black text-[#002147] text-right text-sm tracking-wide">Grand Total</td>
+                <td className="py-4 px-4 text-center font-outfit font-black text-[#002147] text-base">{totalSanctioned}</td>
+                <td className="py-4 px-4 text-center font-outfit font-black text-[#002147] text-sm">{totalConvener}</td>
+                <td className="py-4 px-4 text-center font-outfit font-black text-[#002147] text-sm">{totalManagement}</td>
+                <td className="py-4 px-4 text-center font-outfit font-black text-[#002147] text-sm">{totalEws}</td>
+                <td colSpan={2} className="py-4 px-4"></td>
               </tr>
             </tbody>
           </table>

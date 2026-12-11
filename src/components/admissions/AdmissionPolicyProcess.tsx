@@ -180,12 +180,12 @@ export function AdmissionPolicyProcess() {
                     </td>
                   </tr>
                 ))}
-                <tr className="bg-slate-900 text-white font-semibold border-t-2 border-slate-800">
+                <tr className="bg-blue-100 text-[#002147] font-black border-t-2 border-blue-400">
                   <td className="py-6 px-8"></td>
-                  <td className="py-6 px-8 text-base font-outfit">Cumulative Seats Summary</td>
-                  <td className="py-6 px-8 text-center text-base text-slate-300 font-bold">{totalUgConvener}</td>
-                  <td className="py-6 px-8 text-center text-base text-amber-300 font-bold">{totalUgManagement}</td>
-                  <td className="py-6 px-8 text-center text-lg text-indigo-300 font-bold">{totalUgIntake}</td>
+                  <td className="py-6 px-8 text-base font-outfit font-black text-[#002147]">Cumulative Seats Summary</td>
+                  <td className="py-6 px-8 text-center text-base text-slate-900 font-black">{totalUgConvener}</td>
+                  <td className="py-6 px-8 text-center text-base text-amber-800 font-black">{totalUgManagement}</td>
+                  <td className="py-6 px-8 text-center text-lg text-[#002147] font-black">{totalUgIntake}</td>
                   <td colSpan={2} className="py-6 px-8"></td>
                 </tr>
               </tbody>
@@ -285,12 +285,12 @@ export function AdmissionPolicyProcess() {
                     </td>
                   </tr>
                 ))}
-                <tr className="bg-[#002147] text-white font-semibold border-t-2 border-slate-850">
+                <tr className="bg-blue-100 text-[#002147] font-black border-t-2 border-blue-400">
                   <td className="py-6 px-8"></td>
-                  <td className="py-6 px-8 text-base font-outfit">Cumulative Seats Summary</td>
-                  <td className="py-6 px-8 text-center text-base text-slate-300 font-bold">{totalPgConvener}</td>
-                  <td className="py-6 px-8 text-center text-base text-amber-300 font-bold">{totalPgManagement}</td>
-                  <td className="py-6 px-8 text-center text-lg text-amber-400 font-bold">{totalPgIntake}</td>
+                  <td className="py-6 px-8 text-base font-outfit font-black text-[#002147]">Cumulative Seats Summary</td>
+                  <td className="py-6 px-8 text-center text-base text-slate-900 font-black">{totalPgConvener}</td>
+                  <td className="py-6 px-8 text-center text-base text-amber-800 font-black">{totalPgManagement}</td>
+                  <td className="py-6 px-8 text-center text-lg text-[#002147] font-black">{totalPgIntake}</td>
                   <td colSpan={2} className="py-6 px-8"></td>
                 </tr>
               </tbody>
