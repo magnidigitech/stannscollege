@@ -1059,6 +1059,9 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col w-full bg-slate-50/30 overflow-x-hidden selection:bg-[#002147]/10 selection:text-[#002147]">
+      <h1 className="sr-only">
+        St. Ann&apos;s College for Women – Empowering Women Through Quality Education in Guntur
+      </h1>
       {/* ----------------------------------------------------
           1. HERO SLIDER SECTION (Visual Wow Factor)
           ---------------------------------------------------- */}

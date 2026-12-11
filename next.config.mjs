@@ -8,6 +8,26 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   generateBuildId: async () => BUILD_ID,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.stannscollegeforwomen.ac.in",
+          },
+        ],
+        destination: "https://stannscollegeforwomen.ac.in/:path*",
+        permanent: true,
+      },
+      {
+        source: "/naacpeerteam",
+        destination: "/naac-peer-team",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

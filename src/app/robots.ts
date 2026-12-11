@@ -20,6 +20,8 @@ export default function robots(): MetadataRoute.Robots {
         '/faculty/profile/update/',
         '/studio',
         '/studio/',
+        '/manage',
+        '/manage/',
         '/api/',
         '/academics/departments/update',
         '/academics/departments/update/',

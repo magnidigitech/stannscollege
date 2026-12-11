@@ -2,11 +2,17 @@ import React from "react";
 import { notFound } from "next/navigation";
 import InfrastructureClientPortal from "@/components/infrastructure/InfrastructureClientPortal";
 import { Metadata } from "next";
+import { buildBreadcrumbJsonLd, buildSeoMetadata, resolveInfrastructureSeo } from "@/lib/seo";
+import { SeoHiddenH1, SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
-export const metadata: Metadata = {
-  title: "Campus Infrastructure & Facilities | St. Ann's College for Women",
-  description: "Explore our modern campus featuring ICT-enabled classrooms, advanced scientific laboratories, automated library, sports amenities, residential hostel, and green campus initiatives.",
-};
+interface PageProps {
+  params: Promise<{ slug?: string[] }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolveInfrastructureSeo(slug));
+}
 
 // Configure standard Static Param generation for pre-rendering!
 export const dynamic = "force-static";
@@ -38,10 +44,6 @@ export async function generateStaticParams() {
   return params;
 }
 
-interface PageProps {
-  params: Promise<{ slug?: string[] }>;
-}
-
 export default async function InfrastructurePage({ params }: PageProps) {
   const resolvedParams = await params;
   const slugArray = resolvedParams?.slug || [];
@@ -53,9 +55,13 @@ export default async function InfrastructurePage({ params }: PageProps) {
     notFound();
   }
 
+  const seo = resolveInfrastructureSeo(slugArray);
+
   return (
-    <InfrastructureClientPortal 
-      activeSlug={activeSlug}
-    />
+    <>
+      <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+      <SeoHiddenH1 title={seo.h1} />
+      <InfrastructureClientPortal activeSlug={activeSlug} />
+    </>
   );
 }

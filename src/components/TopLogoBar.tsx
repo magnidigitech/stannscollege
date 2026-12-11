@@ -40,9 +40,9 @@ export function TopLogoBar() {
 
           {/* Institutional Typography (Crisp non-overlapping lines on mobile, single-line on sm+) */}
           <div className="flex flex-col justify-center select-none py-0 min-w-0 flex-1">
-            <h1 className="font-black text-[11px] xs:text-[12.5px] sm:text-[16px] md:text-[22px] tracking-tight leading-tight uppercase select-none text-[#800000] font-outfit sm:whitespace-nowrap">
+            <div className="font-black text-[11px] xs:text-[12.5px] sm:text-[16px] md:text-[22px] tracking-tight leading-tight uppercase select-none text-[#800000] font-outfit sm:whitespace-nowrap">
               ST. ANN’S COLLEGE FOR WOMEN
-            </h1>
+            </div>
 
             <span className="font-bold text-[8px] xs:text-[9px] sm:text-[11px] md:text-[12px] tracking-normal leading-tight mt-0.5 text-blue-900 sm:whitespace-nowrap">
               Run by The Society of St Anne

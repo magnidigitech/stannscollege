@@ -1,6 +1,23 @@
 import { GraduationCap, Clock, ArrowLeft, CheckCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import {
+  buildBreadcrumbJsonLd,
+  buildProgramJsonLd,
+  buildSeoMetadata,
+  resolveCourseDetailSeo,
+} from "@/lib/seo";
+import { SeoJsonLd } from "@/components/seo/SeoJsonLd";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolveCourseDetailSeo(slug));
+}
 
 const detailedCourseInfo: Record<string, { title: string; category: string; duration: string; fullDesc: string; curriculum: string[] }> = {
   "bachelor-of-computer-science": {
@@ -61,8 +78,21 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
     notFound();
   }
 
+  const seo = resolveCourseDetailSeo(slug);
+
   return (
     <div className="bg-slate-50/50 min-h-screen py-16 md:py-24 select-none">
+      <SeoJsonLd
+        data={[
+          buildBreadcrumbJsonLd(seo.breadcrumbs),
+          buildProgramJsonLd({
+            name: course.title,
+            description: course.fullDesc,
+            path: `/courses/${slug}`,
+            credential: course.title,
+          }),
+        ]}
+      />
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 w-full">
         <Link 
           href="/courses" 

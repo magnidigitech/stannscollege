@@ -321,6 +321,7 @@ export default function MandatoryDisclosuresPage() {
 
             {/* Right: Data Elements / Sections */}
             <main className="lg:col-span-9 flex flex-col gap-5 sm:gap-6 mb-10">
+              <h1 className="sr-only">Mandatory Statutory Disclosures &amp; Compliance</h1>
               <div className="flex flex-col gap-4">
 
                 {/* Sub-text Box */}

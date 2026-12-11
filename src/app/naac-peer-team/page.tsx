@@ -98,6 +98,7 @@ export default function NaacPeerTeamPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4">
+        <h1 className="sr-only">NAAC Peer Team Visit — Gallery &amp; Documentation</h1>
         <Loader2 className="h-10 w-10 text-[#002147] animate-spin" />
         <p className="text-slate-500 font-semibold tracking-wide text-sm">
           Loading NAAC Peer Team Visit Portfolios...

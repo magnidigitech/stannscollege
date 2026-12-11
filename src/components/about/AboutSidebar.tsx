@@ -175,12 +175,12 @@ export default function AboutSidebar({
           <BookOpen className="h-4.5 w-4.5" />
         </span>
         <div className="flex flex-col min-w-0 flex-1">
-          <h1
+          <div
             className="font-outfit text-xs sm:text-sm font-black uppercase tracking-wider leading-snug break-words"
             style={{ color: "var(--sidebar-text, #ffffff)" }}
           >
             {bannerTitle}
-          </h1>
+          </div>
           <span
             className="text-[10px] sm:text-[11px] opacity-85 font-medium mt-0.5 break-words"
             style={{ color: "var(--sidebar-text, #ffffff)" }}

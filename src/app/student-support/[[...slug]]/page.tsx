@@ -7,19 +7,21 @@ import {
   getUniversityRankHolders,
   getStudentSupportPortalData,
 } from "@/lib/sanity";
+import { buildBreadcrumbJsonLd, buildSeoMetadata, resolveStudentSupportSeo } from "@/lib/seo";
+import { SeoHiddenH1, SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-
-export const metadata: Metadata = {
-  title: "Student Support Services | St. Ann's College for Women",
-  description: "Explore our dedicated student support cells, including Mentor-Mentee systems, counseling, Grievance Redressal, ICC, and skill development platforms.",
-};
 
 interface StudentSupportPageProps {
   params: Promise<{
     slug?: string[];
   }>;
+}
+
+export async function generateMetadata({ params }: StudentSupportPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolveStudentSupportSeo(slug));
 }
 
 export default async function StudentSupportPage({ params }: StudentSupportPageProps) {
@@ -52,15 +54,21 @@ export default async function StudentSupportPage({ params }: StudentSupportPageP
     ]
   };
 
+  const seo = resolveStudentSupportSeo(resolvedParams?.slug);
+
   return (
-    <StudentSupportClientPortal 
-      activeSlug={activeSlug} 
-      galleryImages={galleryImages}
-      studentSupportData={studentSupportData}
-      rankHolders={rankHolders}
-      initialSections={[]}
-      portalData={portalData}
-    />
+    <>
+      <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+      <SeoHiddenH1 title={seo.h1} />
+      <StudentSupportClientPortal
+        activeSlug={activeSlug}
+        galleryImages={galleryImages}
+        studentSupportData={studentSupportData}
+        rankHolders={rankHolders}
+        initialSections={[]}
+        portalData={portalData}
+      />
+    </>
   );
 }
 

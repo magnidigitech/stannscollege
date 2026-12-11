@@ -1,5 +1,9 @@
 import { Sparkles, BookOpen } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { buildSeoMetadata, SEO_ROUTES } from "@/lib/seo";
+
+export const metadata: Metadata = buildSeoMetadata(SEO_ROUTES["/courses"]);
 
 export default function CoursesPage() {
   return (

@@ -2,19 +2,21 @@ import React from "react";
 import { getFacultyMembers, getFacultySections, getAllFacultyProfiles, getFacultyPdfDocuments } from "@/lib/sanity";
 import FacultyClientPortal from "@/components/faculty/FacultyClientPortal";
 import { Metadata } from "next";
+import { buildBreadcrumbJsonLd, buildSeoMetadata, resolveFacultySeo } from "@/lib/seo";
+import { SeoHiddenH1, SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-
-export const metadata: Metadata = {
-  title: "Faculty & Staff | St. Ann's College for Women",
-  description: "Meet our highly qualified and dedicated faculty, teaching, and non-teaching staff who drive academic excellence and innovation.",
-};
 
 interface FacultyPageProps {
   params: Promise<{
     slug?: string[];
   }>;
+}
+
+export async function generateMetadata({ params }: FacultyPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolveFacultySeo(slug));
 }
 
 export default async function FacultyPage({ params }: FacultyPageProps) {
@@ -68,9 +70,12 @@ export default async function FacultyPage({ params }: FacultyPageProps) {
 
   // Current selected slug parameter (if any)
   const activeSlug = resolvedParams?.slug?.[0] || "teaching-staff";
+  const seo = resolveFacultySeo(resolvedParams?.slug);
 
   return (
     <div className="bg-slate-50/50 min-h-screen animate-fadeIn select-none">
+      <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+      <SeoHiddenH1 title={seo.h1} />
       <FacultyClientPortal 
         initialMembers={members || []} 
         initialSections={sections || []} 

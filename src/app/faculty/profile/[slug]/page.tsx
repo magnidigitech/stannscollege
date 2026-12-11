@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getFacultyProfile, getAllFacultyProfiles } from "@/lib/sanity";
 import FacultyProfilePage from "@/components/faculty/FacultyProfilePage";
 import { Metadata } from "next";
+import { buildBreadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
 interface ProfilePageProps {
   params: Promise<{ slug: string }>;
@@ -18,21 +20,31 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
 
   if (!profile) {
     return {
-      title: "Faculty Profile Not Found | St. Ann's College for Women",
+      title: { absolute: "Faculty Profile Not Found | St. Ann's College Guntur" },
+      robots: { index: false, follow: false },
     };
   }
 
+  const title = profile.metaTitle || `${profile.facultyName} | Faculty — St. Ann's College Guntur`;
+  const description =
+    profile.metaDescription ||
+    profile.shortBio ||
+    `Faculty profile of ${profile.facultyName}, ${profile.designation} in ${profile.department} at St. Ann's College for Women, Guntur.`;
+  const canonicalUrl = `${SITE_URL}/faculty/profile/${slug}`;
+
   return {
-    title: profile.metaTitle || `${profile.facultyName} | Faculty | St. Ann's College for Women`,
-    description:
-      profile.metaDescription ||
-      profile.shortBio ||
-      `Faculty profile of ${profile.facultyName}, ${profile.designation} in the Department of ${profile.department} at St. Ann's College for Women.`,
+    title: { absolute: title },
+    description,
     keywords: profile.metaKeywords?.join(", ") || undefined,
+    alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: profile.metaTitle || `${profile.facultyName} | St. Ann's College for Women`,
-      description: profile.metaDescription || profile.shortBio || "",
-      images: profile.profilePhotoUrl ? [{ url: profile.profilePhotoUrl, alt: profile.imageAltText || profile.facultyName }] : [],
+      type: "profile",
+      url: canonicalUrl,
+      title,
+      description,
+      images: profile.profilePhotoUrl
+        ? [{ url: profile.profilePhotoUrl, alt: profile.imageAltText || profile.facultyName }]
+        : [{ url: "/images/college-photo.webp", width: 1200, height: 630, alt: profile.facultyName }],
     },
   };
 }
@@ -54,6 +66,28 @@ export default async function FacultyProfileRoute({ params }: ProfilePageProps) 
 
   return (
     <div className="bg-slate-50 min-h-screen">
+      <SeoJsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Faculty", path: "/faculty" },
+            { name: profile.facultyName, path: `/faculty/profile/${slug}` },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: profile.facultyName,
+            jobTitle: profile.designation || "Faculty Member",
+            worksFor: {
+              "@type": "CollegeOrUniversity",
+              name: "St. Ann's College for Women",
+              url: SITE_URL,
+            },
+            url: `${SITE_URL}/faculty/profile/${slug}`,
+            image: profile.profilePhotoUrl || undefined,
+          },
+        ]}
+      />
       <FacultyProfilePage profile={profile} />
     </div>
   );

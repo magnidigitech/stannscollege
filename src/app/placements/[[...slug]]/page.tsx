@@ -1,16 +1,17 @@
 import PlacementsClientPortal from "@/components/placements/PlacementsClientPortal";
 import { Metadata } from "next";
 import { getPlacementSections, getPlacementsImages, getPlacementsSingletonData, getPlacementYearlyStats } from "@/lib/sanity";
+import { buildBreadcrumbJsonLd, buildSeoMetadata, resolvePlacementsSeo } from "@/lib/seo";
+import { SeoHiddenH1, SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
-export const metadata: Metadata = {
-  title: "Placements & Industry Linkages | St. Ann's College for Women",
-  description: "Explore the comprehensive placement records, industry linkages, APSSDC support, and training programs at St. Ann's College for Women, Gorantla, Guntur.",
-  openGraph: {
-    title: "Placements & Industry Linkages | St. Ann's College",
-    description: "Training programs, campus recruitment drives, placement statistics, and industry partnerships.",
-    images: [{ url: "/images/hero-1.jpg", width: 1200, height: 630, alt: "Placements at St. Ann's" }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolvePlacementsSeo(slug));
+}
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -77,14 +78,19 @@ export default async function PlacementsPage({ params }: { params: Promise<{ slu
   ]);
   
   const galleryImages = placementsImagesData?.images || [];
+  const seo = resolvePlacementsSeo(resolvedParams?.slug);
 
   return (
-    <PlacementsClientPortal
-      activeSlug={activeSlug}
-      initialSections={placementSections}
-      galleryImages={galleryImages}
-      placementsData={placementsData}
-      placementYearlyStats={placementYearlyStats}
-    />
+    <>
+      <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+      <SeoHiddenH1 title={seo.h1} />
+      <PlacementsClientPortal
+        activeSlug={activeSlug}
+        initialSections={placementSections}
+        galleryImages={galleryImages}
+        placementsData={placementsData}
+        placementYearlyStats={placementYearlyStats}
+      />
+    </>
   );
 }

@@ -102,7 +102,9 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/portal") ||
     pathname.startsWith("/update") ||
     pathname.startsWith("/facultyupdate") ||
+    pathname.startsWith("/faculty/profile/update") ||
     pathname.startsWith("/studio") ||
+    pathname.startsWith("/manage") ||
     pathname.startsWith("/academics/departments/update");
 
   if (isPrivatePortal) {
@@ -121,7 +123,9 @@ export const config = {
     "/portal/:path*",
     "/update/:path*",
     "/facultyupdate/:path*",
+    "/faculty/profile/update/:path*",
     "/studio/:path*",
+    "/manage/:path*",
     "/academics/departments/update/:path*",
   ],
 };

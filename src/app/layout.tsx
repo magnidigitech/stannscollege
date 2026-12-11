@@ -34,25 +34,34 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL("https://stannscollegeforwomen.ac.in"),
   title: {
-    default: "St. Ann's College for Women, Gorantla | Premier Women's Institution in Guntur",
-    template: "%s | St. Ann's College for Women",
+    default: "St. Ann's College for Women, Guntur | Best Women's College",
+    template: "%s | St. Ann's College for Women, Guntur",
   },
-  description: "St. Ann's College for Women (Autonomous), Gorantla, Guntur — Premier women's higher education institution affiliated to Acharya Nagarjuna University, offering UG, PG, MBA & MCA programmes, NAAC accredited with excellence.",
+  description: "Discover St. Ann's College for Women, Gorantla, Guntur. Explore undergraduate and postgraduate courses, admissions, campus facilities and academic excellence.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   keywords: [
     "St. Ann's College for Women",
-    "St. Ann's College Guntur",
-    "St. Ann's Gorantla",
-    "Women's College Guntur",
-    "Best Degree College in Guntur",
-    "UG Programmes Guntur",
-    "PG Programmes Guntur",
+    "St. Ann's College for Women Guntur",
+    "Best Women's College in Guntur",
+    "Women's College in Guntur",
+    "Degree Colleges for Women in Guntur",
+    "UG Courses in Guntur",
+    "PG Courses in Guntur",
     "MBA MCA College Guntur",
-    "St Anns College",
-    "St Anns College for Women Gorantla",
-    "Society of St Anne Guntur",
+    "St Anns College Gorantla",
   ],
   alternates: {
-    canonical: "./",
+    canonical: "https://stannscollegeforwomen.ac.in",
   },
   icons: {
     icon: [
@@ -68,17 +77,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://stannscollegeforwomen.ac.in",
-    siteName: "St. Ann's College for Women",
-    title: "St. Ann's College for Women, Gorantla, Guntur",
-    description: "Fostering premium education, women empowerment, and academic excellence in Guntur, Andhra Pradesh.",
+    siteName: "St. Ann's College for Women, Guntur",
+    title: "St. Ann's College for Women, Guntur | Best Women's College",
+    description: "Discover St. Ann's College for Women, Gorantla, Guntur. Explore undergraduate and postgraduate courses, admissions, campus facilities and academic excellence.",
     images: [
       {
-        url: "/images/Crest_Logo.png",
+        url: "/images/college-photo.webp",
         width: 1200,
         height: 630,
-        alt: "St. Ann's College for Women Emblem",
+        alt: "St. Ann's College for Women, Gorantla, Guntur Campus",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "St. Ann's College for Women, Guntur | Best Women's College",
+    description: "Discover St. Ann's College for Women, Gorantla, Guntur. Explore undergraduate and postgraduate courses, admissions, campus facilities and academic excellence.",
+    images: ["/images/college-photo.webp"],
   },
 };
 
@@ -101,23 +116,26 @@ export default function RootLayout({
                   "@type": "WebSite",
                   "@id": "https://stannscollegeforwomen.ac.in/#website",
                   "url": "https://stannscollegeforwomen.ac.in",
-                  "name": "St. Ann's College for Women",
+                  "name": "St. Ann's College for Women, Guntur",
                   "alternateName": [
                     "St. Ann's College for Women, Gorantla",
                     "St. Ann's College Guntur",
                     "SACW Guntur"
                   ],
-                  "description": "Premier higher education institution for women in Guntur, Andhra Pradesh, offering UG, PG, MBA & MCA programmes.",
+                  "description": "Higher education institution for women in Gorantla, Guntur affiliated to Acharya Nagarjuna University, offering UG, PG, MBA & MCA programmes.",
                   "inLanguage": "en-IN"
                 },
                 {
                   "@type": "CollegeOrUniversity",
                   "@id": "https://stannscollegeforwomen.ac.in/#college",
                   "name": "St. Ann's College for Women",
-                  "alternateName": "St. Ann's College for Women, Gorantla",
+                  "alternateName": "St. Ann's College for Women, Gorantla, Guntur",
                   "url": "https://stannscollegeforwomen.ac.in",
+                  "foundingDate": "1997",
+                  "telephone": "+91-863-2236470",
+                  "email": "st_anns_coll@yahoo.co.in",
                   "logo": "https://stannscollegeforwomen.ac.in/images/Crest_Logo.png",
-                  "image": "https://stannscollegeforwomen.ac.in/images/Crest_Logo.png",
+                  "image": "https://stannscollegeforwomen.ac.in/images/college-photo.webp",
                   "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "Gorantla",
@@ -130,32 +148,38 @@ export default function RootLayout({
                     {
                       "@type": "WebPage",
                       "name": "About Us",
-                      "description": "History, mission, vision, and governing body of St. Ann's College for Women.",
-                      "url": "https://stannscollegeforwomen.ac.in/about/history"
+                      "description": "History, mission, vision, and governing body of St. Ann's College for Women, Guntur.",
+                      "url": "https://stannscollegeforwomen.ac.in/about/the-institution/history-of-the-college"
                     },
                     {
                       "@type": "WebPage",
                       "name": "Admissions",
-                      "description": "Admissions process, eligibility criteria, and programmes offered.",
-                      "url": "https://stannscollegeforwomen.ac.in/admissions/programmes-offered"
+                      "description": "Admissions process, eligibility criteria, intake and programmes offered.",
+                      "url": "https://stannscollegeforwomen.ac.in/admissions"
                     },
                     {
                       "@type": "WebPage",
-                      "name": "Courses & Academic Programmes",
-                      "description": "Undergraduate, postgraduate, and professional degree programmes.",
-                      "url": "https://stannscollegeforwomen.ac.in/courses"
+                      "name": "Undergraduate Programmes",
+                      "description": "Single Major NEP 2020 UG Honours degree programmes in Science, Commerce & BCA.",
+                      "url": "https://stannscollegeforwomen.ac.in/academics/academic-programmes/undergraduate-programmes"
+                    },
+                    {
+                      "@type": "WebPage",
+                      "name": "Postgraduate Programmes",
+                      "description": "AICTE-approved MBA & MCA postgraduate degree programmes.",
+                      "url": "https://stannscollegeforwomen.ac.in/academics/academic-programmes/postgraduate-programmes"
                     },
                     {
                       "@type": "WebPage",
                       "name": "Placements Overview",
                       "description": "Campus recruitment, placement statistics, training, and industry linkages.",
-                      "url": "https://stannscollegeforwomen.ac.in/placements/about-cell"
+                      "url": "https://stannscollegeforwomen.ac.in/placements"
                     },
                     {
                       "@type": "WebPage",
                       "name": "Quality Assurance & NAAC",
-                      "description": "Internal Quality Assurance Cell (IQAC), NAAC accreditation, and AQAR reports.",
-                      "url": "https://stannscollegeforwomen.ac.in/quality-assurance/iqac"
+                      "description": "Internal Quality Assurance Cell (IQAC), NAAC Grade 'A' accreditation, and AQAR reports.",
+                      "url": "https://stannscollegeforwomen.ac.in/quality-assurance/naac-cycle-1"
                     },
                     {
                       "@type": "WebPage",
@@ -172,7 +196,7 @@ export default function RootLayout({
                   ]
                 }
               ]
-            })
+            }).replace(/</g, "\\u003c")
           }}
         />
       </head>

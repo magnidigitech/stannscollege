@@ -1,9 +1,22 @@
 import { Sparkles, Award, Users, CheckCircle, GraduationCap, ArrowRight, ShieldCheck, Mail, Phone, Calendar } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getFaculty, getAffiliations, getApscheOrders, getAnuAffiliations, getAicteApprovals, getNirfReports, getNaacCertificates, getAisheCertifications, getCommittees, getCommitteeYearwiseLists } from "@/lib/sanity";
+import { buildBreadcrumbJsonLd, buildSeoMetadata, resolveAboutSeo } from "@/lib/seo";
+import { SeoHiddenH1, SeoJsonLd } from "@/components/seo/SeoJsonLd";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSeoMetadata(resolveAboutSeo(slug));
+}
 
 // Modularized individual page components for Category I
 import { BasicInstitutionalInfo } from "@/components/about/the-institution/BasicInstitutionalInfo";
@@ -146,8 +159,6 @@ function SidebarWidget() {
   );
 }
 
-import { redirect } from "next/navigation";
-
 export default async function AboutPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
 
@@ -161,6 +172,8 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
   if (itemSlug === "institutional-distinctiveness") {
     redirect("/about/the-institution/basic-institutional-information");
   }
+
+  const seo = resolveAboutSeo(slug);
 
   const activeCategory = catSlug ? categoryMapping[catSlug] || catSlug : null;
   const activeItem = itemSlug ? itemsMapping[itemSlug] || itemSlug : null;
@@ -195,6 +208,8 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
 
     return (
       <div className="bg-slate-50/40 min-h-screen select-none animate-fadeIn">
+        <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+        <SeoHiddenH1 title={seo.h1} />
         <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 md:py-7 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
             {/* Desktop Sidebar */}
@@ -225,6 +240,8 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
 
     return (
       <div className="bg-slate-50/40 min-h-screen select-none animate-fadeIn">
+        <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+        {itemSlug !== "statutory-non-statutory-committees" && <SeoHiddenH1 title={seo.h1} />}
         <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 md:py-7 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7">
 
@@ -267,5 +284,11 @@ export default async function AboutPage({ params }: { params: Promise<{ slug?: s
     );
   }
 
-  return <AboutClientFallback />;
+  return (
+    <>
+      <SeoJsonLd data={buildBreadcrumbJsonLd(seo.breadcrumbs)} />
+      <SeoHiddenH1 title={seo.h1} />
+      <AboutClientFallback />
+    </>
+  );
 }

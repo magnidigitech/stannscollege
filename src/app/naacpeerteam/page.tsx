@@ -1,2 +1,5 @@
-import NaacPeerTeamPage from "../naac-peer-team/page";
-export default NaacPeerTeamPage;
+import { permanentRedirect } from "next/navigation";
+
+export default function NaacPeerTeamAliasRedirect() {
+  permanentRedirect("/naac-peer-team");
+}
