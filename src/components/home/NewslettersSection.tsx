@@ -230,8 +230,14 @@ export default function NewslettersSection({ newsletters }: NewslettersSectionPr
         {filteredNewsletters.length === 0 ? (
           <div className="bg-slate-50/50 border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
             <Newspaper className="h-8 w-8 mx-auto mb-3 text-slate-400" />
-            <p className="font-semibold text-sm text-slate-700">No newsletters found</p>
-            <p className="text-xs text-slate-400 mt-1">Try adjusting your search query or academic year filter.</p>
+            <p className="font-semibold text-sm text-slate-700">
+              {newsletters.length === 0 ? "Will be updated soon" : "No newsletters found"}
+            </p>
+            <p className="text-xs text-slate-400 mt-1">
+              {newsletters.length === 0
+                ? "Monthly newsletters will be published here shortly."
+                : "Try adjusting your search query or academic year filter."}
+            </p>
           </div>
         ) : viewMode === "table" ? (
           /* =======================================================

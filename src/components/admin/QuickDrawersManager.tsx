@@ -145,8 +145,13 @@ function toMonthInputValue(monthName?: string, academicYear?: string): string {
   const parts = (academicYear || "").split(/[-–]/).map((p) => parseInt(p.trim(), 10));
   const startYr = Number.isFinite(parts[0]) ? parts[0] : new Date().getFullYear();
   const endYr = Number.isFinite(parts[1]) ? parts[1] : startYr + 1;
-  const calYr = monthNum >= 6 ? startYr : endYr;
-  return `${calYr}-${String(monthNum).padStart(2, "0")}`;
+  const calYr = monthNum >= 6 ? startYr : endYr;
+  return `${calYr}-${String(monthNum).padStart(2, "0")}`;
+}
+
+function getCurrentMaxMonth(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
 
 export function QuickDrawersManager({
@@ -549,12 +554,16 @@ export function QuickDrawersManager({
 
   // Save (Create or Update)
 
-  const handleSave = async (e: React.FormEvent) => {
-
-    e.preventDefault();
-
-    setIsSaving(true);
-
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (activeTab === "newsletters") {
+      const selectedMonth = toMonthInputValue(formData.month, formData.academicYear || formData.year);
+      if (selectedMonth > getCurrentMaxMonth()) {
+        setErrorMessage("Publication month cannot be in the future.");
+        return;
+      }
+    }
+    setIsSaving(true);
     setErrorMessage(null);
 
 
@@ -1367,35 +1376,43 @@ export function QuickDrawersManager({
 
 
 
-                {activeTab === "newsletters" && (
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 block mb-1">
-                      Publication Month &amp; Year *
-                    </label>
-                    <input
-                      type="month"
-                      required
-                      value={toMonthInputValue(formData.month, formData.academicYear || formData.year)}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        if (!val) return;
-                        const [yrStr, moStr] = val.split("-");
-                        const calYr = parseInt(yrStr, 10);
-                        const moNum = parseInt(moStr, 10);
-                        if (!Number.isFinite(calYr) || !Number.isFinite(moNum) || moNum < 1 || moNum > 12) return;
-                        const monthName = CALENDAR_MONTHS[moNum - 1];
-                        const derivedAcademicYear =
-                          moNum >= 6 ? `${calYr}-${calYr + 1}` : `${calYr - 1}-${calYr}`;
-                        setFormData((prev: any) => ({
-                          ...prev,
-                          month: monthName,
-                          academicYear: derivedAcademicYear,
-                          year: derivedAcademicYear,
-                        }));
-                      }}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:bg-white cursor-pointer"
-                    />
-                  </div>
+                {activeTab === "newsletters" && (
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      Publication Month &amp; Year *
+                    </label>
+                    <input
+                      type="month"
+                      required
+                      max={getCurrentMaxMonth()}
+                      value={toMonthInputValue(formData.month, formData.academicYear || formData.year)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (!val) return;
+                        const maxMonth = getCurrentMaxMonth();
+                        const clampedVal = val > maxMonth ? maxMonth : val;
+                        if (val > maxMonth) {
+                          setErrorMessage("Publication month cannot be in the future.");
+                        } else {
+                          setErrorMessage(null);
+                        }
+                        const [yrStr, moStr] = clampedVal.split("-");
+                        const calYr = parseInt(yrStr, 10);
+                        const moNum = parseInt(moStr, 10);
+                        if (!Number.isFinite(calYr) || !Number.isFinite(moNum) || moNum < 1 || moNum > 12) return;
+                        const monthName = CALENDAR_MONTHS[moNum - 1];
+                        const derivedAcademicYear =
+                          moNum >= 6 ? `${calYr}-${calYr + 1}` : `${calYr - 1}-${calYr}`;
+                        setFormData((prev: any) => ({
+                          ...prev,
+                          month: monthName,
+                          academicYear: derivedAcademicYear,
+                          year: derivedAcademicYear,
+                        }));
+                      }}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:bg-white cursor-pointer"
+                    />
+                  </div>
                 )}
 
 

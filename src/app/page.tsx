@@ -663,10 +663,11 @@ export default function HomePage() {
   // Right Side Drawer / Modal State for Programs, Newsletters, Magazines, Student Handbook, Brochures & Prospectus
   const [activeRightDrawer, setActiveRightDrawer] = useState<"programs" | "newsletters" | "magazines" | "handbook" | "brochures" | "prospectus" | null>(null);
   const [programsTab, setProgramsTab] = useState<"all" | "ug" | "pg">("all");
-  const [studentHandbooks, setStudentHandbooks] = useState<any[]>(fallbackHandbooks);
+  const [studentHandbooks, setStudentHandbooks] = useState<any[]>([]);
   const [academicProgrammes, setAcademicProgrammes] = useState<any[]>([]);
-  const [brochures, setBrochures] = useState<any[]>(fallbackBrochures);
+  const [brochures, setBrochures] = useState<any[]>([]);
   const [prospectusList, setProspectusList] = useState<any[]>([]);
+  const [quickDrawersLoaded, setQuickDrawersLoaded] = useState<boolean>(false);
   const [previewModalFile, setPreviewModalFile] = useState<{ url: string; title: string } | null>(null);
   const [handbookSearch, setHandbookSearch] = useState<string>("");
   const [handbookYearFilter, setHandbookYearFilter] = useState<string>("ALL");
@@ -922,21 +923,24 @@ export default function HomePage() {
           getCollegeProspectus(),
         ]);
 
-        if (magsData && magsData.length > 0) setMagazines(magsData);
-        if (newsData && newsData.length > 0) setNewsletters(newsData);
+        setMagazines(Array.isArray(magsData) ? magsData : []);
+        setNewsletters(Array.isArray(newsData) ? newsData : []);
         if (bannersData && bannersData.length > 0) setHeroSlides(bannersData);
         if (galleryData && galleryData.length > 0) setGalleries(galleryData);
         if (eventsData && eventsData.length > 0) setSanityEvents(eventsData);
         if (noticesData && noticesData.length > 0) setSanityNotices(noticesData);
-        if (handbooksData && handbooksData.length > 0) {
-          const validHandbooks = handbooksData.filter((h: any) => h.year && h.fileUrl);
-          if (validHandbooks.length > 0) setStudentHandbooks(validHandbooks);
-        }
+        setStudentHandbooks(
+          Array.isArray(handbooksData)
+            ? handbooksData.filter((h: any) => h.year && h.fileUrl)
+            : []
+        );
         if (programmesData && programmesData.length > 0) setAcademicProgrammes(programmesData);
-        if (brochuresData && brochuresData.length > 0) setBrochures(brochuresData);
-        if (prospectusData && prospectusData.length > 0) setProspectusList(prospectusData);
+        setBrochures(Array.isArray(brochuresData) ? brochuresData : []);
+        setProspectusList(Array.isArray(prospectusData) ? prospectusData : []);
       } catch (err) {
         console.error("Error loading home page Sanity data:", err);
+      } finally {
+        setQuickDrawersLoaded(true);
       }
     }
     loadData();
@@ -2110,7 +2114,14 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Handbooks Grid */}
+                  {/* Handbooks Grid or Empty State */}
+                  {quickDrawersLoaded && studentHandbooks.length === 0 ? (
+                    <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-slate-500">
+                      <BookMarked className="h-9 w-9 mx-auto mb-3 text-amber-500/70" />
+                      <p className="font-outfit font-bold text-base text-slate-800">Will be updated soon</p>
+                      <p className="text-xs text-slate-400 mt-1">Student handbooks will be uploaded here shortly.</p>
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {studentHandbooks
                       .filter((h: any) => {
@@ -2177,6 +2188,7 @@ export default function HomePage() {
                         </div>
                       ))}
                   </div>
+                  )}
 
                   {/* Policies Callout */}
                   <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-2">
@@ -2226,11 +2238,18 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Brochures Grid */}
+                  {/* Brochures Grid or Empty State */}
+                  {quickDrawersLoaded && brochures.length === 0 ? (
+                    <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-slate-500">
+                      <FileSpreadsheet className="h-9 w-9 mx-auto mb-3 text-purple-500/70" />
+                      <p className="font-outfit font-bold text-base text-slate-800">Will be updated soon</p>
+                      <p className="text-xs text-slate-400 mt-1">Official college brochures and flyers will be published here shortly.</p>
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {brochures.map((b: any) => (
                       <div
-                        key={b.id}
+                        key={b._id || b.id}
                         className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-2xs hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between group"
                       >
                         <div className="flex flex-col gap-4">
@@ -2238,7 +2257,7 @@ export default function HomePage() {
                           {b.isImage ? (
                             <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative">
                               <img
-                                src={b.fileUrl}
+                                src={b.coverUrl || b.fileUrl}
                                 alt={b.title}
                                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                               />
@@ -2246,7 +2265,7 @@ export default function HomePage() {
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    setPreviewModalFile({ url: b.fileUrl, title: b.title });
+                                    setPreviewModalFile({ url: b.fileUrl || b.coverUrl, title: b.title });
                                   }}
                                   className="h-10 w-10 rounded-full bg-white text-[#002147] flex items-center justify-center shadow-md cursor-pointer hover:scale-110 transition-transform"
                                 >
@@ -2298,7 +2317,7 @@ export default function HomePage() {
                           <button
                             type="button"
                             onClick={() => {
-                              setPreviewModalFile({ url: b.fileUrl, title: b.title });
+                              setPreviewModalFile({ url: b.fileUrl || b.coverUrl, title: b.title });
                             }}
                             className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                           >
@@ -2306,7 +2325,7 @@ export default function HomePage() {
                             <span>View Online</span>
                           </button>
                           <a
-                            href={b.fileUrl}
+                            href={b.fileUrl || b.coverUrl}
                             download
                             className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200 transition-colors cursor-pointer"
                           >
@@ -2317,6 +2336,7 @@ export default function HomePage() {
                       </div>
                     ))}
                   </div>
+                  )}
                 </div>
               )}
 
@@ -2341,118 +2361,163 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Prospectus Cards */}
+                  {/* Prospectus Cards or Empty State */}
+                  {quickDrawersLoaded && prospectusList.length === 0 ? (
+                    <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-slate-500">
+                      <Compass className="h-9 w-9 mx-auto mb-3 text-sky-500/70" />
+                      <p className="font-outfit font-bold text-base text-slate-800">Will be updated soon</p>
+                      <p className="text-xs text-slate-400 mt-1">Official college prospectus editions will be uploaded here shortly.</p>
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Primary Featured Current Prospectus */}
-                    <div className="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border-2 border-sky-300/80 shadow-md flex flex-col justify-between group">
-                      <div className="flex flex-col gap-4">
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-black uppercase tracking-wider border border-sky-200">
-                            <Star className="h-3.5 w-3.5 fill-sky-600 text-sky-600" /> Academic Session 2025–2026
-                          </span>
-                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
-                            Current Official Edition
-                          </span>
-                        </div>
+                    {prospectusList.map((pros: any, idx: number) => {
+                      const isFeatured = Boolean(pros.isCurrent) || (idx === 0 && !prospectusList.some((p: any) => p.isCurrent));
+                      const hasFile = Boolean(pros.fileUrl);
+                      const colSpanClass = isFeatured
+                        ? prospectusList.length === 1
+                          ? "lg:col-span-3"
+                          : "lg:col-span-2"
+                        : "";
 
-                        <h3 className="font-outfit text-2xl sm:text-3xl font-black text-[#002147] tracking-tight leading-snug">
-                          St. Ann&apos;s Comprehensive Prospectus (2025–2026)
-                        </h3>
+                      if (isFeatured) {
+                        return (
+                          <div
+                            key={pros._id || idx}
+                            className={`${colSpanClass} bg-white rounded-3xl p-6 sm:p-8 border-2 border-sky-300/80 shadow-md flex flex-col justify-between group`}
+                          >
+                            <div className="flex flex-col gap-4">
+                              <div className="flex items-center justify-between gap-2 flex-wrap">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-black uppercase tracking-wider border border-sky-200">
+                                  <Star className="h-3.5 w-3.5 fill-sky-600 text-sky-600" /> Academic Session {pros.academicYear}
+                                </span>
+                                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                                  {pros.isCurrent ? "Current Official Edition" : "Official Edition"}
+                                </span>
+                              </div>
 
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          Contains complete degree regulations, fee schedules, code of conduct, faculty statistics, library resources, laboratory facilities, scholarship guidelines, extracurricular clubs, and general institutional policies.
-                        </p>
+                              <h3 className="font-outfit text-2xl sm:text-3xl font-black text-[#002147] tracking-tight leading-snug">
+                                {pros.title}
+                              </h3>
 
-                        {/* Highlights List */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                          {[
-                            "Complete UG & PG Syllabi Outlines",
-                            "Hostel & Campus Transport Amenities",
-                            "Code of Conduct & Discipline Norms",
-                            "Scholarships & Fee Concession Criteria",
-                            "Faculty Directory & Research Labs",
-                            "Placement Cell & Career Pipeline",
-                          ].map((hl, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                              <CheckCircle className="h-4 w-4 text-sky-600 shrink-0" />
-                              <span>{hl}</span>
+                              {pros.description && (
+                                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                  {pros.description}
+                                </p>
+                              )}
+
+                              {Array.isArray(pros.highlights) && pros.highlights.length > 0 && (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                                  {pros.highlights.map((hl: string, i: number) => (
+                                    <div key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                                      <CheckCircle className="h-4 w-4 text-sky-600 shrink-0" />
+                                      <span>{hl}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-                          ))}
+
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-6 mt-6 border-t border-slate-100">
+                              {hasFile ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setPreviewModalFile({
+                                        url: pros.fileUrl,
+                                        title: pros.title || "College Prospectus",
+                                      });
+                                    }}
+                                    className="flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition-all shadow-md cursor-pointer"
+                                  >
+                                    <Eye className="h-4 w-4" />
+                                    <span>View Prospectus Online</span>
+                                  </button>
+                                  <a
+                                    href={pros.fileUrl}
+                                    download
+                                    className="flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold border border-slate-200 transition-colors cursor-pointer"
+                                  >
+                                    <Download className="h-4 w-4" />
+                                    <span>Download PDF</span>
+                                  </a>
+                                </>
+                              ) : (
+                                <span className="text-xs font-semibold text-slate-500 italic">
+                                  Document will be updated soon.
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div
+                          key={pros._id || idx}
+                          className="bg-white rounded-3xl p-6 border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+                        >
+                          <div className="flex flex-col gap-3.5">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider w-fit">
+                              Archive Edition • {pros.academicYear}
+                            </span>
+
+                            <h4 className="font-outfit text-xl font-bold text-slate-900 leading-snug">
+                              {pros.title}
+                            </h4>
+
+                            {pros.description && (
+                              <p className="text-xs text-slate-500 leading-relaxed">
+                                {pros.description}
+                              </p>
+                            )}
+
+                            {Array.isArray(pros.highlights) && pros.highlights.length > 0 && (
+                              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 flex flex-col gap-1.5">
+                                <span className="font-bold text-[#002147]">Includes:</span>
+                                {pros.highlights.map((hl: string, i: number) => (
+                                  <span key={i} className="text-[11px] text-slate-500">• {hl}</span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex flex-col gap-2 pt-4 mt-4 border-t border-slate-100">
+                            {hasFile ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPreviewModalFile({
+                                      url: pros.fileUrl,
+                                      title: pros.title || "College Prospectus Archive",
+                                    });
+                                  }}
+                                  className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                >
+                                  <Eye className="h-3.5 w-3.5" />
+                                  <span>View Archive Online</span>
+                                </button>
+                                <a
+                                  href={pros.fileUrl}
+                                  download
+                                  className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
+                                >
+                                  <Download className="h-3.5 w-3.5" />
+                                  <span>Download Archive</span>
+                                </a>
+                              </>
+                            ) : (
+                              <span className="text-xs font-semibold text-slate-500 italic">
+                                Document will be updated soon.
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-6 mt-6 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPreviewModalFile({
-                              url: "/documents/admissions/Prospectus 2025-26.pdf",
-                              title: "St. Ann's Comprehensive Prospectus 2025-26",
-                            });
-                          }}
-                          className="flex-1 flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition-all shadow-md cursor-pointer"
-                        >
-                          <Eye className="h-4 w-4" />
-                          <span>View Prospectus Online</span>
-                        </button>
-                        <a
-                          href="/documents/admissions/Prospectus 2025-26.pdf"
-                          download
-                          className="flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold border border-slate-200 transition-colors cursor-pointer"
-                        >
-                          <Download className="h-4 w-4" />
-                          <span>Download PDF</span>
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Archive Prospectus Card */}
-                    <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-                      <div className="flex flex-col gap-3.5">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider w-fit">
-                          Archive Edition
-                        </span>
-
-                        <h4 className="font-outfit text-xl font-bold text-slate-900 leading-snug">
-                          Institutional Prospectus (A.Y. 2024–2025)
-                        </h4>
-
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                          Archived institutional charter, syllabus framework, and governance documentation for compliance reference.
-                        </p>
-
-                        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 flex flex-col gap-1.5">
-                          <span className="font-bold text-[#002147]">Includes:</span>
-                          <span className="text-[11px] text-slate-500">• Previous academic session benchmarks</span>
-                          <span className="text-[11px] text-slate-500">• Statutory criteria &amp; course outlines</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col gap-2 pt-4 mt-4 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPreviewModalFile({
-                              url: "/documents/admissions/Prospectus 2025-26.pdf",
-                              title: "St. Ann's Prospectus Archive (2024-25)",
-                            });
-                          }}
-                          className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          <span>View Archive Online</span>
-                        </button>
-                        <a
-                          href="/documents/admissions/Prospectus 2025-26.pdf"
-                          download
-                          className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                          <span>Download Archive</span>
-                        </a>
-                      </div>
-                    </div>
+                      );
+                    })}
                   </div>
+                  )}
                 </div>
               )}
             </div>

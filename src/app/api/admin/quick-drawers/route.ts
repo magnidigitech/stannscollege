@@ -193,21 +193,19 @@ export async function GET(req: NextRequest) {
       success: true,
       newsletters: Array.isArray(newsletters) ? newsletters : [],
       magazines: Array.isArray(magazines) ? magazines : [],
-      handbooks: Array.isArray(handbooks) && handbooks.length > 0 ? handbooks : defaultFallbackHandbooks,
-      brochures: Array.isArray(brochures) && brochures.length > 0 ? brochures : defaultFallbackBrochures,
-      prospectus: Array.isArray(prospectus) && prospectus.length > 0 ? prospectus : defaultFallbackProspectus,
+      handbooks: Array.isArray(handbooks) ? handbooks : [],
+      brochures: Array.isArray(brochures) ? brochures : [],
+      prospectus: Array.isArray(prospectus) ? prospectus : [],
     });
   } catch (err: any) {
     console.error("Error fetching quick drawers data from Sanity:", err);
-    return NextResponse.json({
-      success: true,
-      newsletters: [],
-      magazines: [],
-      handbooks: defaultFallbackHandbooks,
-      brochures: defaultFallbackBrochures,
-      prospectus: defaultFallbackProspectus,
-      warning: "Loaded default data (Sanity connection pending or empty).",
-    });
+    return NextResponse.json(
+      {
+        success: false,
+        error: err?.message || "Failed to fetch quick drawers data from Sanity.",
+      },
+      { status: 500 }
+    );
   }
 }
 

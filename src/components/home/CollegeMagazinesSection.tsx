@@ -165,8 +165,14 @@ export default function CollegeMagazinesSection({ magazines }: CollegeMagazinesS
         {filteredMagazines.length === 0 ? (
           <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-500">
             <BookOpen className="h-8 w-8 mx-auto mb-3 text-slate-400" />
-            <p className="font-semibold text-sm text-slate-700">No magazines found</p>
-            <p className="text-xs text-slate-400 mt-1">Try adjusting your search query or academic year filter.</p>
+            <p className="font-semibold text-sm text-slate-700">
+              {magazines.length === 0 ? "Will be updated soon" : "No magazines found"}
+            </p>
+            <p className="text-xs text-slate-400 mt-1">
+              {magazines.length === 0
+                ? "College annual magazines will be published here shortly."
+                : "Try adjusting your search query or academic year filter."}
+            </p>
           </div>
         ) : viewMode === "table" ? (
           /* =======================================================
