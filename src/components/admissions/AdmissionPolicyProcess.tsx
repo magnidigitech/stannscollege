@@ -338,7 +338,7 @@ export function AdmissionPolicyProcess() {
         <div className="flex flex-col sm:flex-row gap-4 pt-2 border-t border-[#002147]/10 w-full md:w-fit">
           <button 
             onClick={() => {
-              setPreviewUrl("/documents/admissions/UG Application Form.pdf");
+              setPreviewUrl("https://cdn.sanity.io/files/fhjwqub5/production/d146c33059407b796454b2ef1b99fba76d8004f5.pdf");
               setPreviewTitle("UG Application Inquiry Form");
             }}
             className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border border-slate-200 hover:border-indigo-300 text-[#002147] font-black rounded-[1.25rem] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-[15px] md:text-base shrink-0 cursor-pointer"
@@ -347,7 +347,7 @@ export function AdmissionPolicyProcess() {
           </button>
           <button 
             onClick={() => {
-              setPreviewUrl("/documents/admissions/PG Application Form.pdf");
+              setPreviewUrl("https://cdn.sanity.io/files/fhjwqub5/production/84302bce8d2710ed28055f753ad1018d19bd8bba.pdf");
               setPreviewTitle("PG Application Inquiry Form");
             }}
             className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#002147] hover:bg-[#0a3c74] text-white font-black rounded-[1.25rem] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-[15px] md:text-base shrink-0 cursor-pointer"

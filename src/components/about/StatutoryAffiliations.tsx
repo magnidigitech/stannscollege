@@ -47,31 +47,31 @@ export function StatutoryAffiliations({
 
   // Fallback documents for ANU Affiliations
   const defaultAnuDocs: DocumentItem[] = [
-    { title: "ANU UG Affiliation Order 2025–2026", academicYear: "2025–2026", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2025-2026.pdf" },
-    { title: "ANU PG Affiliation Order 2025–2026", academicYear: "2025–2026", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2025-2026.pdf" },
-    { title: "ANU UG Affiliation Order 2024–2025", academicYear: "2024–2025", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2024-2025.pdf" },
-    { title: "ANU PG Affiliation Order 2024–2025", academicYear: "2024–2025", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2024-2025.pdf" },
-    { title: "ANU UG Affiliation Order 2023–2024", academicYear: "2023–2024", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2023-2024.pdf" },
-    { title: "ANU PG Affiliation Order 2023–2024", academicYear: "2023–2024", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2023-2024.pdf" },
+    { title: "ANU UG Affiliation Order 2025–2026", academicYear: "2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6e999b4d857b50c00958241db1db5909075246cc.pdf" },
+    { title: "ANU PG Affiliation Order 2025–2026", academicYear: "2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c237b2af227bad4e482d53a0b6b0870fddb7856c.pdf" },
+    { title: "ANU UG Affiliation Order 2024–2025", academicYear: "2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/10eba9e294235eef1d3a3674065fa1ffa85e4ba3.pdf" },
+    { title: "ANU PG Affiliation Order 2024–2025", academicYear: "2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/98ddb2d8dd70ce346d0cb9b6418bfb0403a6067d.pdf" },
+    { title: "ANU UG Affiliation Order 2023–2024", academicYear: "2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/beb32374b60f160208a9887282015897b4823c1a.pdf" },
+    { title: "ANU PG Affiliation Order 2023–2024", academicYear: "2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/436573b12e67418bfdb0986d3786047d139680f9.pdf" },
   ];
 
   // Fallback documents for AICTE Approvals
   const defaultAicteDocs: DocumentItem[] = [
-    { title: "AICTE Approval Order 2026–2027", academicYear: "2026–2027", fileUrl: "/documents/aicte/AICTE_Approval_2026-2027.pdf" },
-    { title: "AICTE Approval Order 2025–2026", academicYear: "2025–2026", fileUrl: "/documents/aicte/AICTE_Approval_2025-2026.pdf" },
-    { title: "AICTE Approval Order 2024–2025", academicYear: "2024–2025", fileUrl: "/documents/aicte/AICTE_Approval_2024-2025.pdf" },
-    { title: "AICTE Approval Order 2023–2024", academicYear: "2023–2024", fileUrl: "/documents/aicte/AICTE_Approval_2023-2024.pdf" },
-    { title: "AICTE Approval Order 2022–2023", academicYear: "2022–2023", fileUrl: "/documents/aicte/AICTE_Approval_2022-2023.pdf" },
-    { title: "AICTE Approval Order 2021–2022", academicYear: "2021–2022", fileUrl: "/documents/aicte/AICTE_Approval_2021-2022.pdf" },
+    { title: "AICTE Approval Order 2026–2027", academicYear: "2026–2027", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6a837eb58fec75095d094e419f2972c5d65b82e6.pdf" },
+    { title: "AICTE Approval Order 2025–2026", academicYear: "2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c8a5a13fddb915b6105d6f9277278a7b24bc378c.pdf" },
+    { title: "AICTE Approval Order 2024–2025", academicYear: "2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/3ef63f0a640b0796f0c9facd361669975ee8d918.pdf" },
+    { title: "AICTE Approval Order 2023–2024", academicYear: "2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/eaa2c99e042312b89b54185a7013519da97bb923.pdf" },
+    { title: "AICTE Approval Order 2022–2023", academicYear: "2022–2023", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/5461885c231644784264263c678e1b13f116cc39.pdf" },
+    { title: "AICTE Approval Order 2021–2022", academicYear: "2021–2022", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/581b7b1e6cc5545d931e21e752a85236081b2f46.pdf" },
   ];
 
   // Fallback documents for NAAC
   const defaultNaacDocs: ImageCertificateItem[] = [
-    { title: "NAAC Accreditation Certificate", category: "NAAC Accreditation", imageUrl: "/documents/naac/NAAC Certificate.jpg" },
-    { title: "Accreditation Score Card (CGPA 3.09)", category: "NAAC Evaluation", imageUrl: "/documents/naac/NAAC Score Card.jpg" },
-    { title: "Letter of Communication", category: "Official Communication", imageUrl: "/documents/naac/NAAC Letter of Communication.jpg" },
-    { title: "APSCHE Appreciation Letter – Page 1", category: "State Council Recognition", imageUrl: "/documents/naac/Appreciation Letter from APSCHE (Page 1).jpg" },
-    { title: "APSCHE Appreciation Letter – Page 2", category: "State Council Recognition", imageUrl: "/documents/naac/Appreciation Letter from APSCHE (Page 2).jpg" },
+    { title: "NAAC Accreditation Certificate", category: "NAAC Accreditation", imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/a97f8d3a186beebff956432d3400f17b21e4cedd-996x1320.jpg" },
+    { title: "Accreditation Score Card (CGPA 3.09)", category: "NAAC Evaluation", imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/60971b98c4a187a7f8d2883511e0200d235ea11e-985x1320.jpg" },
+    { title: "Letter of Communication", category: "Official Communication", imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/1b026e39788fc72ae01cc6f5cc9e851c0a70a0e3-917x1320.jpg" },
+    { title: "APSCHE Appreciation Letter – Page 1", category: "State Council Recognition", imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/708b0d8aae2de7c993607fa4a489ff9837357754-986x1600.jpg" },
+    { title: "APSCHE Appreciation Letter – Page 2", category: "State Council Recognition", imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/dbb825ceb652dd38e60bd569cc0fee6390f45571-875x1320.jpg" },
   ];
 
   const anuList = anuAffiliations && anuAffiliations.length > 0 ? anuAffiliations : defaultAnuDocs;
@@ -405,13 +405,13 @@ export function StatutoryAffiliations({
             </div>
             <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
               <button
-                onClick={() => setSelectedPdf({ url: "/documents/ugc/UGC_2f_Recognition_Order.pdf", title: "UGC Section 2(f) Recognition Order" })}
+                onClick={() => setSelectedPdf({ url: "https://cdn.sanity.io/files/fhjwqub5/production/9d7fd25464dcf4ab16e04b4f547101b3a930c61b.pdf", title: "UGC Section 2(f) Recognition Order" })}
                 className="inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Eye className="h-4 w-4" /> View Order
               </button>
               <a
-                href="/documents/ugc/UGC_2f_Recognition_Order.pdf"
+                href="https://cdn.sanity.io/files/fhjwqub5/production/9d7fd25464dcf4ab16e04b4f547101b3a930c61b.pdf"
                 download
                 className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition-all cursor-pointer"
               >

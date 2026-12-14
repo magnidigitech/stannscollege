@@ -42,21 +42,21 @@ const resolveResearchDocUrl = (type: string, yr?: string, currentUrl?: string, i
   }
   if (isLiveSanity) return "";
   const y = (yr || "").trim();
-  if (type === "ipr-policy") return "/documents/research/Intellectual_Property_Rights_IPR_Policy.pdf";
-  if (type === "ed-policy") return "/documents/research/Entrepreneurship_Policy.pdf";
-  if (type === "iic-policy") return "/documents/research/Institution_Innovation_Cell_Policy.pdf";
+  if (type === "ipr-policy") return "https://cdn.sanity.io/files/fhjwqub5/production/ef26b9aaf3e89626f67c92077031caf481d96a01.pdf";
+  if (type === "ed-policy") return "https://cdn.sanity.io/files/fhjwqub5/production/87d7c5700286752a39e619a01534f9f3ecbcec75.pdf";
+  if (type === "iic-policy") return "https://cdn.sanity.io/files/fhjwqub5/production/d8b5667068ced17b581ab10c1886d5b848473884.pdf";
   
   if (type === "ipr-report") {
-    if (y.includes("2025") || y.includes("2026")) return "/documents/research/IPR_Cell_Activity_Report_2025-2026.pdf";
-    if (y.includes("2024")) return "/documents/research/IPR_Cell_Activity_Report_2024-2025.pdf";
+    if (y.includes("2025") || y.includes("2026")) return "https://cdn.sanity.io/files/fhjwqub5/production/958a3e9dfafd9406e053ed11007e9954ee345bc3.pdf";
+    if (y.includes("2024")) return "https://cdn.sanity.io/files/fhjwqub5/production/2c2491108f3df48141092cbd9b3b62d6b61ea879.pdf";
   }
   if (type === "ed-report") {
-    if (y.includes("2025") || y.includes("2026")) return "/documents/research/ED_Cell_Activity_Report_2025-2026.pdf";
-    if (y.includes("2024")) return "/documents/research/ED_Cell_Activity_Report_2024-2025.pdf";
+    if (y.includes("2025") || y.includes("2026")) return "https://cdn.sanity.io/files/fhjwqub5/production/7f4aa6249d97b9c107908f56a8e3db9401932264.pdf";
+    if (y.includes("2024")) return "https://cdn.sanity.io/files/fhjwqub5/production/9cf1bf7522e068492b8f48628fe5de178af1cb3e.pdf";
   }
   if (type === "iic-report") {
-    if (y.includes("2025") || y.includes("2026")) return "/documents/research/IIC_Activity_Report_2025-2026.pdf";
-    if (y.includes("2024")) return "/documents/research/IIC_Activity_Report_2024-2025.pdf";
+    if (y.includes("2025") || y.includes("2026")) return "https://cdn.sanity.io/files/fhjwqub5/production/82604c42b9cabc945bff027851dd76037c83b92d.pdf";
+    if (y.includes("2024")) return "https://cdn.sanity.io/files/fhjwqub5/production/c02a19505e8db933ceba4c0f4eb5a69513dbd0ca.pdf";
   }
   return "";
 };
@@ -298,7 +298,7 @@ export default function ResearchInnovationPage({
                   {(() => {
                     const policyUrl = isLiveSanity
                       ? data?.researchPolicy?.policyFileUrl
-                      : data?.researchPolicy?.policyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf";
+                      : data?.researchPolicy?.policyFileUrl || "https://cdn.sanity.io/files/fhjwqub5/production/47ef9d4fc0ae676a22d5b62cdb6391e060031a55.pdf";
                     return isValidDocUrl(policyUrl) ? (
                       <button
                         type="button"
@@ -395,7 +395,7 @@ export default function ResearchInnovationPage({
                   {(() => {
                     const rdcPolicyUrl = isLiveSanity
                       ? data?.rdc?.rdcPolicyFileUrl
-                      : data?.rdc?.rdcPolicyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf";
+                      : data?.rdc?.rdcPolicyFileUrl || "https://cdn.sanity.io/files/fhjwqub5/production/47ef9d4fc0ae676a22d5b62cdb6391e060031a55.pdf";
                     return isValidDocUrl(rdcPolicyUrl) ? (
                       <button
                         type="button"

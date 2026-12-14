@@ -61,53 +61,53 @@ export const annualReportsList: AnnualReportDoc[] = [
   {
     year: "2025–2026",
     title: "Annual Activity Report 2025–2026",
-    fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7fec694cb5765dc8fb1fb3e0e3ccf1a51474959e.pdf",
     isAvailable: true
   },
   {
     year: "2024–2025",
     title: "Annual Activity Report 2024–2025",
-    fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f1186357efa73af586292267d45ba845273daeaa.pdf",
     isAvailable: true
   },
   {
     year: "2023–2024",
     title: "Annual Activity Report 2023–2024",
-    fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f1186357efa73af586292267d45ba845273daeaa.pdf",
     isAvailable: true
   },
   {
     year: "2022–2023",
     title: "Annual Activity Report 2022–2023",
-    fileUrl: "/documents/placements/Placement Cell Annual Report 2022-2023.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/61ca2567e50ea8236b89be79511d1f12cf7f3318.pdf",
     isAvailable: true
   }
 ];
 
 export const placementAboutDoc = {
   title: "About the Training & Placement Cell Overview",
-  fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+  fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
 };
 
 export const companyWiseStatsImages: Record<string, { title: string; imageUrl: string }> = {
   "2025-2026": {
     title: "Company-wise Placed Students 2025–2026",
-    imageUrl: "/documents/placements/Students palced company wise data 2025-2026.png"
+    imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/4080fef1bcf6df14fa64cbc04b310f4bf29a6126-1743x902.png"
   },
   "2024-2025": {
     title: "Placement Statistics Summary 2024–2025",
-    imageUrl: "/documents/placements/2024-2025 Placement statisitcs.png"
+    imageUrl: "https://cdn.sanity.io/images/fhjwqub5/production/b9fac3a09dadb7ecc05024514990b6a59c8dfe25-1791x878.png"
   }
 };
 
 export const programmeWiseStatsPdfs: Record<string, { title: string; fileUrl: string }> = {
   "2025-2026": {
     title: "Programme-wise Placement Statistics 2025–2026",
-    fileUrl: "/documents/placements/Programmewsie palcement statitics 2025-2026.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/69f1f51fec5bf078d99e4f55e54ae260f7f88f13.pdf"
   },
   "2024-2025": {
     title: "Programme-wise Placement Statistics 2024–2025",
-    fileUrl: "/documents/placements/Programme Wise Placement statisicts 2024-2025.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6e3fcda2c9257a482c9f551b9b37d3a442ce79d7.pdf"
   }
 };
 
@@ -520,7 +520,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Institutional Placement Cell",
     date: "Dec 2025",
     year: "2025-2026",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   },
   {
     id: 2,
@@ -529,7 +529,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Computer Science & IT",
     date: "Nov 2025",
     year: "2025-2026",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   },
   {
     id: 3,
@@ -538,7 +538,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Career Development Cell",
     date: "Oct 2025",
     year: "2025-2026",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   },
   {
     id: 4,
@@ -547,7 +547,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Life Sciences / Zoology",
     date: "Sep 2025",
     year: "2025-2026",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   },
   {
     id: 5,
@@ -556,7 +556,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Chemistry & Commerce",
     date: "Aug 2024",
     year: "2024-2025",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   },
   {
     id: 6,
@@ -565,7 +565,7 @@ export const mouActivitiesList: MoUActivityItem[] = [
     dept: "Botany",
     date: "Jul 2024",
     year: "2024-2025",
-    fileUrl: "/documents/DefaultFile_1.pdf"
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
   }
 ];
 

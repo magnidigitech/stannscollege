@@ -49,14 +49,14 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Academic & Curriculum Policies",
     icon: BookOpen,
     policies: [
-      { sNo: 1, name: "Curriculum Implementation and Delivery Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, name: "Teaching–Learning and Pedagogy Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "Academic Planning and Academic Calendar Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Examination and Continuous Assessment Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 5, name: "Outcome-Based Education (OBE) Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 6, name: "Feedback and Stakeholder Participation Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 7, name: "Internship, Experiential Learning and Skill Development Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 8, name: "Value-Added and Certificate Courses Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Curriculum Implementation and Delivery Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 2, name: "Teaching–Learning and Pedagogy Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "Academic Planning and Academic Calendar Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Examination and Continuous Assessment Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 5, name: "Outcome-Based Education (OBE) Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 6, name: "Feedback and Stakeholder Participation Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 7, name: "Internship, Experiential Learning and Skill Development Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 8, name: "Value-Added and Certificate Courses Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -69,49 +69,49 @@ const POLICY_SECTIONS: PolicySection[] = [
         letter: "A",
         title: "Statutory and Regulatory Policies",
         policies: [
-          { sNo: 1, name: "Anti-Ragging Policy", pdfUrl: "/documents/student-support/1.Anti Ragging Policy.pdf", isRealDoc: true },
-          { sNo: 2, name: "Internal Complaints Committee (ICC) / Prevention of Sexual Harassment (POSH) Policy", pdfUrl: "/documents/student-support/2.Internal Complaints Committee (ICC) & POSH Policy.pdf", isRealDoc: true },
-          { sNo: 3, name: "Student Grievance Redressal Policy", pdfUrl: "/documents/student-support/3.Greaivance Reddrassal Policy.pdf", isRealDoc: true },
-          { sNo: 4, name: "Code of Conduct and Discipline Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 5, name: "Zero Tolerance Policy Against Ragging, Harassment and Discrimination", pdfUrl: "/documents/DefaultFile_1.pdf" }
+          { sNo: 1, name: "Anti-Ragging Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d53d950b0334d0dabf18d5ff4ad97fe5ca15d90f.pdf", isRealDoc: true },
+          { sNo: 2, name: "Internal Complaints Committee (ICC) / Prevention of Sexual Harassment (POSH) Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7a47272f76de971e173b898b2bc6aa46563a6b9a.pdf", isRealDoc: true },
+          { sNo: 3, name: "Student Grievance Redressal Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7f6c23407b614511ae9d28e26145ee997bead2a2.pdf", isRealDoc: true },
+          { sNo: 4, name: "Code of Conduct and Discipline Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 5, name: "Zero Tolerance Policy Against Ragging, Harassment and Discrimination", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
         ]
       },
       {
         letter: "B",
         title: "Student Welfare & Inclusiveness Policies",
         policies: [
-          { sNo: 6, name: "Equal Opportunity, SC/ST, Minority and Inclusive Education Policy", pdfUrl: "/documents/student-support/6.EOC SC ST Minority Policy.pdf", isRealDoc: true },
-          { sNo: 7, name: "Women Empowerment and Gender Sensitization Policy", pdfUrl: "/documents/student-support/Woment Empowerment Cell Policy 2026.pdf", isRealDoc: true },
-          { sNo: 8, name: "Divyangjan Support Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 9, name: "Student Welfare, Counseling and Wellness Policy", pdfUrl: "/documents/student-support/9.Student Welfare,Counselling & Welness Polciy.pdf", isRealDoc: true }
+          { sNo: 6, name: "Equal Opportunity, SC/ST, Minority and Inclusive Education Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/103ca64f703c20da86c257706dda83695ad287c3.pdf", isRealDoc: true },
+          { sNo: 7, name: "Women Empowerment and Gender Sensitization Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/074633439b0b2e28769ae80086cd85a02ed79882.pdf", isRealDoc: true },
+          { sNo: 8, name: "Divyangjan Support Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 9, name: "Student Welfare, Counseling and Wellness Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ffbd910d7464f067a2826071dce1cbcdf160efce.pdf", isRealDoc: true }
         ]
       },
       {
         letter: "C",
         title: "Academic Support & Mentoring Policies",
         policies: [
-          { sNo: 10, name: "Mentoring and Student Induction Policy", pdfUrl: "/documents/student-support/Mentor & Mentee Committee Guidelines.pdf", isRealDoc: true },
-          { sNo: 11, name: "Scholarships, Freeships and Financial Assistance Policy", pdfUrl: "/documents/student-support/Scholarships,Freeships & Financial Assistance Polciy.pdf", isRealDoc: true },
-          { sNo: 12, name: "Slow and Advanced Learners Support Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+          { sNo: 10, name: "Mentoring and Student Induction Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a2971b01f2633424a76d6f6af03aee6349c2785e.pdf", isRealDoc: true },
+          { sNo: 11, name: "Scholarships, Freeships and Financial Assistance Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/43a42d25acdaf023176d69e072f48ce5e5132ac5.pdf", isRealDoc: true },
+          { sNo: 12, name: "Slow and Advanced Learners Support Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
         ]
       },
       {
         letter: "D",
         title: "Career Development & Student Progression Policies",
         policies: [
-          { sNo: 13, name: "Career Guidance, Training and Placement Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 14, name: "Alumni Engagement and Student Progression Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 15, name: "Student Leadership and Participation Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+          { sNo: 13, name: "Career Guidance, Training and Placement Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 14, name: "Alumni Engagement and Student Progression Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 15, name: "Student Leadership and Participation Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
         ]
       },
       {
         letter: "E",
         title: "Safety, Ethics & Health Policies",
         policies: [
-          { sNo: 16, name: "Campus Safety and Security Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 17, name: "Health, Hygiene and Wellness Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 18, name: "Cyber Safety and Digital Ethics Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-          { sNo: 19, name: "Tobacco-Free and Substance Abuse Prevention Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+          { sNo: 16, name: "Campus Safety and Security Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 17, name: "Health, Hygiene and Wellness Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 18, name: "Cyber Safety and Digital Ethics Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+          { sNo: 19, name: "Tobacco-Free and Substance Abuse Prevention Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
         ]
       }
     ]
@@ -122,13 +122,13 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Research, Innovation & Extension Policies",
     icon: Sparkles,
     policies: [
-      { sNo: 1, name: "Research Promotion and Development Policy", pdfUrl: "/documents/research/1.Rsearch Promotion & Development Policy.pdf", isRealDoc: true },
-      { sNo: 2, name: "Innovation and Incubation Policy", pdfUrl: "/documents/research/Institution_Innovation_Cell_Policy.pdf", isRealDoc: true },
-      { sNo: 3, name: "Entrepreneurship Development Policy", pdfUrl: "/documents/research/Entrepreneurship_Policy.pdf", isRealDoc: true },
-      { sNo: 4, name: "Intellectual Property Rights (IPR) Policy", pdfUrl: "/documents/research/Intellectual_Property_Rights_IPR_Policy.pdf", isRealDoc: true },
-      { sNo: 5, name: "Consultancy, Collaboration and MoU Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 6, name: "Extension Activities and Community Engagement Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 7, name: "NSS and Institutional Social Responsibility Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Research Promotion and Development Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/47ef9d4fc0ae676a22d5b62cdb6391e060031a55.pdf", isRealDoc: true },
+      { sNo: 2, name: "Innovation and Incubation Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d8b5667068ced17b581ab10c1886d5b848473884.pdf", isRealDoc: true },
+      { sNo: 3, name: "Entrepreneurship Development Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/87d7c5700286752a39e619a01534f9f3ecbcec75.pdf", isRealDoc: true },
+      { sNo: 4, name: "Intellectual Property Rights (IPR) Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ef26b9aaf3e89626f67c92077031caf481d96a01.pdf", isRealDoc: true },
+      { sNo: 5, name: "Consultancy, Collaboration and MoU Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 6, name: "Extension Activities and Community Engagement Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 7, name: "NSS and Institutional Social Responsibility Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -137,13 +137,13 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Governance & Institutional Management Policies",
     icon: Compass,
     policies: [
-      { sNo: 1, name: "Institutional Governance and Leadership Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, name: "Decentralization and Participative Management Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "E-Governance and Digital Administration Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Internal Quality Assurance Cell (IQAC) Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 5, name: "Strategic Perspective and Development Plan Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 6, name: "Code of Professional Ethics and Conduct Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 7, name: "Disaster Management Plan", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Institutional Governance and Leadership Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 2, name: "Decentralization and Participative Management Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "E-Governance and Digital Administration Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Internal Quality Assurance Cell (IQAC) Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 5, name: "Strategic Perspective and Development Plan Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 6, name: "Code of Professional Ethics and Conduct Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 7, name: "Disaster Management Plan", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -152,11 +152,11 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Human Resource Management Policies",
     icon: Briefcase,
     policies: [
-      { sNo: 1, name: "Recruitment, Selection and Promotion Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, name: "Faculty Development and Training Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "Faculty Performance Appraisal Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Leave, Service Rules and Welfare Policy", pdfUrl: "/documents/faculty/Human_Resource_Policy.pdf", isRealDoc: true },
-      { sNo: 5, name: "Staff Grievance Redressal Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Recruitment, Selection and Promotion Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 2, name: "Faculty Development and Training Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "Faculty Performance Appraisal Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Leave, Service Rules and Welfare Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ec73b053cf7dc64b1d13889e24910302edcc4f56.pdf", isRealDoc: true },
+      { sNo: 5, name: "Staff Grievance Redressal Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -165,9 +165,9 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Financial Management Policies",
     icon: DollarSign,
     policies: [
-      { sNo: 1, name: "Financial Management Policy", pdfUrl: "/documents/policies/Financial_Management_Policy.pdf", isRealDoc: true },
-      { sNo: 2, name: "SOP (Standard Operating Procedure)", pdfUrl: "/documents/policies/Purchase_Procurement_Policy_SOP.pdf", isRealDoc: true },
-      { sNo: 3, name: "Purchase Policy", pdfUrl: "/documents/policies/Purchase_Procurement_Policy_SOP.pdf", isRealDoc: true }
+      { sNo: 1, name: "Financial Management Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/149f35ab80231b2f08ef919ad991438c907e577d.pdf", isRealDoc: true },
+      { sNo: 2, name: "SOP (Standard Operating Procedure)", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/eb4cf8c957e99848d8acc6b3b71b5ce7da02882b.pdf", isRealDoc: true },
+      { sNo: 3, name: "Purchase Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/eb4cf8c957e99848d8acc6b3b71b5ce7da02882b.pdf", isRealDoc: true }
     ]
   },
   {
@@ -176,10 +176,10 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Infrastructure & Learning Resources Policies",
     icon: Building2,
     policies: [
-      { sNo: 1, name: "Infrastructure Development and Augmentation Policy", pdfUrl: "/documents/policies/Infrastructure_Development_Augmentation_Policy.pdf", isRealDoc: true },
-      { sNo: 2, name: "IT Infrastructure and Digital Learning Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "Library and Knowledge Resource Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Maintenance of Physical and Academic Facilities Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Infrastructure Development and Augmentation Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/80680e852557e6bc07a6deeee16c4bddd6b5449a.pdf", isRealDoc: true },
+      { sNo: 2, name: "IT Infrastructure and Digital Learning Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "Library and Knowledge Resource Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Maintenance of Physical and Academic Facilities Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -188,11 +188,11 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Environment & Sustainability Policies",
     icon: Leaf,
     policies: [
-      { sNo: 1, name: "Green Campus and Environmental Sustainability Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, name: "Waste Management Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "Energy Conservation and Renewable Energy Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Water Conservation and Management Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 5, name: "Environmental Audit & Sustainability Monitoring Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Green Campus and Environmental Sustainability Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 2, name: "Waste Management Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "Energy Conservation and Renewable Energy Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Water Conservation and Management Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 5, name: "Environmental Audit & Sustainability Monitoring Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
   {
@@ -201,10 +201,10 @@ const POLICY_SECTIONS: PolicySection[] = [
     title: "Quality Assurance & Accreditation Policies",
     icon: Award,
     policies: [
-      { sNo: 1, name: "Continuous Quality Improvement Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, name: "Documentation, Data Management and AQAR Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, name: "Academic and Administrative Audit (AAA) Policy", pdfUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, name: "Best Practices and Institutional Distinctiveness Policy", pdfUrl: "/documents/DefaultFile_1.pdf" }
+      { sNo: 1, name: "Continuous Quality Improvement Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 2, name: "Documentation, Data Management and AQAR Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 3, name: "Academic and Administrative Audit (AAA) Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { sNo: 4, name: "Best Practices and Institutional Distinctiveness Policy", pdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   }
 ];

@@ -42,7 +42,7 @@ import { SubtextBox } from "@/components/ui/Heading1Notch";
 import { openPdfViewer, getCleanPdfUrl } from "@/lib/pdf-viewer";
 import { STUDENT_SUPPORT_DATA } from "@/components/student-support/staticData";
 
-const DEFAULT_PDF = "/documents/DefaultFile_1.pdf";
+const DEFAULT_PDF = "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf";
 
 const STUDENT_SUPPORT_SIDEBAR_CATEGORIES: SidebarCategory[] = [
   {
@@ -648,8 +648,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("anti-ragging");
                       const coreDocs = [
-                        { title: "Anti-Ragging Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/1.Anti Ragging COmmittee.pdf" },
-                        { title: "Anti-Ragging Policy & Framework", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/1.Anti Ragging Policy.pdf" },
+                        { title: "Anti-Ragging Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/5745005eeed3964d2a26d56140a8e28e887074e2.pdf" },
+                        { title: "Anti-Ragging Policy & Framework", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/d53d950b0334d0dabf18d5ff4ad97fe5ca15d90f.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -702,8 +702,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("grievance-redressal");
                       const coreDocs = [
-                        { title: "Grievance Redressal Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/3.Grievance Reddressal Committee.pdf" },
-                        { title: "Grievance Redressal Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/3.Greaivance Reddrassal Policy.pdf" },
+                        { title: "Grievance Redressal Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/8ebfbe3c8dd02665fa2847b6d2f5cdd6cea9110a.pdf" },
+                        { title: "Grievance Redressal Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/7f6c23407b614511ae9d28e26145ee997bead2a2.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -756,8 +756,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("internal-complaints");
                       const coreDocs = [
-                        { title: "ICC Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/4.ICC Committee.pdf" },
-                        { title: "ICC & POSH Policy Guidelines", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/2.Internal Complaints Committee (ICC) & POSH Policy.pdf" },
+                        { title: "ICC Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/71d17000887a05b64eccaf08ede5e7a01eac9a4d.pdf" },
+                        { title: "ICC & POSH Policy Guidelines", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/7a47272f76de971e173b898b2bc6aa46563a6b9a.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -810,8 +810,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("women-empowerment");
                       const coreDocs = [
-                        { title: "Women Empowerment Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Woment Empowerment COmmittee.pdf" },
-                        { title: "Women Empowerment Cell Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Woment Empowerment Cell Policy 2026.pdf" },
+                        { title: "Women Empowerment Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/c2c3e8253385916f717e5a48f47fa87a238243d5.pdf" },
+                        { title: "Women Empowerment Cell Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/074633439b0b2e28769ae80086cd85a02ed79882.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -864,8 +864,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("equal-opportunity");
                       const coreDocs = [
-                        { title: "EOC SC/ST Minority Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/6.EOC SC ST Minority COmmittee.pdf" },
-                        { title: "EOC SC/ST Minority Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/6.EOC SC ST Minority Policy.pdf" },
+                        { title: "EOC SC/ST Minority Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/ff8afd73954757eaace792049d6b69ba730e4843.pdf" },
+                        { title: "EOC SC/ST Minority Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/103ca64f703c20da86c257706dda83695ad287c3.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -918,8 +918,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("student-counselling");
                       const coreDocs = [
-                        { title: "Student Counselling Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/9.Student Counselling COmmittee.pdf" },
-                        { title: "Student Welfare & Wellness Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/9.Student Welfare,Counselling & Welness Polciy.pdf" },
+                        { title: "Student Counselling Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/e7cb175ab6fba3158be84d01e557e345c0f3dd27.pdf" },
+                        { title: "Student Welfare & Wellness Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/ffbd910d7464f067a2826071dce1cbcdf160efce.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -972,8 +972,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("mentor-mentee");
                       const coreDocs = [
-                        { title: "Mentor & Mentee Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Mentor & Mentee Committee.pdf" },
-                        { title: "Mentor & Mentee Guidelines", subtitle: "Institutional Guidelines", year: "Policy", fileUrl: cell.guidelinesPdf ? cell.guidelinesPdf : (cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Mentor & Mentee Committee Guidelines.pdf") },
+                        { title: "Mentor & Mentee Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/077afd120b0d902bd42f7307589ed96ca65396d6.pdf" },
+                        { title: "Mentor & Mentee Guidelines", subtitle: "Institutional Guidelines", year: "Policy", fileUrl: cell.guidelinesPdf ? cell.guidelinesPdf : (cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/a2971b01f2633424a76d6f6af03aee6349c2785e.pdf") },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -1026,8 +1026,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("parent-association");
                       const coreDocs = [
-                        { title: "Parent Association Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Parents Association COmmittee.pdf" },
-                        { title: "Parent Association Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Parents Association Policy.pdf" },
+                        { title: "Parent Association Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "https://cdn.sanity.io/files/fhjwqub5/production/d6c7e93403a2cbc6e9a5d5e90d7d4074fe1d3da3.pdf" },
+                        { title: "Parent Association Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/0ab63cf8a120e7b9553dce35eb0d7cf8ebbf3767.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -1080,7 +1080,7 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("scholarships-welfare");
                       const coreDocs = [
-                        { title: "Scholarships, Freeships & Financial Assistance Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Scholarships,Freeships & Financial Assistance Polciy.pdf" },
+                        { title: "Scholarships, Freeships & Financial Assistance Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "https://cdn.sanity.io/files/fhjwqub5/production/43a42d25acdaf023176d69e072f48ce5e5132ac5.pdf" },
                         { title: "Institutional Freeships & Fee Concessions Scheme", subtitle: "Scheme Guidelines", year: "Scheme", fileUrl: cell.guidelinesPdf || "" },
                       ].filter((d) => d.fileUrl && !d.fileUrl.includes("DefaultFile_1.pdf"));
                       const reports = cell.annualReports || [];

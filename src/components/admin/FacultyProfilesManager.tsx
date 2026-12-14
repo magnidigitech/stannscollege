@@ -2767,7 +2767,7 @@ export function FacultyProfilesManager() {
 
                               onClick={() => {
 
-                                const pdfTarget = item.facultyProfilePdfUrl || item.cvPdfUrl || "/documents/faculty/Faculty_Website_Profile_View.pdf";
+                                const pdfTarget = item.facultyProfilePdfUrl || item.cvPdfUrl || "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf";
 
                                 setPreviewPdfUrl(pdfTarget);
 

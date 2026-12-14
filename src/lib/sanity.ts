@@ -1300,11 +1300,11 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
   lastUpdated: "15 September 2026",
   verifiedBy: "Principal / IQAC Coordinator",
   mandatoryDisclosureDocs: [
-    { _key: "md_1", sNo: 1, title: "Mandatory Disclosure", description: "Official prescribed mandatory institutional disclosure", fileUrl: "/documents/DefaultFile_1.pdf", redirectUrl: "" },
-    { _key: "md_2", sNo: 2, title: "Institutional Profile", description: "Comprehensive profile, history, and statutory status of the institution", fileUrl: "/documents/DefaultFile_1.pdf", redirectUrl: "" },
-    { _key: "md_3", sNo: 3, title: "Programme Details", description: "Academic programmes, curriculum, and course structures", fileUrl: "/documents/DefaultFile_1.pdf", redirectUrl: "" },
-    { _key: "md_4", sNo: 4, title: "Approved Intake / Sanctioned Strength", description: "Statutory approved intake capacity and student strength", fileUrl: "/documents/DefaultFile_1.pdf", redirectUrl: "" },
-    { _key: "md_5", sNo: 5, title: "Faculty and Infrastructure Details", description: "Faculty directory, campus infrastructure, and laboratory facilities", fileUrl: "/documents/DefaultFile_1.pdf", redirectUrl: "" },
+    { _key: "md_1", sNo: 1, title: "Mandatory Disclosure", description: "Official prescribed mandatory institutional disclosure", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", redirectUrl: "" },
+    { _key: "md_2", sNo: 2, title: "Institutional Profile", description: "Comprehensive profile, history, and statutory status of the institution", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", redirectUrl: "" },
+    { _key: "md_3", sNo: 3, title: "Programme Details", description: "Academic programmes, curriculum, and course structures", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", redirectUrl: "" },
+    { _key: "md_4", sNo: 4, title: "Approved Intake / Sanctioned Strength", description: "Statutory approved intake capacity and student strength", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", redirectUrl: "" },
+    { _key: "md_5", sNo: 5, title: "Faculty and Infrastructure Details", description: "Faculty directory, campus infrastructure, and laboratory facilities", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", redirectUrl: "" },
   ],
   institutionalProfile: {
     title: "2. Institutional Profile & Programme Details",
@@ -1313,65 +1313,65 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
     programmesBtnLabel: "View All Academic Programmes",
     programmesLink: "/courses",
     sanctionedOrderBtnLabel: "Institutional Profile",
-    sanctionedOrderFileUrl: "/documents/DefaultFile_1.pdf",
+    sanctionedOrderFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
     buttonOrder: "profileFirst",
   },
   aicteApprovals: [
-    { _key: "aicte_1", year: "2026–2027", title: "AICTE Extension of Approval (EoA) 2026-2027", fileUrl: "/documents/aicte/AICTE_Approval_2026-2027.pdf" },
-    { _key: "aicte_2", year: "2025–2026", title: "AICTE Extension of Approval (EoA) 2025-2026", fileUrl: "/documents/aicte/AICTE_Approval_2025-2026.pdf" },
-    { _key: "aicte_3", year: "2024–2025", title: "AICTE Extension of Approval (EoA) 2024-2025", fileUrl: "/documents/aicte/AICTE_Approval_2024-2025.pdf" },
-    { _key: "aicte_4", year: "2023–2024", title: "AICTE Extension of Approval (EoA) 2023-2024", fileUrl: "/documents/aicte/AICTE_Approval_2023-2024.pdf" },
-    { _key: "aicte_5", year: "2022–2023", title: "AICTE Extension of Approval (EoA) 2022-2023", fileUrl: "/documents/aicte/AICTE_Approval_2022-2023.pdf" },
-    { _key: "aicte_6", year: "2021–2022", title: "AICTE Extension of Approval (EoA) 2021-2022", fileUrl: "/documents/aicte/AICTE_Approval_2021-2022.pdf" },
-    { _key: "aicte_7", year: "Previous Years", title: "AICTE Approval / EoA Archive", fileUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "aicte_1", year: "2026–2027", title: "AICTE Extension of Approval (EoA) 2026-2027", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6a837eb58fec75095d094e419f2972c5d65b82e6.pdf" },
+    { _key: "aicte_2", year: "2025–2026", title: "AICTE Extension of Approval (EoA) 2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c8a5a13fddb915b6105d6f9277278a7b24bc378c.pdf" },
+    { _key: "aicte_3", year: "2024–2025", title: "AICTE Extension of Approval (EoA) 2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/3ef63f0a640b0796f0c9facd361669975ee8d918.pdf" },
+    { _key: "aicte_4", year: "2023–2024", title: "AICTE Extension of Approval (EoA) 2023-2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/eaa2c99e042312b89b54185a7013519da97bb923.pdf" },
+    { _key: "aicte_5", year: "2022–2023", title: "AICTE Extension of Approval (EoA) 2022-2023", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/5461885c231644784264263c678e1b13f116cc39.pdf" },
+    { _key: "aicte_6", year: "2021–2022", title: "AICTE Extension of Approval (EoA) 2021-2022", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/581b7b1e6cc5545d931e21e752a85236081b2f46.pdf" },
+    { _key: "aicte_7", year: "Previous Years", title: "AICTE Approval / EoA Archive", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   ugcDocuments: [
-    { _key: "ugc_1", sNo: 1, title: "UGC Section 2(f) Recognition Order & Certificate", fileUrl: "/documents/ugc/UGC_2f_Recognition_Order.pdf" },
+    { _key: "ugc_1", sNo: 1, title: "UGC Section 2(f) Recognition Order & Certificate", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/9d7fd25464dcf4ab16e04b4f547101b3a930c61b.pdf" },
   ],
   cceOrders: [
-    { _key: "cce_1", year: "2025–2026", title: "COMMISSIONER OF HIGHER EDUCATION (CHE) Order & Proceedings 2025-2026", fileUrl: "/documents/cce/CCE_CHE_Order_2025-2026.pdf" },
+    { _key: "cce_1", year: "2025–2026", title: "COMMISSIONER OF HIGHER EDUCATION (CHE) Order & Proceedings 2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/595dbe1813e328c041e8b5cd3748a92870ed9516.pdf" },
   ],
   apscheOrders: [
-    { _key: "apsche_1", year: "2025–2026", title: "APSCHE Proceedings & Sanction Order 2025-2026", fileUrl: "/documents/apsche/APSCHE_Proceedings_2025-2026.pdf" },
-    { _key: "apsche_2", year: "2024–2025", title: "APSCHE Proceedings & Communication 2024-2025", fileUrl: "/documents/apsche/APSCHE_Proceedings_2024-2025.pdf" },
-    { _key: "apsche_3", year: "2023–2024", title: "APSCHE Proceedings & Communication 2023-2024", fileUrl: "/documents/apsche/APSCHE_Proceedings_2023-2024.pdf" },
-    { _key: "apsche_4", year: "2022–2023", title: "APSCHE Proceedings & Communication 2022-2023", fileUrl: "/documents/apsche/APSCHE_Proceedings_2022-2023.pdf" },
-    { _key: "apsche_5", year: "2021–2022", title: "APSCHE Proceedings & Communication 2021-2022", fileUrl: "/documents/apsche/APSCHE_Proceedings_2021-2022.pdf" },
-    { _key: "apsche_6", year: "Previous Years", title: "APSCHE Orders & Communications Archive", fileUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "apsche_1", year: "2025–2026", title: "APSCHE Proceedings & Sanction Order 2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ca42d4597749a774db23e2e480d1beb7cc968f9b.pdf" },
+    { _key: "apsche_2", year: "2024–2025", title: "APSCHE Proceedings & Communication 2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2a7ad07c1941856572985b027aba94d592a81361.pdf" },
+    { _key: "apsche_3", year: "2023–2024", title: "APSCHE Proceedings & Communication 2023-2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2a7ad07c1941856572985b027aba94d592a81361.pdf" },
+    { _key: "apsche_4", year: "2022–2023", title: "APSCHE Proceedings & Communication 2022-2023", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/37d5f956fddbaa12907c0c21c022a9871e55d8d8.pdf" },
+    { _key: "apsche_5", year: "2021–2022", title: "APSCHE Proceedings & Communication 2021-2022", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/37d5f956fddbaa12907c0c21c022a9871e55d8d8.pdf" },
+    { _key: "apsche_6", year: "Previous Years", title: "APSCHE Orders & Communications Archive", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   anuAffiliations: [
-    { _key: "anu_ug_1", programmeType: "ug", year: "2025–2026", title: "UG Affiliation Order", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2025-2026.pdf" },
-    { _key: "anu_ug_2", programmeType: "ug", year: "2024–2025", title: "UG Affiliation Order", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2024-2025.pdf" },
-    { _key: "anu_ug_3", programmeType: "ug", year: "2023–2024", title: "UG Affiliation Order", fileUrl: "/documents/affiliations/ANU_UG_Affiliation_2023-2024.pdf" },
-    { _key: "anu_ug_4", programmeType: "ug", year: "2022–2023", title: "UG Affiliation Order", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "anu_ug_5", programmeType: "ug", year: "2021–2022", title: "UG Affiliation Order", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "anu_ug_6", programmeType: "ug", year: "Previous Years", title: "UG Affiliation Orders Archive", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "anu_pg_1", programmeType: "pg", year: "2025–2026", title: "PG Affiliation Order", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2025-2026.pdf" },
-    { _key: "anu_pg_2", programmeType: "pg", year: "2024–2025", title: "PG Affiliation Order", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2024-2025.pdf" },
-    { _key: "anu_pg_3", programmeType: "pg", year: "2023–2024", title: "PG Affiliation Order", fileUrl: "/documents/affiliations/ANU_PG_Affiliation_2023-2024.pdf" },
-    { _key: "anu_pg_4", programmeType: "pg", year: "2022–2023", title: "PG Affiliation Order", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "anu_pg_5", programmeType: "pg", year: "2021–2022", title: "PG Affiliation Order", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "anu_pg_6", programmeType: "pg", year: "Previous Years", title: "PG Affiliation Orders Archive", fileUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "anu_ug_1", programmeType: "ug", year: "2025–2026", title: "UG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6e999b4d857b50c00958241db1db5909075246cc.pdf" },
+    { _key: "anu_ug_2", programmeType: "ug", year: "2024–2025", title: "UG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/10eba9e294235eef1d3a3674065fa1ffa85e4ba3.pdf" },
+    { _key: "anu_ug_3", programmeType: "ug", year: "2023–2024", title: "UG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/beb32374b60f160208a9887282015897b4823c1a.pdf" },
+    { _key: "anu_ug_4", programmeType: "ug", year: "2022–2023", title: "UG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "anu_ug_5", programmeType: "ug", year: "2021–2022", title: "UG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "anu_ug_6", programmeType: "ug", year: "Previous Years", title: "UG Affiliation Orders Archive", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "anu_pg_1", programmeType: "pg", year: "2025–2026", title: "PG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c237b2af227bad4e482d53a0b6b0870fddb7856c.pdf" },
+    { _key: "anu_pg_2", programmeType: "pg", year: "2024–2025", title: "PG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/98ddb2d8dd70ce346d0cb9b6418bfb0403a6067d.pdf" },
+    { _key: "anu_pg_3", programmeType: "pg", year: "2023–2024", title: "PG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/436573b12e67418bfdb0986d3786047d139680f9.pdf" },
+    { _key: "anu_pg_4", programmeType: "pg", year: "2022–2023", title: "PG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "anu_pg_5", programmeType: "pg", year: "2021–2022", title: "PG Affiliation Order", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "anu_pg_6", programmeType: "pg", year: "Previous Years", title: "PG Affiliation Orders Archive", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   aisheReports: [
-    { _key: "aishe_1", sNo: 1, year: "2024–2025", title: "AISHE Certificate 2024–2025", fileUrl: "/documents/aishe/AISHE_Certificate_2024-2025.pdf" },
-    { _key: "aishe_2", sNo: 2, year: "2023–2024", title: "AISHE Certificate 2023–2024", fileUrl: "/documents/aishe/AISHE_Certificate_2023-2024.pdf" },
-    { _key: "aishe_3", sNo: 3, year: "2022–2023", title: "AISHE Certificate 2022–2023", fileUrl: "/documents/aishe/AISHE_Certificate_2022-2023.pdf" },
-    { _key: "aishe_4", sNo: 4, year: "2021–2022", title: "AISHE Certificate 2021–2022", fileUrl: "/documents/aishe/AISHE_Certificate_2021-2022.pdf" },
-    { _key: "aishe_5", sNo: 5, year: "2020–2021", title: "AISHE Certificate 2020–2021", fileUrl: "/documents/aishe/AISHE_Certificate_2020-2021.pdf" },
+    { _key: "aishe_1", sNo: 1, year: "2024–2025", title: "AISHE Certificate 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/5be68f101bfc54d15a48d059d14e776aff077a49.pdf" },
+    { _key: "aishe_2", sNo: 2, year: "2023–2024", title: "AISHE Certificate 2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/4998c7fee0ceee39be7d3799e23f9049b5dd8e8b.pdf" },
+    { _key: "aishe_3", sNo: 3, year: "2022–2023", title: "AISHE Certificate 2022–2023", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/75c258c9ae0a4f6f89bc3eaa06904e5849f04e5f.pdf" },
+    { _key: "aishe_4", sNo: 4, year: "2021–2022", title: "AISHE Certificate 2021–2022", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/0302370f7d092839a78bfcfa9cb37f5ed8818bd9.pdf" },
+    { _key: "aishe_5", sNo: 5, year: "2020–2021", title: "AISHE Certificate 2020–2021", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/917a356b1f58516e308e847ea84eb9e7f0661e71.pdf" },
   ],
   nirfSubmissions: [
-    { _key: "nirf_1", year: "2025–2026", collegeDataUrl: "/documents/nirf/NIRF_2025-2026_College.pdf", managementDataUrl: "/documents/nirf/NIRF_2025-2026_Management.pdf", overallDataUrl: "/documents/nirf/NIRF_2025-2026_Overall.pdf" },
-    { _key: "nirf_2", year: "2024–2025", collegeDataUrl: "/documents/nirf/NIRF_2024-2025_College.pdf", managementDataUrl: "/documents/nirf/NIRF_2024-2025_Management.pdf", overallDataUrl: "/documents/nirf/NIRF_2024-2025_Overall.pdf" },
-    { _key: "nirf_3", year: "2023–2024", collegeDataUrl: "/documents/nirf/NIRF_2023-2024_College.pdf", managementDataUrl: "/documents/nirf/NIRF_2023-2024_Management.pdf", overallDataUrl: "/documents/nirf/NIRF_2023-2024_Overall.pdf" },
-    { _key: "nirf_4", year: "2022–2023", collegeDataUrl: "/documents/nirf/NIRF_2022-2023_College.pdf", managementDataUrl: "/documents/nirf/NIRF_2022-2023_Management.pdf", overallDataUrl: "/documents/nirf/NIRF_2022-2023_Overall.pdf" },
-    { _key: "nirf_5", year: "2021–2022", collegeDataUrl: "/documents/nirf/NIRF_2021-2022_College.pdf", managementDataUrl: "/documents/nirf/NIRF_2021-2022_Management.pdf", overallDataUrl: "/documents/nirf/NIRF_2021-2022_Overall.pdf" },
+    { _key: "nirf_1", year: "2025–2026", collegeDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/40cc0461816b1d68044d21478fef235cafa59bca.pdf", managementDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/3945fb58e4a3b549531daf3b323a69fe2cd7844b.pdf", overallDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/b507c948e55aa7b522b96eba665341f9367badf4.pdf" },
+    { _key: "nirf_2", year: "2024–2025", collegeDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/df0b212e46c50cc09818a21ad96bf144925e4b64.pdf", managementDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/52be8b755aff1e7ab3b2c15d917d0daf6aa7e9b3.pdf", overallDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/0baa90f449cc54956d4bccd159783bcedd7a1500.pdf" },
+    { _key: "nirf_3", year: "2023–2024", collegeDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f00d7670dd835f8dd5ead2ee486a208330b78d50.pdf", managementDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2552e280c2f772f0f417163d406d0f7ea668c351.pdf", overallDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/8fc6ecc86b2a7c1e638249fdf022b1295e5583ff.pdf" },
+    { _key: "nirf_4", year: "2022–2023", collegeDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f0124e681d8aa61cf6fe0d331f2327bb2740ea10.pdf", managementDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/fa9bc8baf50e29d2e66e4d2347d4bddfa93c7024.pdf", overallDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/dfcd7cce2ec0d1a90a1cf89d1e5121fa574dd1ec.pdf" },
+    { _key: "nirf_5", year: "2021–2022", collegeDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a30f5ffce6a0ddda920750ca2507eaf1820b6a34.pdf", managementDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f1d3cd0e845c7fbebde011a1adbbe97a80bd22ac.pdf", overallDataUrl: "https://cdn.sanity.io/files/fhjwqub5/production/b36be36ab0d7f4c35139cc13d1fb98a4a134e97e.pdf" },
   ],
   regulatoryComplianceDocs: [
-    { _key: "reg_aicte", code: "aicte", title: "AICTE Compliance", description: "Relevant compliance information and documents relating to AICTE requirements are provided wherever applicable.", fileUrl: "/documents/aicte/AICTE_Approval_2026-2027.pdf" },
-    { _key: "reg_ugc", code: "ugc", title: "UGC Compliance", description: "Applicable UGC regulations, guidelines, declarations and compliance-related information are maintained and made available for reference.", fileUrl: "/documents/ugc/UGC_2f_Recognition_Order.pdf" },
-    { _key: "reg_apsche", code: "apsche", title: "APSCHE Compliance", description: "Relevant APSCHE-related compliance information, orders and institutional submissions are provided as applicable.", fileUrl: "/documents/apsche/APSCHE_Proceedings_2025-2026.pdf" },
-    { _key: "reg_other", code: "other", title: "Other Statutory / Regulatory Compliance", description: "Other compliance documents, declarations and information required by competent government, statutory and regulatory authorities are provided wherever applicable.", fileUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "reg_aicte", code: "aicte", title: "AICTE Compliance", description: "Relevant compliance information and documents relating to AICTE requirements are provided wherever applicable.", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6a837eb58fec75095d094e419f2972c5d65b82e6.pdf" },
+    { _key: "reg_ugc", code: "ugc", title: "UGC Compliance", description: "Applicable UGC regulations, guidelines, declarations and compliance-related information are maintained and made available for reference.", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/9d7fd25464dcf4ab16e04b4f547101b3a930c61b.pdf" },
+    { _key: "reg_apsche", code: "apsche", title: "APSCHE Compliance", description: "Relevant APSCHE-related compliance information, orders and institutional submissions are provided as applicable.", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ca42d4597749a774db23e2e480d1beb7cc968f9b.pdf" },
+    { _key: "reg_other", code: "other", title: "Other Statutory / Regulatory Compliance", description: "Other compliance documents, declarations and information required by competent government, statutory and regulatory authorities are provided wherever applicable.", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   financialDocuments: [
     {
@@ -1381,7 +1381,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Annual Budget",
       btnLabel: "Annual Budget",
       description: "The annual budget reflects the institution's financial planning and allocation of resources towards academic, administrative, infrastructure, student welfare and other institutional activities.",
-      fileUrl: "/documents/policies/Annual_Budget.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376e8e48bede655284f49f429eb36f62a537a59b.pdf"
     },
     {
       _key: "fin_audit",
@@ -1390,7 +1390,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Audited Financial Statements",
       btnLabel: "Audited Financial Statements",
       description: "Audited financial statements and relevant financial records are maintained in accordance with applicable accounting and statutory requirements.",
-      fileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
     {
       _key: "fin_income",
@@ -1399,7 +1399,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Financial Resources / Sources of Income",
       btnLabel: "Financial Resources / Sources of Income",
       description: "Relevant information regarding the institution's financial resources and applicable sources of income is maintained and disclosed wherever required.",
-      fileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
     {
       _key: "fin_corpus",
@@ -1408,7 +1408,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Endowment & Corpus Funds",
       btnLabel: "Endowment & Corpus Funds",
       description: "Details relating to endowment and corpus funds, wherever applicable, are maintained in accordance with institutional financial procedures.",
-      fileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
     {
       _key: "fin_utilization",
@@ -1417,7 +1417,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Utilization Certificates",
       btnLabel: "Utilization Certificates",
       description: "Relevant Utilization Certificates relating to grants or funds received from competent authorities are maintained and provided wherever applicable.",
-      fileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
     {
       _key: "fin_policy",
@@ -1426,7 +1426,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Finance Policy",
       btnLabel: "Finance Policy",
       description: "The institution follows appropriate financial procedures relating to budgeting, expenditure, accounting, financial control and resource management.",
-      fileUrl: "/documents/policies/Financial_Management_Policy.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/149f35ab80231b2f08ef919ad991438c907e577d.pdf"
     },
     {
       _key: "fin_procurement",
@@ -1435,7 +1435,7 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Purchase & Procurement Policy",
       btnLabel: "Purchase & Procurement Policy",
       description: "The institution follows transparent and appropriate procedures for the purchase and procurement of goods, services, equipment and other institutional requirements.",
-      fileUrl: "/documents/policies/Purchase_Procurement_Policy_SOP.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/eb4cf8c957e99848d8acc6b3b71b5ce7da02882b.pdf"
     },
     {
       _key: "fin_fee_afrc",
@@ -1445,8 +1445,8 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       btnLabel: "Approved Fee Structure",
       secondBtnLabel: "AFRC Orders",
       description: "Applicable approved fee structures and relevant AFRC orders are provided for the information of students and stakeholders, wherever applicable.",
-      fileUrl: "/documents/DefaultFile_1.pdf",
-      secondFileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+      secondFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
     {
       _key: "fin_scholarship",
@@ -1455,22 +1455,22 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
       title: "Scholarship Details",
       btnLabel: "Scholarship Details",
       description: "The institution facilitates and provides information regarding scholarships, fee reimbursement, financial assistance and other student support schemes available to eligible students through Government, statutory authorities and other competent agencies.\n\nRelevant scholarship-related notifications, guidelines, eligibility criteria, application procedures and supporting documents are maintained and made available for the information of students and stakeholders, wherever applicable.",
-      fileUrl: "/documents/DefaultFile_1.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
     },
   ],
   annualReports: [
-    { _key: "ar_1", year: "2025–2026", title: "Annual Report 2025–2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "ar_2", year: "2024–2025", title: "Annual Report 2024–2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "ar_3", year: "2023–2024", title: "Annual Report 2023–2024", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "ar_4", year: "2022–2023", title: "Annual Report 2022–2023", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "ar_5", year: "2021–2022", title: "Annual Report 2021–2022", fileUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "ar_1", year: "2025–2026", title: "Annual Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "ar_2", year: "2024–2025", title: "Annual Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "ar_3", year: "2023–2024", title: "Annual Report 2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "ar_4", year: "2022–2023", title: "Annual Report 2022–2023", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "ar_5", year: "2021–2022", title: "Annual Report 2021–2022", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   disclosureArchives: [
-    { _key: "arc_1", year: "2025–2026", mandatoryDisclosuresUrl: "/documents/DefaultFile_1.pdf", complianceDocumentsUrl: "/documents/DefaultFile_1.pdf", annualReportUrl: "/documents/DefaultFile_1.pdf", statutoryReportsUrl: "/documents/DefaultFile_1.pdf", policiesUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "arc_2", year: "2024–2025", mandatoryDisclosuresUrl: "/documents/DefaultFile_1.pdf", complianceDocumentsUrl: "/documents/DefaultFile_1.pdf", annualReportUrl: "/documents/DefaultFile_1.pdf", statutoryReportsUrl: "/documents/DefaultFile_1.pdf", policiesUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "arc_3", year: "2023–2024", mandatoryDisclosuresUrl: "/documents/DefaultFile_1.pdf", complianceDocumentsUrl: "/documents/DefaultFile_1.pdf", annualReportUrl: "/documents/DefaultFile_1.pdf", statutoryReportsUrl: "/documents/DefaultFile_1.pdf", policiesUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "arc_4", year: "2022–2023", mandatoryDisclosuresUrl: "/documents/DefaultFile_1.pdf", complianceDocumentsUrl: "/documents/DefaultFile_1.pdf", annualReportUrl: "/documents/DefaultFile_1.pdf", statutoryReportsUrl: "/documents/DefaultFile_1.pdf", policiesUrl: "/documents/DefaultFile_1.pdf" },
-    { _key: "arc_5", year: "2021–2022", mandatoryDisclosuresUrl: "/documents/DefaultFile_1.pdf", complianceDocumentsUrl: "/documents/DefaultFile_1.pdf", annualReportUrl: "/documents/DefaultFile_1.pdf", statutoryReportsUrl: "/documents/DefaultFile_1.pdf", policiesUrl: "/documents/DefaultFile_1.pdf" },
+    { _key: "arc_1", year: "2025–2026", mandatoryDisclosuresUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", complianceDocumentsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", annualReportUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", statutoryReportsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", policiesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "arc_2", year: "2024–2025", mandatoryDisclosuresUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", complianceDocumentsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", annualReportUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", statutoryReportsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", policiesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "arc_3", year: "2023–2024", mandatoryDisclosuresUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", complianceDocumentsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", annualReportUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", statutoryReportsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", policiesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "arc_4", year: "2022–2023", mandatoryDisclosuresUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", complianceDocumentsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", annualReportUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", statutoryReportsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", policiesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { _key: "arc_5", year: "2021–2022", mandatoryDisclosuresUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", complianceDocumentsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", annualReportUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", statutoryReportsUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", policiesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
   ],
   rtiMembers: [
     { _key: "rti_1", sNo: 1, name: "Dr. Sr. Fatima Rani P", designation: "Correspondent", role: "Chairperson / First Appellate Authority", mobile: "8978012987" },
@@ -1737,9 +1737,9 @@ export const DEFAULT_ALUMNI_DATA = {
     { _key: "cm_11", sNo: 11, name: "Student Representative", designation: "Student Representative", role: "Member" },
   ],
   committeeReports: [
-    { _key: "cr_1", year: "2025–2026", title: "Annual Alumni Committee Report 2025–2026", fileUrl: "/documents/alumni/Alumni_Annual_Report_2025-2026.pdf" },
-    { _key: "cr_2", year: "2024–2025", title: "Annual Alumni Committee Report 2024–2025", fileUrl: "/documents/alumni/Alumni_Annual_Report_2024-2025.pdf" },
-    { _key: "cr_3", year: "2023–2024", title: "Annual Alumni Committee Report 2023–2024", fileUrl: "/documents/alumni/Alumni_Annual_Report_2022-2023.pdf" },
+    { _key: "cr_1", year: "2025–2026", title: "Annual Alumni Committee Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/8680cb2c58223f929f2c23c33ebf1c82795965a8.pdf" },
+    { _key: "cr_2", year: "2024–2025", title: "Annual Alumni Committee Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/1ac021dc8c5b14017160b3f19a1b4d977b41eee0.pdf" },
+    { _key: "cr_3", year: "2023–2024", title: "Annual Alumni Committee Report 2023–2024", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/8fe7a93273dcff9af146479807a6f9e73ee0d20a.pdf" },
   ],
   associationOfficeBearers: [
     { _key: "ob_1", sNo: 1, name: "Mrs. Venkata Ramana Matte", designation: "President", occupation: "Lecturer" },
@@ -1751,11 +1751,11 @@ export const DEFAULT_ALUMNI_DATA = {
     { _key: "ob_7", sNo: 7, name: "Sr. Jancy Edakkalathur", designation: "Vice President", occupation: "Teacher" },
   ],
   statutoryDocuments: [
-    { _key: "sd_1", sNo: 1, documentTitle: "Society Registration Certificate", description: "Official Registration Certificate under AP Societies Registration Act, 2001 (Reg. No. 307 of 2022)", fileUrl: "/documents/alumni/Alumni_Registration_Certificate.pdf" },
-    { _key: "sd_2", sNo: 2, documentTitle: "Memorandum / Bye-Laws", description: "Constitution, aims, objectives and governing bylaws of the Alumni Association", fileUrl: "/documents/alumni/Alumni_MOU_Bylaws.pdf" },
-    { _key: "sd_3", sNo: 3, documentTitle: "Renewal Certificates (Year Wise)", description: "Society renewal certificate and proceedings for statutory compliance", fileUrl: "/documents/alumni/Alumni_Society_RC_2025.pdf" },
-    { _key: "sd_4", sNo: 4, documentTitle: "PAN Card", description: "Permanent Account Number of St. Ann's College for Women Alumni Association", fileUrl: "/documents/alumni/Alumni_PAN.pdf" },
-    { _key: "sd_5", sNo: 5, documentTitle: "Other Relevant Statutory Documents", description: "Consolidated statutory filings, bank declarations, and official proceedings", fileUrl: "/documents/alumni/Alumni_Other_Statutory_Documents.pdf" },
+    { _key: "sd_1", sNo: 1, documentTitle: "Society Registration Certificate", description: "Official Registration Certificate under AP Societies Registration Act, 2001 (Reg. No. 307 of 2022)", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/8e7b1f9b8ab689267fb54bcfadf6f223cc72cf8d.pdf" },
+    { _key: "sd_2", sNo: 2, documentTitle: "Memorandum / Bye-Laws", description: "Constitution, aims, objectives and governing bylaws of the Alumni Association", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/942ce0dba8e6bb948341420b00729c47beb2933e.pdf" },
+    { _key: "sd_3", sNo: 3, documentTitle: "Renewal Certificates (Year Wise)", description: "Society renewal certificate and proceedings for statutory compliance", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2344e66477813da6f44fcd6baac89dd6967bfef3.pdf" },
+    { _key: "sd_4", sNo: 4, documentTitle: "PAN Card", description: "Permanent Account Number of St. Ann's College for Women Alumni Association", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/9798012b036d72b1d4b212c8d8c4e03c86bdf83d.pdf" },
+    { _key: "sd_5", sNo: 5, documentTitle: "Other Relevant Statutory Documents", description: "Consolidated statutory filings, bank declarations, and official proceedings", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7b091d838772fe5b7ac3557fa7a8e4d093a49c8c.pdf" },
   ],
   contributionsRegister: [
     {
@@ -1767,7 +1767,7 @@ export const DEFAULT_ALUMNI_DATA = {
       activity: "Legal Awareness and Interactive Session organized by the Anti-Ragging Committee",
       natureOfSupport: "Professional Guidance & Legal Awareness",
       beneficiaries: "423",
-      fileUrl: "/documents/alumni/Alumni_Legal_Awareness_14-08-2026.pdf",
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/726689094c6a43453695b699d98b7a358702b8b2.pdf",
     },
     {
       _key: "contrib_2",
@@ -1778,7 +1778,7 @@ export const DEFAULT_ALUMNI_DATA = {
       activity: "“Empowering Young Minds: Life Skills for Personal & Professional Excellence” organized by the Student Counselling Committee",
       natureOfSupport: "Mentoring & Guidance",
       beneficiaries: "296",
-      fileUrl: "/documents/alumni/Alumni_Student_Counselling_25-08-2026.pdf",
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/51f9ce765449acf6ed8e2eb75b85cf6f890d23ba.pdf",
     },
     {
       _key: "contrib_3",
@@ -1789,7 +1789,7 @@ export const DEFAULT_ALUMNI_DATA = {
       activity: "Two-Day Skill Development & Career Readiness Workshop – “Empowering Her: Grooming, Confidence & Entrepreneurial Skills” organized by the Women Empowerment Cell (WEC)",
       natureOfSupport: "Skill Development & Career Guidance",
       beneficiaries: "105",
-      fileUrl: "/documents/alumni/Alumni_WEC_Workshop_09-09-2026.pdf",
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/8a5ad6b946f90f5b5caabfc605bb37505e5562c4.pdf",
     },
   ],
   prideAlumni: [
@@ -1902,7 +1902,7 @@ export const DEFAULT_ALUMNI_DATA = {
       description: "Annual gathering with 500+ attendees, interactive networking sessions, experience sharing with final-year students, and felicitation of retired faculty members.",
       redirectUrl: "",
       buttonText: "View Report",
-      fileUrl: "/documents/alumni/Alumni_Annual_Report_2024-2025.pdf",
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/1ac021dc8c5b14017160b3f19a1b4d977b41eee0.pdf",
     },
     {
       _key: "ev_3",
@@ -2156,7 +2156,7 @@ export const DEFAULT_RESEARCH_DATA = {
     title: "1. Research Promotion, Ethics & Funding Policy",
     tagline: "Research with Integrity • Innovation with Purpose • Knowledge for Society",
     description: "At St. Ann’s College for Women, Gorantla, Guntur, research is promoted as a key component of academic excellence, innovation, and societal development. The College encourages faculty and students to undertake meaningful, multidisciplinary, and socially relevant research.\n\nThe policy provides a framework for research promotion, ethical conduct, plagiarism prevention, intellectual property, funding, publications, and collaborations, ensuring integrity, transparency, accountability, and originality in all research activities.\n\nThe College is committed to fostering a responsible research culture that supports innovation, higher studies, women’s empowerment, and community development.",
-    policyFileUrl: "/documents/research/1.Rsearch Promotion & Development Policy.pdf",
+    policyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/47ef9d4fc0ae676a22d5b62cdb6391e060031a55.pdf",
     redirectUrl: ""
   },
 
@@ -2193,10 +2193,10 @@ export const DEFAULT_RESEARCH_DATA = {
       "Research Grant and Fellowship Awareness"
     ],
     commitment: "St. Ann’s College for Women is committed to building a responsible, innovative, and collaborative research ecosystem that contributes to academic excellence, women’s empowerment, community development, and sustainable societal progress.\n\nResearch • Innovation • Integrity • Impact",
-    rdcPolicyFileUrl: "/documents/research/1.Rsearch Promotion & Development Policy.pdf",
+    rdcPolicyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/47ef9d4fc0ae676a22d5b62cdb6391e060031a55.pdf",
     activityReports: [
-      { _key: "rdc_ar_1", year: "2025–2026", title: "RDC Activity Report 2025–2026", fileUrl: "/documents/research/RDC Acivity Report 2025-2026.pdf" },
-      { _key: "rdc_ar_2", year: "2024–2025", title: "RDC Activity Report 2024–2025", fileUrl: "/documents/research/RDC Acitivty Report 2024-2025.pdf" }
+      { _key: "rdc_ar_1", year: "2025–2026", title: "RDC Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/05360c415ce23dc18417e9d38b4fff595e4935e4.pdf" },
+      { _key: "rdc_ar_2", year: "2024–2025", title: "RDC Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/260fdfa1f1a98321dcdc1a0d9eca9847e1b11baf.pdf" }
     ]
   },
 
@@ -2215,18 +2215,18 @@ export const DEFAULT_RESEARCH_DATA = {
   scholarlyContributions: {
     description: "St. Ann’s College for Women, Gorantla, Guntur promotes quality research and scholarly contributions by faculty members and students. The institution encourages publication of research findings in peer-reviewed, UGC-recognized, Scopus/Web of Science indexed, and other reputed journals, subject to applicable norms.",
     publications: [
-      { _key: "pub_1", year: "2026–2027", facultyFileUrl: "/documents/DefaultFile_1.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "pub_2", year: "2025–2026", facultyFileUrl: "/documents/research/Faculty Research Publications -2025-2026.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "pub_3", year: "2024–2025", facultyFileUrl: "/documents/research/Faculty Reearch Publications - 2024-2025.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" }
+      { _key: "pub_1", year: "2026–2027", facultyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", studentFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "pub_2", year: "2025–2026", facultyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ab6fc4830024fbc3c28bd725bf58e1109a8ee9e2.pdf", studentFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "pub_3", year: "2024–2025", facultyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ac93be5b84063739dad4b37e186259dc0831aa6e.pdf", studentFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ],
     paperPresentations: [
-      { _key: "pres_1", year: "2025–2026", facultyFileUrl: "/documents/research/Faculty Research in COnfenrece 2025-2026.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "pres_2", year: "2024–2025", facultyFileUrl: "/documents/research/Faculty Research in COnfenrece 2024-2025.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" }
+      { _key: "pres_1", year: "2025–2026", facultyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c3409fbb950b05d67de7d6290a7785cd420996a4.pdf", studentFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "pres_2", year: "2024–2025", facultyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2bb48c0247726bb2f00533d07eeca5c20d54c6a4.pdf", studentFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ],
     booksAndChapters: [
-      { _key: "book_1", year: "2026–2027", title: "Faculty Journals, Books & Book Chapters 2026–2027", fileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "book_2", year: "2025–2026", title: "Faculty Journals, Books & Book Chapters 2025–2026", fileUrl: "/documents/research/Faculty Publications in Books 2025-2026.pdf" },
-      { _key: "book_3", year: "2024–2025", title: "Faculty Journals, Books & Book Chapters 2024–2025", fileUrl: "/documents/research/Faculty publications in Books 2024-2025.pdf" }
+      { _key: "book_1", year: "2026–2027", title: "Faculty Journals, Books & Book Chapters 2026–2027", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "book_2", year: "2025–2026", title: "Faculty Journals, Books & Book Chapters 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/b8d9afca66994762addf821e1594c6cddf35a004.pdf" },
+      { _key: "book_3", year: "2024–2025", title: "Faculty Journals, Books & Book Chapters 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/01b17936b9b91536301b9833f2327339a1c8b960.pdf" }
     ]
   },
 
@@ -2241,9 +2241,9 @@ export const DEFAULT_RESEARCH_DATA = {
       "Incubation and Entrepreneurship Support"
     ],
     activitiesMatrix: [
-      { _key: "act_1", year: "2026–2027", innovationFileUrl: "/documents/DefaultFile_1.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "act_2", year: "2025–2026", innovationFileUrl: "/documents/research/Patents 2025-2026.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" },
-      { _key: "act_3", year: "2024–2025", innovationFileUrl: "/documents/research/Patents2024-2025.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" }
+      { _key: "act_1", year: "2026–2027", innovationFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", startupFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", patentIprFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "act_2", year: "2025–2026", innovationFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d8b8d246c6cbbcef9d7e8baead90a43f95e03185.pdf", startupFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", patentIprFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+      { _key: "act_3", year: "2024–2025", innovationFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d1e88c218612e08e16e1e98b8c34c35e654859b1.pdf", startupFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf", patentIprFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
     ]
   },
 
@@ -2277,11 +2277,11 @@ export const DEFAULT_RESEARCH_DATA = {
       "Strengthening of institutional research and innovation practices."
     ],
     activityReports: [
-      { _key: "ipr_ar_1", year: "2025–2026", title: "IPR Cell Activity Report 2025–2026", fileUrl: "/documents/research/IPR_Cell_Activity_Report_2025-2026.pdf" },
-      { _key: "ipr_ar_2", year: "2024–2025", title: "IPR Cell Activity Report 2024–2025", fileUrl: "/documents/research/IPR_Cell_Activity_Report_2024-2025.pdf" }
+      { _key: "ipr_ar_1", year: "2025–2026", title: "IPR Cell Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/958a3e9dfafd9406e053ed11007e9954ee345bc3.pdf" },
+      { _key: "ipr_ar_2", year: "2024–2025", title: "IPR Cell Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/2c2491108f3df48141092cbd9b3b62d6b61ea879.pdf" }
     ],
     policyDescription: "The institution recognizes Intellectual Property as an important component of academic, research, and innovation development. The IPR Cell facilitates awareness, documentation, protection, and ethical use of intellectual property generated through academic and research activities. Faculty and students are encouraged to protect their original work while maintaining confidentiality and adhering to institutional and ethical standards.",
-    policyFileUrl: "/documents/research/Intellectual_Property_Rights_IPR_Policy.pdf"
+    policyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ef26b9aaf3e89626f67c92077031caf481d96a01.pdf"
   },
 
   entrepreneurshipCentre: {
@@ -2319,11 +2319,11 @@ export const DEFAULT_RESEARCH_DATA = {
       "Confidence and economic empowerment among women students"
     ],
     activityReports: [
-      { _key: "ed_ar_1", year: "2025–2026", title: "Entrepreneurship Cell Activity Report 2025–2026", fileUrl: "/documents/research/ED_Cell_Activity_Report_2025-2026.pdf" },
-      { _key: "ed_ar_2", year: "2024–2025", title: "ED Cell Activity Report 2024–2025", fileUrl: "/documents/research/ED_Cell_Activity_Report_2024-2025.pdf" }
+      { _key: "ed_ar_1", year: "2025–2026", title: "Entrepreneurship Cell Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7f4aa6249d97b9c107908f56a8e3db9401932264.pdf" },
+      { _key: "ed_ar_2", year: "2024–2025", title: "ED Cell Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/9cf1bf7522e068492b8f48628fe5de178af1cb3e.pdf" }
     ],
     policyDescription: "The Entrepreneurship Development / Innovation & Start-Up Policy of St. Ann’s College for Women, Gorantla, Guntur provides a framework for promoting entrepreneurship, innovation, creativity, and self-employment among students and faculty. The policy encourages entrepreneurial learning, skill development, mentoring, industry interaction, innovative idea development, and start-up awareness. It aims to create a supportive ecosystem that strengthens employability, innovation, leadership, and women entrepreneurship, in alignment with institutional quality enhancement practices.",
-    policyFileUrl: "/documents/research/Entrepreneurship_Policy.pdf"
+    policyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/87d7c5700286752a39e619a01534f9f3ecbcec75.pdf"
   },
 
   iicCell: {
@@ -2351,11 +2351,11 @@ export const DEFAULT_RESEARCH_DATA = {
     expectedOutcomes: "The Cell aims to foster an innovative and entrepreneurial mindset, enhance students' creativity, leadership, problem-solving and professional skills, and strengthen industry–academia collaboration and employability.",
     micLink: "https://share.google/0NlFUFGweTwIqrDRa",
     activityReports: [
-      { _key: "iic_ar_1", year: "2025–2026", title: "IIC Annual Activity Report 2025–2026", fileUrl: "/documents/research/IIC_Activity_Report_2025-2026.pdf" },
-      { _key: "iic_ar_2", year: "2024–2025", title: "IIC Annual Activity Report 2024–2025", fileUrl: "/documents/research/IIC_Activity_Report_2024-2025.pdf" }
+      { _key: "iic_ar_1", year: "2025–2026", title: "IIC Annual Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/82604c42b9cabc945bff027851dd76037c83b92d.pdf" },
+      { _key: "iic_ar_2", year: "2024–2025", title: "IIC Annual Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/c02a19505e8db933ceba4c0f4eb5a69513dbd0ca.pdf" }
     ],
     policyDescription: "The Institution has formulated an Institution Innovation Council (IIC) Policy to foster a culture of innovation, entrepreneurship, research, creativity, and industry collaboration. The policy provides a framework for promoting innovative ideas, mentoring, prototype development, start-up awareness, industry interaction, incubation activities, and student participation in innovation-oriented programmes.",
-    policyFileUrl: "/documents/research/Institution_Innovation_Cell_Policy.pdf"
+    policyFileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d8b5667068ced17b581ab10c1886d5b848473884.pdf"
   }
 };
 

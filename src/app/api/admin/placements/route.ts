@@ -73,24 +73,24 @@ const DEFAULT_PLACEMENTS_DATA = {
       {
         year: "2025-2026",
         title: "Company-wise Placed Students 2025–2026",
-        fileUrl: "/documents/placements/Students palced company wise data 2025-2026.png"
+        fileUrl: "https://cdn.sanity.io/images/fhjwqub5/production/4080fef1bcf6df14fa64cbc04b310f4bf29a6126-1743x902.png"
       },
       {
         year: "2024-2025",
         title: "Placement Statistics Summary 2024–2025",
-        fileUrl: "/documents/placements/2024-2025 Placement statisitcs.png"
+        fileUrl: "https://cdn.sanity.io/images/fhjwqub5/production/b9fac3a09dadb7ecc05024514990b6a59c8dfe25-1791x878.png"
       }
     ],
     programmeWiseStats: [
       {
         year: "2025-2026",
         title: "Programme-wise Placement Statistics 2025–2026",
-        fileUrl: "/documents/placements/Programmewsie palcement statitics 2025-2026.pdf"
+        fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/69f1f51fec5bf078d99e4f55e54ae260f7f88f13.pdf"
       },
       {
         year: "2024-2025",
         title: "Programme-wise Placement Statistics 2024–2025",
-        fileUrl: "/documents/placements/Programme Wise Placement statisicts 2024-2025.pdf"
+        fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6e3fcda2c9257a482c9f551b9b37d3a442ce79d7.pdf"
       }
     ]
   },
@@ -115,51 +115,51 @@ const DEFAULT_PLACEMENTS_DATA = {
     { id: "english-for-you", name: "English For You Institution", short: "E4U", sector: "English Language & Professional Training", roles: "Faculty & Communication Consultant", color: "from-blue-700 to-indigo-950", tag: "EdTech & Analytics", logoUrl: "/images/recruiters/english-for-you.png" }
   ],
   mous: [
-    { id: "mou-1", title: "EXCER Edtech Pvt. Ltd. (Skill & Placement Integration)", department: "Institutional / Placement Cell", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-2", title: "Dimensions Coaching Centre (Competitive Exams Coaching)", department: "Career Development Cell", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-3", title: "Datavalley India Pvt. Ltd. (Long Term Digital Internships)", department: "Computer Science & IT", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-4", title: "Ala Hospital (Healthcare Sciences & Clinical Exposure)", department: "Life Sciences / Biotech", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-5", title: "APSSDC (Skill Hub & Employability Support)", department: "All Departments", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-6", title: "EXCER Edtech Pvt. Ltd. (2023-2024 & 2024-2025)", department: "Institution / Placement Cell", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-7", title: "Dimensions Coaching Centre 2020-2025", department: "Career Development Cell", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-8", title: "Datavalley India Pvt. Ltd. (Long Term Internship)", department: "Computer Applications", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-9", title: "Ala Hospital 2017-2026", department: "Botany & Zoology", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: "mou-10", title: "Pidilite Industries Ltd., Guntur", department: "Chemistry & Commerce", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" }
+    { id: "mou-1", title: "EXCER Edtech Pvt. Ltd. (Skill & Placement Integration)", department: "Institutional / Placement Cell", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-2", title: "Dimensions Coaching Centre (Competitive Exams Coaching)", department: "Career Development Cell", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-3", title: "Datavalley India Pvt. Ltd. (Long Term Digital Internships)", department: "Computer Science & IT", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-4", title: "Ala Hospital (Healthcare Sciences & Clinical Exposure)", department: "Life Sciences / Biotech", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-5", title: "APSSDC (Skill Hub & Employability Support)", department: "All Departments", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-6", title: "EXCER Edtech Pvt. Ltd. (2023-2024 & 2024-2025)", department: "Institution / Placement Cell", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-7", title: "Dimensions Coaching Centre 2020-2025", department: "Career Development Cell", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-8", title: "Datavalley India Pvt. Ltd. (Long Term Internship)", department: "Computer Applications", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-9", title: "Ala Hospital 2017-2026", department: "Botany & Zoology", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: "mou-10", title: "Pidilite Industries Ltd., Guntur", department: "Chemistry & Commerce", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
   ],
-  mousMasterPdfUrl: "/documents/placements/Training & Placement Cell.pdf",
+  mousMasterPdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf",
   mouActivities: [
-    { id: 1, title: "Industry 4.0 & Cloud Tech Training Workshop", partner: "EXCER Edtech Pvt. Ltd.", dept: "Institutional Placement Cell", date: "Dec 2025", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: 2, title: "6-Month Full Stack Web Development Internship", partner: "Datavalley India Pvt. Ltd.", dept: "Computer Science & IT", date: "Nov 2025", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: 3, title: "Banking & SSC Fast-Track Coaching Modules", partner: "Dimensions Coaching Centre", dept: "Career Development Cell", date: "Oct 2025", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: 4, title: "Clinical Diagnostics & Biochemical Testing Exposure", partner: "Ala Hospital", dept: "Life Sciences / Zoology", date: "Sep 2025", year: "2025-2026", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: 5, title: "Industrial Chemistry Workshop & Polymer Demo", partner: "Pidilite Industries Ltd., Guntur", dept: "Chemistry & Commerce", date: "Aug 2024", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { id: 6, title: "Faculty & Student Botanical Field Exposure", partner: "Hindu College Collaboration", dept: "Botany", date: "Jul 2024", year: "2024-2025", fileUrl: "/documents/DefaultFile_1.pdf" }
+    { id: 1, title: "Industry 4.0 & Cloud Tech Training Workshop", partner: "EXCER Edtech Pvt. Ltd.", dept: "Institutional Placement Cell", date: "Dec 2025", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: 2, title: "6-Month Full Stack Web Development Internship", partner: "Datavalley India Pvt. Ltd.", dept: "Computer Science & IT", date: "Nov 2025", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: 3, title: "Banking & SSC Fast-Track Coaching Modules", partner: "Dimensions Coaching Centre", dept: "Career Development Cell", date: "Oct 2025", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: 4, title: "Clinical Diagnostics & Biochemical Testing Exposure", partner: "Ala Hospital", dept: "Life Sciences / Zoology", date: "Sep 2025", year: "2025-2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: 5, title: "Industrial Chemistry Workshop & Polymer Demo", partner: "Pidilite Industries Ltd., Guntur", dept: "Chemistry & Commerce", date: "Aug 2024", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { id: 6, title: "Faculty & Student Botanical Field Exposure", partner: "Hindu College Collaboration", dept: "Botany", date: "Jul 2024", year: "2024-2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
   ],
   annualReports: [...annualReportsList],
   skillDomains: [...skillDomains],
-  skillTrainingPdfUrl: "/documents/DefaultFile_1.pdf",
+  skillTrainingPdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
   apssdcSupportAreas: [...apssdcSupportAreas],
-  apssdcPdfUrl: "/documents/DefaultFile_1.pdf",
+  apssdcPdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
   apssdcReports: [
-    { year: "2025-2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf" },
-    { year: "2024-2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf" }
+    { year: "2025-2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7fec694cb5765dc8fb1fb3e0e3ccf1a51474959e.pdf" },
+    { year: "2024-2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f1186357efa73af586292267d45ba845273daeaa.pdf" }
   ],
   internshipReports: [
-    { year: "2025-2026", title: "Internships & Industry Exposure 2025–2026 Report", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { year: "2024-2025", title: "Internships & Industry Exposure 2024–2025 Report", fileUrl: "/documents/DefaultFile_1.pdf" }
+    { year: "2025-2026", title: "Internships & Industry Exposure 2025–2026 Report", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { year: "2024-2025", title: "Internships & Industry Exposure 2024–2025 Report", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
   ],
   internshipGalleries: [...defaultInternshipGalleries],
   internshipAlbums: [...defaultInternshipAlbums],
   competitiveExamsList: [...competitiveExamsList],
   competitiveExamReports: [
-    { year: "2025-2026", title: "Competitive Exam Coaching 2025–2026 Syllabus & Report", fileUrl: "/documents/DefaultFile_1.pdf" },
-    { year: "2024-2025", title: "Competitive Exam Coaching 2024–2025 Syllabus & Report", fileUrl: "/documents/DefaultFile_1.pdf" }
+    { year: "2025-2026", title: "Competitive Exam Coaching 2025–2026 Syllabus & Report", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" },
+    { year: "2024-2025", title: "Competitive Exam Coaching 2024–2025 Syllabus & Report", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf" }
   ],
   competitiveExamGalleries: [...defaultCompetitiveGalleries],
   competitiveAlbums: [...defaultCompetitiveAlbums],
   externalLinks: { ...defaultPlacementExternalLinks },
-  industryEngagementPdfUrl: "/documents/DefaultFile_1.pdf",
-  internationalPolicyPdfUrl: "/documents/DefaultFile_1.pdf"
+  industryEngagementPdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+  internationalPolicyPdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
 };
 
 /**

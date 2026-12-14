@@ -30,7 +30,7 @@ export function sanitizePdfFilename(title?: string, fallback = "Document"): stri
  */
 export function getCleanPdfUrl(url?: string, title?: string, download = false): string {
   if (!url || url.trim() === "") {
-    url = "/documents/DefaultFile_1.pdf";
+    url = "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf";
   }
 
   // If it's already an internal API route (/api/pdf, /api/faculty-pdf, etc.), return as is with download flag

@@ -41,18 +41,18 @@ import { openPdfViewer, getCleanPdfUrl } from "@/lib/pdf-viewer";
 
 // Direct file resolvers for ANU and AISHE so local files are always served reliably
 const KNOWN_ANU_MAP: Record<string, string> = {
-  "ug_2025–2026": "/documents/affiliations/ANU_UG_Affiliation_2025-2026.pdf",
-  "ug_2025-2026": "/documents/affiliations/ANU_UG_Affiliation_2025-2026.pdf",
-  "ug_2024–2025": "/documents/affiliations/ANU_UG_Affiliation_2024-2025.pdf",
-  "ug_2024-2025": "/documents/affiliations/ANU_UG_Affiliation_2024-2025.pdf",
-  "ug_2023–2024": "/documents/affiliations/ANU_UG_Affiliation_2023-2024.pdf",
-  "ug_2023-2024": "/documents/affiliations/ANU_UG_Affiliation_2023-2024.pdf",
-  "pg_2025–2026": "/documents/affiliations/ANU_PG_Affiliation_2025-2026.pdf",
-  "pg_2025-2026": "/documents/affiliations/ANU_PG_Affiliation_2025-2026.pdf",
-  "pg_2024–2025": "/documents/affiliations/ANU_PG_Affiliation_2024-2025.pdf",
-  "pg_2024-2025": "/documents/affiliations/ANU_PG_Affiliation_2024-2025.pdf",
-  "pg_2023–2024": "/documents/affiliations/ANU_PG_Affiliation_2023-2024.pdf",
-  "pg_2023-2024": "/documents/affiliations/ANU_PG_Affiliation_2023-2024.pdf",
+  "ug_2025–2026": "https://cdn.sanity.io/files/fhjwqub5/production/6e999b4d857b50c00958241db1db5909075246cc.pdf",
+  "ug_2025-2026": "https://cdn.sanity.io/files/fhjwqub5/production/6e999b4d857b50c00958241db1db5909075246cc.pdf",
+  "ug_2024–2025": "https://cdn.sanity.io/files/fhjwqub5/production/10eba9e294235eef1d3a3674065fa1ffa85e4ba3.pdf",
+  "ug_2024-2025": "https://cdn.sanity.io/files/fhjwqub5/production/10eba9e294235eef1d3a3674065fa1ffa85e4ba3.pdf",
+  "ug_2023–2024": "https://cdn.sanity.io/files/fhjwqub5/production/beb32374b60f160208a9887282015897b4823c1a.pdf",
+  "ug_2023-2024": "https://cdn.sanity.io/files/fhjwqub5/production/beb32374b60f160208a9887282015897b4823c1a.pdf",
+  "pg_2025–2026": "https://cdn.sanity.io/files/fhjwqub5/production/c237b2af227bad4e482d53a0b6b0870fddb7856c.pdf",
+  "pg_2025-2026": "https://cdn.sanity.io/files/fhjwqub5/production/c237b2af227bad4e482d53a0b6b0870fddb7856c.pdf",
+  "pg_2024–2025": "https://cdn.sanity.io/files/fhjwqub5/production/98ddb2d8dd70ce346d0cb9b6418bfb0403a6067d.pdf",
+  "pg_2024-2025": "https://cdn.sanity.io/files/fhjwqub5/production/98ddb2d8dd70ce346d0cb9b6418bfb0403a6067d.pdf",
+  "pg_2023–2024": "https://cdn.sanity.io/files/fhjwqub5/production/436573b12e67418bfdb0986d3786047d139680f9.pdf",
+  "pg_2023-2024": "https://cdn.sanity.io/files/fhjwqub5/production/436573b12e67418bfdb0986d3786047d139680f9.pdf",
 };
 
 const isValidDocUrl = (url?: string) =>
@@ -68,16 +68,16 @@ const resolveAnuUrl = (prog: string, yr: string, currentUrl?: string, isLiveSani
 };
 
 const KNOWN_AISHE_MAP: Record<string, string> = {
-  "2024–2025": "/documents/aishe/AISHE_Certificate_2024-2025.pdf",
-  "2024-2025": "/documents/aishe/AISHE_Certificate_2024-2025.pdf",
-  "2023–2024": "/documents/aishe/AISHE_Certificate_2023-2024.pdf",
-  "2023-2024": "/documents/aishe/AISHE_Certificate_2023-2024.pdf",
-  "2022–2023": "/documents/aishe/AISHE_Certificate_2022-2023.pdf",
-  "2022-2023": "/documents/aishe/AISHE_Certificate_2022-2023.pdf",
-  "2021–2022": "/documents/aishe/AISHE_Certificate_2021-2022.pdf",
-  "2021-2022": "/documents/aishe/AISHE_Certificate_2021-2022.pdf",
-  "2020–2021": "/documents/aishe/AISHE_Certificate_2020-2021.pdf",
-  "2020-2021": "/documents/aishe/AISHE_Certificate_2020-2021.pdf",
+  "2024–2025": "https://cdn.sanity.io/files/fhjwqub5/production/5be68f101bfc54d15a48d059d14e776aff077a49.pdf",
+  "2024-2025": "https://cdn.sanity.io/files/fhjwqub5/production/5be68f101bfc54d15a48d059d14e776aff077a49.pdf",
+  "2023–2024": "https://cdn.sanity.io/files/fhjwqub5/production/4998c7fee0ceee39be7d3799e23f9049b5dd8e8b.pdf",
+  "2023-2024": "https://cdn.sanity.io/files/fhjwqub5/production/4998c7fee0ceee39be7d3799e23f9049b5dd8e8b.pdf",
+  "2022–2023": "https://cdn.sanity.io/files/fhjwqub5/production/75c258c9ae0a4f6f89bc3eaa06904e5849f04e5f.pdf",
+  "2022-2023": "https://cdn.sanity.io/files/fhjwqub5/production/75c258c9ae0a4f6f89bc3eaa06904e5849f04e5f.pdf",
+  "2021–2022": "https://cdn.sanity.io/files/fhjwqub5/production/0302370f7d092839a78bfcfa9cb37f5ed8818bd9.pdf",
+  "2021-2022": "https://cdn.sanity.io/files/fhjwqub5/production/0302370f7d092839a78bfcfa9cb37f5ed8818bd9.pdf",
+  "2020–2021": "https://cdn.sanity.io/files/fhjwqub5/production/917a356b1f58516e308e847ea84eb9e7f0661e71.pdf",
+  "2020-2021": "https://cdn.sanity.io/files/fhjwqub5/production/917a356b1f58516e308e847ea84eb9e7f0661e71.pdf",
 };
 
 const resolveAisheUrl = (yr: string, currentUrl?: string, isLiveSanity?: boolean) => {

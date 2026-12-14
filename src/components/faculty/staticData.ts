@@ -1350,7 +1350,7 @@ export const FACULTY_DATA = {
         slug: "dr-v-vani",
         specialization: "Business Administration & Management Studies",
         imageUrl: "/images/Crest_Logo.png",
-        profilePdfUrl: "/documents/faculty/Faculty_Website_Profile_View.pdf"
+        profilePdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf"
       },
       {
         sNo: 2,
@@ -1365,7 +1365,7 @@ export const FACULTY_DATA = {
         slug: "miss-hima-bindu",
         specialization: "Competitive Examinations & Technical Skills Training",
         imageUrl: "/images/Crest_Logo.png",
-        profilePdfUrl: "/documents/faculty/Faculty_Website_Profile_View.pdf"
+        profilePdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf"
       },
       {
         sNo: 3,
@@ -1380,7 +1380,7 @@ export const FACULTY_DATA = {
         slug: "mrs-padma",
         specialization: "Computer Applications & Software Development",
         imageUrl: "/images/Crest_Logo.png",
-        profilePdfUrl: "/documents/faculty/Faculty_Website_Profile_View.pdf"
+        profilePdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf"
       },
       {
         sNo: 4,
@@ -1395,7 +1395,7 @@ export const FACULTY_DATA = {
         slug: "miss-anuja",
         specialization: "Biotechnology & Applied Biological Sciences",
         imageUrl: "/images/Crest_Logo.png",
-        profilePdfUrl: "/documents/faculty/Faculty_Website_Profile_View.pdf"
+        profilePdfUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf"
       }
     ]
   },
@@ -1431,7 +1431,7 @@ export const FACULTY_DATA = {
     hrPolicyDoc: {
       title: "Human Resource Policy Document",
       subtitle: "Service Rules, Recruitment Code, Ethics & Faculty Governance",
-      fileUrl: "/documents/faculty/Human_Resource_Policy.pdf",
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ec73b053cf7dc64b1d13889e24910302edcc4f56.pdf",
       year: "Statutory Policy"
     }
   },
@@ -1478,15 +1478,15 @@ export const FACULTY_DATA = {
         year: "2025–2026",
         title: "Faculty Development Programme (FDP) Annual Report 2025–2026",
         subtitle: "Institutional FDPs, Pedagogical Workshops & Training Modules",
-        fileUrl: "/documents/faculty/Faculty_Development_Progra._2025-2026.pdf",
+        fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/73f0d550644f27d67f5a888ce8e9f3a47958017e.pdf",
         certificatesUrl: "" // Empty to demonstrate "Will be updated soon"
       },
       {
         year: "2024–2025",
         title: "Faculty Development Programme (FDP) Annual Report 2024–2025",
         subtitle: "Comprehensive FDP Activities, Training Logs & Attendance",
-        fileUrl: "/documents/faculty/Faculty_Dev.Programme_s_2024-25.pdf",
-        certificatesUrl: "/documents/faculty/2024-2025_FDPS_&_Seminars_Certifcates.pdf"
+        fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a51df3e8657af9300b48c95075e5530dafe683ce.pdf",
+        certificatesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a6039ac9410a911a1b58b0b81d5b823050ad8472.pdf"
       }
     ]
   },
@@ -1511,17 +1511,17 @@ export const FACULTY_DATA = {
     records: [
       {
         year: "2025–2026",
-        publicationsDoc: "/documents/DefaultFile_1.pdf",
-        patentsDoc: "/documents/DefaultFile_1.pdf",
-        booksDoc: "/documents/DefaultFile_1.pdf",
-        academicDoc: "/documents/DefaultFile_1.pdf"
+        publicationsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        patentsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        booksDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        academicDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       },
       {
         year: "2024–2025",
-        publicationsDoc: "/documents/DefaultFile_1.pdf",
-        patentsDoc: "/documents/DefaultFile_1.pdf",
-        booksDoc: "/documents/DefaultFile_1.pdf",
-        academicDoc: "/documents/DefaultFile_1.pdf"
+        publicationsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        patentsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        booksDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        academicDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       }
     ]
   },
@@ -1542,17 +1542,17 @@ export const FACULTY_DATA = {
     records: [
       {
         year: "2025–2026",
-        exchangeDoc: "/documents/DefaultFile_1.pdf",
-        visitsDoc: "/documents/DefaultFile_1.pdf",
-        guestLecturesDoc: "/documents/DefaultFile_1.pdf",
-        collaborativeDoc: "/documents/DefaultFile_1.pdf"
+        exchangeDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        visitsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        guestLecturesDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        collaborativeDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       },
       {
         year: "2024–2025",
-        exchangeDoc: "/documents/DefaultFile_1.pdf",
-        visitsDoc: "/documents/DefaultFile_1.pdf",
-        guestLecturesDoc: "/documents/DefaultFile_1.pdf",
-        collaborativeDoc: "/documents/DefaultFile_1.pdf"
+        exchangeDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        visitsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        guestLecturesDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        collaborativeDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       }
     ]
   },
@@ -1574,19 +1574,19 @@ export const FACULTY_DATA = {
     records: [
       {
         year: "2025–2026",
-        appraisalDoc: "/documents/DefaultFile_1.pdf",
-        annualDoc: "/documents/DefaultFile_1.pdf",
-        indicatorsDoc: "/documents/DefaultFile_1.pdf",
-        feedbackDoc: "/documents/DefaultFile_1.pdf",
-        appraisal360Doc: "/documents/DefaultFile_1.pdf"
+        appraisalDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        annualDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        indicatorsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        feedbackDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        appraisal360Doc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       },
       {
         year: "2024–2025",
-        appraisalDoc: "/documents/DefaultFile_1.pdf",
-        annualDoc: "/documents/DefaultFile_1.pdf",
-        indicatorsDoc: "/documents/DefaultFile_1.pdf",
-        feedbackDoc: "/documents/DefaultFile_1.pdf",
-        appraisal360Doc: "/documents/DefaultFile_1.pdf"
+        appraisalDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        annualDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        indicatorsDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        feedbackDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        appraisal360Doc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       }
     ]
   },
@@ -1608,19 +1608,19 @@ export const FACULTY_DATA = {
     records: [
       {
         year: "2025–2026",
-        welfareDoc: "/documents/DefaultFile_1.pdf",
-        leaveDoc: "/documents/DefaultFile_1.pdf",
-        financialDoc: "/documents/DefaultFile_1.pdf",
-        researchDoc: "/documents/DefaultFile_1.pdf",
-        ictDoc: "/documents/DefaultFile_1.pdf"
+        welfareDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        leaveDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        financialDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        researchDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        ictDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       },
       {
         year: "2024–2025",
-        welfareDoc: "/documents/DefaultFile_1.pdf",
-        leaveDoc: "/documents/DefaultFile_1.pdf",
-        financialDoc: "/documents/DefaultFile_1.pdf",
-        researchDoc: "/documents/DefaultFile_1.pdf",
-        ictDoc: "/documents/DefaultFile_1.pdf"
+        welfareDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        leaveDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        financialDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        researchDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
+        ictDoc: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
       }
     ]
   },
@@ -1806,7 +1806,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Service Rules, Recruitment Code, Ethics & Faculty Governance",
     category: "recruitment",
     year: "2024–2025",
-    fileUrl: "/documents/faculty/Human_Resource_Policy.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/ec73b053cf7dc64b1d13889e24910302edcc4f56.pdf",
     certificatesUrl: "",
     displayOrder: 1,
   },
@@ -1816,7 +1816,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Institutional FDPs, Pedagogical Workshops & Training Modules",
     category: "fdp",
     year: "2025–2026",
-    fileUrl: "/documents/faculty/Faculty_Development_Progra._2025-2026.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/73f0d550644f27d67f5a888ce8e9f3a47958017e.pdf",
     certificatesUrl: "",
     displayOrder: 2,
   },
@@ -1826,8 +1826,8 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Comprehensive FDP Activities, Training Logs & Attendance",
     category: "fdp",
     year: "2024–2025",
-    fileUrl: "/documents/faculty/Faculty_Dev.Programme_s_2024-25.pdf",
-    certificatesUrl: "/documents/faculty/2024-2025_FDPS_&_Seminars_Certifcates.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a51df3e8657af9300b48c95075e5530dafe683ce.pdf",
+    certificatesUrl: "https://cdn.sanity.io/files/fhjwqub5/production/a6039ac9410a911a1b58b0b81d5b823050ad8472.pdf",
     displayOrder: 3,
   },
   {
@@ -1836,7 +1836,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Compendium of faculty honors and journal publications",
     category: "achievements",
     year: "2025–2026",
-    fileUrl: "/documents/DefaultFile_1.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
     certificatesUrl: "",
     displayOrder: 4,
   },
@@ -1846,7 +1846,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Inter-institutional guest faculty exchange initiatives",
     category: "exchange",
     year: "2025–2026",
-    fileUrl: "/documents/DefaultFile_1.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
     certificatesUrl: "",
     displayOrder: 5,
   },
@@ -1856,7 +1856,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Annual self-appraisal report and API score calculation",
     category: "appraisal",
     year: "2025–2026",
-    fileUrl: "/documents/DefaultFile_1.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
     certificatesUrl: "",
     displayOrder: 6,
   },
@@ -1866,7 +1866,7 @@ export const DEFAULT_FACULTY_POLICY_DOCS: FacultyPolicyDocument[] = [
     subtitle: "Maternity, medical, provident fund, and financial support policies",
     category: "welfare",
     year: "2025–2026",
-    fileUrl: "/documents/DefaultFile_1.pdf",
+    fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
     certificatesUrl: "",
     displayOrder: 7,
   },

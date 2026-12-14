@@ -1207,7 +1207,7 @@ export function DepartmentUpdateForm() {
       description: "Custom tabular evidence for NAAC / SSR compliance.",
       columns: ["S. No.", "Academic Year", "Particulars / Event", "Details / Metric", "Document (PDF Link)"],
       rows: [
-        { _key: `row-1`, cells: ["1", "2025–2026", "Sample Particular", "Completed", "/documents/DefaultFile_1.pdf"] }
+        { _key: `row-1`, cells: ["1", "2025–2026", "Sample Particular", "Completed", "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"] }
       ]
     };
     setCustomTables([...customTables, newTable]);

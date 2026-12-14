@@ -223,8 +223,8 @@ export default function PlacementsClientPortal({
     }
     if (placementsData) return [];
     return [
-      { year: "2025–2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf" },
-      { year: "2024–2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf" }
+      { year: "2025–2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/7fec694cb5765dc8fb1fb3e0e3ccf1a51474959e.pdf" },
+      { year: "2024–2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/f1186357efa73af586292267d45ba845273daeaa.pdf" }
     ];
   }, [placementsData]);
   const nypunyamUrl = placementsData
@@ -248,8 +248,8 @@ export default function PlacementsClientPortal({
     }
     if (placementsData) return [];
     return [
-      { year: "2025-2026", title: "Company-wise Placed Students 2025–2026", fileUrl: "/documents/placements/Students palced company wise data 2025-2026.png" },
-      { year: "2024-2025", title: "Placement Statistics Summary 2024–2025", fileUrl: "/documents/placements/2024-2025 Placement statisitcs.png" }
+      { year: "2025-2026", title: "Company-wise Placed Students 2025–2026", fileUrl: "https://cdn.sanity.io/images/fhjwqub5/production/4080fef1bcf6df14fa64cbc04b310f4bf29a6126-1743x902.png" },
+      { year: "2024-2025", title: "Placement Statistics Summary 2024–2025", fileUrl: "https://cdn.sanity.io/images/fhjwqub5/production/b9fac3a09dadb7ecc05024514990b6a59c8dfe25-1791x878.png" }
     ];
   }, [placementsData]);
 
@@ -259,8 +259,8 @@ export default function PlacementsClientPortal({
     }
     if (placementsData) return [];
     return [
-      { year: "2025-2026", title: "Programme-wise Placement Statistics 2025–2026", fileUrl: "/documents/placements/Programmewsie palcement statitics 2025-2026.pdf" },
-      { year: "2024-2025", title: "Programme-wise Placement Statistics 2024–2025", fileUrl: "/documents/placements/Programme Wise Placement statisicts 2024-2025.pdf" }
+      { year: "2025-2026", title: "Programme-wise Placement Statistics 2025–2026", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/69f1f51fec5bf078d99e4f55e54ae260f7f88f13.pdf" },
+      { year: "2024-2025", title: "Programme-wise Placement Statistics 2024–2025", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/6e3fcda2c9257a482c9f551b9b37d3a442ce79d7.pdf" }
     ];
   }, [placementsData]);
 
@@ -282,25 +282,25 @@ export default function PlacementsClientPortal({
       year: "2025-2026",
       title: "Internships & Industry Exposure 2025–2026 Annual Report",
       desc: "Comprehensive documentation of Datavalley digital internships, Ala Hospital clinical immersion, and student industrial visits.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2024-2025",
       title: "Internships & Industry Exposure 2024–2025 Annual Report",
       desc: "Summer training modules, NGO internships, Pidilite industrial chemistry workshops, and field trip documentations.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2023-2024",
       title: "Internships & Industry Exposure 2023–2024 Annual Report",
       desc: "Long-term semester internships, corporate live projects, and hands-on industrial exposure summary.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2022-2023",
       title: "Internships & Industry Exposure 2022–2023 Annual Report",
       desc: "Short-term summer internships, community engagement activities, and industrial visits log.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     }
   ], []);
 
@@ -309,25 +309,25 @@ export default function PlacementsClientPortal({
       year: "2025-2026",
       title: "Competitive Exam Coaching 2025–2026 Syllabus & Annual Report",
       desc: "Dimensions Coaching Centre banking modules, SSC CGL/CHSL aptitude tracks, and AP ICET / PGCET masterclasses.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2024-2025",
       title: "Competitive Exam Coaching 2024–2025 Syllabus & Annual Report",
       desc: "Banking examinations preparation, Teacher Eligibility Test (TET/DSC) modules, and quantitative reasoning drills.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2023-2024",
       title: "Competitive Exam Coaching 2023–2024 Syllabus & Annual Report",
       desc: "UPSC / APPSC Foundation lectures, reasoning bootcamps, and competitive entrance test mock evaluations.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     },
     {
       year: "2022-2023",
       title: "Competitive Exam Coaching 2022–2023 Syllabus & Annual Report",
       desc: "General studies coaching, mental ability workshops, and higher education competitive guidance report.",
-      fileUrl: "/documents/placements/Training & Placement Cell.pdf"
+      fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/376b081e8968bcb7387bc3bf73f4ce4273ea25bd.pdf"
     }
   ], []);
 
@@ -600,7 +600,7 @@ export default function PlacementsClientPortal({
   };
 
   // Default fallback PDF
-  const DEFAULT_PDF = "/documents/DefaultFile_1.pdf";
+  const DEFAULT_PDF = "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf";
 
   // Smooth scroll to section on initial load or slug change
   useEffect(() => {

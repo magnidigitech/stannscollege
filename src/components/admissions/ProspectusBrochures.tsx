@@ -49,7 +49,7 @@ export function ProspectusBrochures() {
           <div className="flex flex-col sm:flex-row gap-4 w-full md:w-fit pt-2 border-t border-slate-50">
             <button 
               onClick={() => {
-                setPreviewUrl("/documents/admissions/Prospectus 2025-26.pdf");
+                setPreviewUrl("https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf");
                 setPreviewTitle("St. Ann's Comprehensive Prospectus");
               }}
               className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#002147] hover:bg-[#0a3c74] text-white text-[15px] md:text-base font-black rounded-[1.25rem] shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
@@ -57,7 +57,7 @@ export function ProspectusBrochures() {
               <Eye className="h-5 w-5" /> View Online
             </button>
             <a 
-              href="/documents/admissions/Prospectus 2025-26.pdf"
+              href="https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf"
               download
               className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] md:text-base font-black rounded-[1.25rem] border border-slate-200/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
             >
@@ -78,8 +78,8 @@ export function ProspectusBrochures() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[
-            { title: "Institutional Overview Brochure", img: "/documents/admissions/Pamphlets.jpg" },
-            { title: "Core Highlights & Stats Pamphlet", img: "/documents/admissions/Pamphlets-WA0006.jpg" }
+            { title: "Institutional Overview Brochure", img: "https://cdn.sanity.io/images/fhjwqub5/production/6c71e055f34fd1dc315015cd94335fc9f9fdb789-900x518.webp" },
+            { title: "Core Highlights & Stats Pamphlet", img: "https://cdn.sanity.io/images/fhjwqub5/production/6c71e055f34fd1dc315015cd94335fc9f9fdb789-900x518.webp" }
           ].map((b, i) => (
             <div key={i} className="bg-white border border-slate-200 rounded-[2.5rem] p-6 md:p-8 flex flex-col gap-6 shadow-sm hover:shadow-md hover:border-indigo-100 transition-all group">
               <div className="aspect-[16/10] w-full rounded-2xl border border-slate-200 overflow-hidden relative">

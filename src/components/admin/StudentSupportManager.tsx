@@ -76,7 +76,7 @@ import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
 
 import { STUDENT_SUPPORT_DATA } from "@/components/student-support/staticData";
 
-const DEFAULT_PDF = "/documents/DefaultFile_1.pdf";
+const DEFAULT_PDF = "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf";
 
 interface DocRecord {
 

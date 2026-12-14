@@ -419,7 +419,7 @@ export function ResearchManager({
 
   const openPdf = (url?: string, title?: string) => {
 
-    const targetUrl = url && url.trim() !== "" ? url : "/documents/DefaultFile_1.pdf";
+    const targetUrl = url && url.trim() !== "" ? url : "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf";
 
     setPreviewPdf({
 

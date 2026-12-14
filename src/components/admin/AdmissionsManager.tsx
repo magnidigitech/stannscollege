@@ -1931,19 +1931,19 @@ export function AdmissionsManager({
 
                   year: "2027-2028",
 
-                  affiliationDocUrl: "/documents/DefaultFile_1.pdf",
+                  affiliationDocUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
 
                   affiliationDocTitle: "Affiliation Orders",
 
-                  sanctionedIntakeDocUrl: "/documents/DefaultFile_1.pdf",
+                  sanctionedIntakeDocUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
 
                   sanctionedIntakeDocTitle: "Sanctioned Intake Orders",
 
-                  admittedStudentsDocUrl: "/documents/DefaultFile_1.pdf",
+                  admittedStudentsDocUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
 
                   admittedStudentsDocTitle: "Admitted Students List",
 
-                  categoryAdmissionsDocUrl: "/documents/DefaultFile_1.pdf",
+                  categoryAdmissionsDocUrl: "https://cdn.sanity.io/files/fhjwqub5/production/59eac8514a28af0bffd4a41f8b78cc34c2f7c9ca.pdf",
 
                   categoryAdmissionsDocTitle: "Category Admissions",
 

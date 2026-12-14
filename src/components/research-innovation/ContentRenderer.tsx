@@ -123,7 +123,7 @@ export const ContentRenderer = ({ slug }: { slug: string }) => {
       title: "Institution Innovation Cell",
       desc: "Encouraging a collaborative ecosystem of student innovation challenges, project expos, and startup ideas.",
       docs: [
-        { title: "Institution Innovation Cell Policy", fileUrl: "/documents/research/institution_innovation_cell_policy.pdf" },
+        { title: "Institution Innovation Cell Policy", fileUrl: "https://cdn.sanity.io/files/fhjwqub5/production/d8b5667068ced17b581ab10c1886d5b848473884.pdf" },
         { title: "Institution Innovation Council Status", fileUrl: "/documents/research/9.institution_innovation_gouncil.pdf" }
       ]
     },

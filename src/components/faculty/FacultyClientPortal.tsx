@@ -46,7 +46,7 @@ import {
   calculateFacultyExperience
 } from "@/components/faculty/staticData";
 
-const DEFAULT_PDF = "/documents/faculty/Faculty_Website_Profile_View.pdf";
+const DEFAULT_PDF = "https://cdn.sanity.io/files/fhjwqub5/production/a5cc8b02ea9f5ed54120be72456ed508f0046500.pdf";
 
 const FACULTY_SIDEBAR_CATEGORIES: SidebarCategory[] = [
   {
