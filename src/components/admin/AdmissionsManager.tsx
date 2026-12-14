@@ -252,6 +252,9 @@ export function AdmissionsManager({
             documents: {
               ...prev.documents,
               [field]: uploadedUrl,
+              ...(field === "prospectusPdf" && json.asset?._id
+                ? { prospectusAssetId: json.asset._id }
+                : {}),
             },
           }));
         }
@@ -1317,36 +1320,34 @@ export function AdmissionsManager({
 
               <div className="flex flex-col gap-1.5">
 
-                <span className="text-xs font-black uppercase text-indigo-700">Publication</span>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-black uppercase text-indigo-700">Publication</span>
+                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    Synced with Home Prospectus
+                  </span>
+                </div>
 
                 <h4 className="font-outfit font-black text-base text-slate-800">
-
-                  Comprehensive Prospectus PDF
-
+                  {data.documents?.prospectusTitle || "Comprehensive Prospectus PDF"}
                 </h4>
 
-                <p className="text-slate-600 text-xs truncate">{data.documents?.prospectusPdf || "None"}</p>
+                <p className="text-slate-600 text-xs truncate">{data.documents?.prospectusPdf || "Will be updated soon (none uploaded)"}</p>
 
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200">
 
                 <button
-
+                  type="button"
+                  disabled={!data.documents?.prospectusPdf}
                   onClick={() =>
-
+                    data.documents?.prospectusPdf &&
                     setPreviewFile({
-
                       url: data.documents.prospectusPdf,
-
-                      title: "Prospectus Preview",
-
+                      title: data.documents.prospectusTitle || "Prospectus Preview",
                     })
-
                   }
-
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs"
-
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
 
                   <Eye className="h-3.5 w-3.5" />

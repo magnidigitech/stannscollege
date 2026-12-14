@@ -53,9 +53,13 @@ export default function CollegeMagazinesSection({ magazines }: CollegeMagazinesS
     });
 
     return list.sort((a, b) => {
+      const yearA = (a.academicYear || "").trim();
+      const yearB = (b.academicYear || "").trim();
+      if (yearA !== yearB) {
+        return sortLatestFirst ? yearB.localeCompare(yearA) : yearA.localeCompare(yearB);
+      }
       const orderA = a.displayOrder ?? 999;
       const orderB = b.displayOrder ?? 999;
-      // displayOrder 1 is latest (2025-2026), 8 is oldest (2016-2017)
       return sortLatestFirst ? orderA - orderB : orderB - orderA;
     });
   }, [magazines, selectedYear, searchQuery, sortLatestFirst]);
@@ -219,9 +223,17 @@ export default function CollegeMagazinesSection({ magazines }: CollegeMagazinesS
                       {/* Magazine Edition / Title */}
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3.5">
-                          <div className="h-10 w-10 rounded-xl bg-[#002147]/5 border border-[#002147]/10 flex items-center justify-center text-[#002147] shrink-0 group-hover:bg-[#002147] group-hover:text-white transition-colors">
-                            <BookOpen className="h-4 w-4" />
-                          </div>
+                          {mag.coverUrl ? (
+                            <img
+                              src={mag.coverUrl}
+                              alt={mag.title}
+                              className="h-12 w-10 rounded-xl object-cover border border-slate-200 shrink-0 shadow-2xs"
+                            />
+                          ) : (
+                            <div className="h-10 w-10 rounded-xl bg-[#002147]/5 border border-[#002147]/10 flex items-center justify-center text-[#002147] shrink-0 group-hover:bg-[#002147] group-hover:text-white transition-colors">
+                              <BookOpen className="h-4 w-4" />
+                            </div>
+                          )}
                           <div>
                             <span className="font-outfit text-sm sm:text-base font-bold text-slate-900 block leading-tight group-hover:text-[#002147] transition-colors">
                               {mag.title}
@@ -304,9 +316,19 @@ export default function CollegeMagazinesSection({ magazines }: CollegeMagazinesS
                     </span>
                   </div>
 
-                  <div className="h-10 w-10 rounded-xl bg-[#002147]/5 border border-[#002147]/10 flex items-center justify-center text-[#002147] mb-3 group-hover:bg-[#002147] group-hover:text-white transition-colors">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
+                  {mag.coverUrl ? (
+                    <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 mb-3">
+                      <img
+                        src={mag.coverUrl}
+                        alt={mag.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-10 w-10 rounded-xl bg-[#002147]/5 border border-[#002147]/10 flex items-center justify-center text-[#002147] mb-3 group-hover:bg-[#002147] group-hover:text-white transition-colors">
+                      <BookOpen className="h-5 w-5" />
+                    </div>
+                  )}
 
                   <h3 className="font-outfit text-base font-bold text-slate-900 leading-snug">
                     {mag.title}

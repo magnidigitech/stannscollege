@@ -354,11 +354,13 @@ export function QuickDrawersManager({
 
       setUploadingPdf(true);
 
+      const isImgFile = file.type.startsWith("image/");
+
       const data = new FormData();
 
       data.append("file", file);
 
-      data.append("type", "file");
+      data.append("type", isImgFile ? "image" : "file");
 
 
 
@@ -389,6 +391,8 @@ export function QuickDrawersManager({
           pdfAssetId: json.asset._id,
 
           fileAssetId: json.asset._id,
+
+          ...(activeTab === "brochures" ? { isImage: file.type.startsWith("image/") } : {}),
 
         }));
 
@@ -480,6 +484,8 @@ export function QuickDrawersManager({
 
   const handleOpenAdd = () => {
 
+    setErrorMessage(null);
+
     setModalMode("add");
 
     setEditingItem(null);
@@ -516,8 +522,8 @@ export function QuickDrawersManager({
 
       fileAssetId: "",
 
-      isImage: false,
-
+      highlights: [],
+      isImage: false,
     });
 
     setIsModalOpen(true);
@@ -530,6 +536,8 @@ export function QuickDrawersManager({
 
   const handleOpenEdit = (item: any) => {
 
+    setErrorMessage(null);
+
     setModalMode("edit");
 
     setEditingItem(item);
@@ -540,10 +548,9 @@ export function QuickDrawersManager({
 
       academicYear: item.academicYear || item.year || "2025-2026",
 
-      fileUrl: item.fileUrl || item.pdfUrl || "",
-
-      coverUrl: item.coverUrl || "",
-
+      highlights: Array.isArray(item.highlights) ? item.highlights : [],
+      fileUrl: item.fileUrl || item.pdfUrl || "",
+      coverUrl: item.coverUrl || "",
     });
 
     setIsModalOpen(true);
@@ -560,6 +567,16 @@ export function QuickDrawersManager({
       const selectedMonth = toMonthInputValue(formData.month, formData.academicYear || formData.year);
       if (selectedMonth > getCurrentMaxMonth()) {
         setErrorMessage("Publication month cannot be in the future.");
+        return;
+      }
+    }
+    if (activeTab === "handbooks") {
+      if (!(formData.academicYear || formData.year || "").trim()) {
+        setErrorMessage("Academic Year is required for Student Handbooks.");
+        return;
+      }
+      if (!(formData.fileUrl || formData.pdfUrl || "").trim()) {
+        setErrorMessage("Please upload the Student Handbook PDF file using Upload New PDF File.");
         return;
       }
     }
@@ -1124,15 +1141,7 @@ export function QuickDrawersManager({
 
                           </span>
 
-                        ) : (
-
-                          <span className="text-[10px] text-slate-400 font-semibold">
-
-                            Archive Edition
-
-                          </span>
-
-                        )}
+                        ) : null}
 
                       </td>
 
@@ -1282,7 +1291,12 @@ export function QuickDrawersManager({
 
 
 
-            <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4">
+            <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4">
+              {errorMessage && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+                  {errorMessage}
+                </div>
+              )}
 
               <div>
 
@@ -1312,32 +1326,109 @@ export function QuickDrawersManager({
 
 
 
-              {activeTab === "brochures" && (
-
-                <div>
-
-                  <label className="text-xs font-bold text-slate-700 block mb-1">
-
-                    Subtitle / Tagline
-
-                  </label>
-
-                  <input
-
-                    type="text"
-
-                    placeholder="e.g. Campus Infrastructure & Facilities"
-
-                    value={formData.subtitle || ""}
-
-                    onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
-
-                  />
-
-                </div>
-
+              {activeTab === "brochures" && (
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      Subtitle / Tagline
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Campus Infrastructure & Facilities"
+                      value={formData.subtitle || ""}
+                      onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold text-slate-700 block mb-1">
+                        Category
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. College, Admissions, UG, PG"
+                        value={formData.category || ""}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-slate-700 block mb-1">
+                        Publication Type
+                      </label>
+                      <select
+                        value={formData.isImage ? "image" : "pdf"}
+                        onChange={(e) => setFormData({ ...formData, isImage: e.target.value === "image" })}
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-bold focus:outline-none focus:border-blue-500 focus:bg-white cursor-pointer"
+                      >
+                        <option value="pdf">PDF Brochure</option>
+                        <option value="image">Image Flyer</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      Card Description
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="Short summary displayed on the Brochures card..."
+                      value={formData.description || ""}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "prospectus" && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3.5 bg-sky-50/70 border border-sky-200 rounded-2xl">
+                    <div>
+                      <span className="text-xs font-bold text-slate-800 block">Current Official Edition</span>
+                      <span className="text-[11px] text-slate-500">Show the &quot;Current Official Edition&quot; highlight badge on the website.</span>
+                    </div>
+                    <label className="inline-flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(formData.isCurrent)}
+                        onChange={(e) => setFormData({ ...formData, isCurrent: e.target.checked })}
+                        className="h-4 w-4 rounded border-slate-300 text-[#002147] focus:ring-blue-500 cursor-pointer"
+                      />
+                      <span className="text-xs font-bold text-[#002147]">Current</span>
+                    </label>
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      Prospectus Description
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="Summary displayed on the Official College Prospectus section..."
+                      value={formData.description || ""}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      Key Highlights (One per line, Optional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder={"Curriculum Architecture & Course Outcomes\nEligibility & Seat Allocation Matrix\nCampus Facilities & Student Welfare"}
+                      value={Array.isArray(formData.highlights) ? formData.highlights.join("\n") : ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          highlights: e.target.value.split("\n"),
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                    />
+                  </div>
+                </div>
               )}
 
 
@@ -1473,7 +1564,7 @@ export function QuickDrawersManager({
 
                     ref={pdfInputRef}
 
-                    accept=".pdf,.doc,.docx"
+                    accept={activeTab === "brochures" ? ".pdf,.doc,.docx,image/*" : ".pdf,.doc,.docx"}
 
                     className="hidden"
 
@@ -1505,22 +1596,13 @@ export function QuickDrawersManager({
 
 
 
-                  <input
-
-                    type="text"
-
-                    placeholder="or enter file URL / path (/documents/...)"
-
-                    value={formData.fileUrl || formData.pdfUrl || ""}
-
-                    onChange={(e) =>
-
-                      setFormData({ ...formData, fileUrl: e.target.value, pdfUrl: e.target.value })
-
-                    }
-
-                    className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500"
-
+                  <input
+                    type="text"
+                    readOnly
+                    placeholder="Use the Upload button to attach a file"
+                    value={formData.fileUrl || formData.pdfUrl || ""}
+                    className="flex-1 px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-500 font-medium cursor-not-allowed focus:outline-none"
+                    title="Please use the Upload button to attach or replace this file"
                   />
 
                 </div>
@@ -1593,18 +1675,13 @@ export function QuickDrawersManager({
 
 
 
-                    <input
-
-                      type="text"
-
-                      placeholder="or enter image URL..."
-
-                      value={formData.coverUrl || ""}
-
-                      onChange={(e) => setFormData({ ...formData, coverUrl: e.target.value })}
-
-                      className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 font-medium focus:outline-none focus:border-blue-500"
-
+                    <input
+                      type="text"
+                      readOnly
+                      placeholder="Use the Upload Cover Image button"
+                      value={formData.coverUrl || ""}
+                      className="flex-1 px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-500 font-medium cursor-not-allowed focus:outline-none"
+                      title="Please use the Upload Cover Image button to attach an image"
                     />
 
                   </div>

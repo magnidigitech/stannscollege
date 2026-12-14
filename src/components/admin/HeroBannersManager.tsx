@@ -436,21 +436,29 @@ export function HeroBannersManager() {
 
 
 
+    const rawOrder = Number(editingBanner.displayOrder);
+
+    const maxPos = isEditingExisting && editIndex !== null ? updatedList.length : updatedList.length + 1;
+
+    const targetOrder = Number.isFinite(rawOrder) && rawOrder >= 1 ? Math.min(Math.floor(rawOrder), maxPos) : maxPos;
+
+
+
     if (isEditingExisting && editIndex !== null) {
 
-      // Update existing item in local list
-
-      updatedList[editIndex] = {
+      const updatedItem: HeroBannerItem = {
 
         ...editingBanner,
 
-        title: editingBanner.title?.trim() || `Banner ${editIndex + 1}`,
+        title: editingBanner.title?.trim() || `Banner ${targetOrder}`,
 
       };
 
-    } else {
+      updatedList.splice(editIndex, 1);
 
-      // Add new banner to list
+      updatedList.splice(targetOrder - 1, 0, updatedItem);
+
+    } else {
 
       const newBanner: HeroBannerItem = {
 
@@ -458,13 +466,13 @@ export function HeroBannersManager() {
 
         _id: `new-${Date.now()}`,
 
-        title: editingBanner.title?.trim() || `Banner ${banners.length + 1}`,
+        title: editingBanner.title?.trim() || `Banner ${targetOrder}`,
 
-        displayOrder: banners.length + 1,
+        displayOrder: targetOrder,
 
       };
 
-      updatedList.push(newBanner);
+      updatedList.splice(targetOrder - 1, 0, newBanner);
 
     }
 
@@ -523,6 +531,30 @@ export function HeroBannersManager() {
         .filter((_, idx) => idx !== deletingBanner.index)
 
         .map((b, i) => ({ ...b, displayOrder: i + 1 }));
+
+
+
+      if (updated.some((b) => b._id && !b._id.startsWith("new-"))) {
+
+        const reorderRes = await fetch("/api/admin/hero-banners", {
+
+          method: "POST",
+
+          headers: { "Content-Type": "application/json" },
+
+          body: JSON.stringify({ banners: updated }),
+
+        });
+
+        const reorderJson = await reorderRes.json();
+
+        if (!reorderJson.success) {
+
+          throw new Error(reorderJson.error || "Banner deleted, but failed to update remaining order.");
+
+        }
+
+      }
 
 
 

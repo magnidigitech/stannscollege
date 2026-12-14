@@ -82,25 +82,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Sync to local JSON
-    try {
-      const jsonPath = path.join(process.cwd(), "src", "data", "campus-life.json");
-      fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2), "utf8");
-    } catch (writeErr) {
-      console.warn("Failed to write local campus-life.json:", writeErr);
-    }
-
-    // 2. Persist to Sanity singleton
-    try {
-      const client = getSanityClient();
-      await client.createOrReplace({
-        _id: DOC_ID,
-        _type: "campusLifeSingleton",
-        data: data,
-      });
-    } catch (sanityErr: any) {
-      console.warn("Sanity persistence notice (local JSON successfully updated):", sanityErr.message);
-    }
+    const client = getSanityClient();
+    await client.createOrReplace({
+      _id: DOC_ID,
+      _type: "campusLifeSingleton",
+      data: data,
+    });
 
     return NextResponse.json({
       success: true,

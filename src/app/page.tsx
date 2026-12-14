@@ -1096,13 +1096,28 @@ export default function HomePage() {
                       : "absolute inset-0 opacity-0 z-0 pointer-events-none"
                   } w-full sm:absolute sm:inset-0 sm:h-full transition-opacity duration-1000 ease-in-out`}
                 >
-                  {slide.linkUrl || slide.cta1Link ? (
-                    <Link href={slide.linkUrl || slide.cta1Link} className="block w-full sm:h-full">
-                      {slideImg}
-                    </Link>
-                  ) : (
-                    slideImg
-                  )}
+                  {(() => {
+                    const bannerHref = (slide.linkUrl || slide.cta1Link || "").trim();
+                    if (!bannerHref) return slideImg;
+                    const isExternal = /^https?:\/\//i.test(bannerHref);
+                    if (isExternal) {
+                      return (
+                        <a
+                          href={bannerHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full sm:h-full"
+                        >
+                          {slideImg}
+                        </a>
+                      );
+                    }
+                    return (
+                      <Link href={bannerHref} className="block w-full sm:h-full">
+                        {slideImg}
+                      </Link>
+                    );
+                  })()}
                 </div>
               );
             })}
@@ -2390,9 +2405,11 @@ export default function HomePage() {
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-black uppercase tracking-wider border border-sky-200">
                                   <Star className="h-3.5 w-3.5 fill-sky-600 text-sky-600" /> Academic Session {pros.academicYear}
                                 </span>
-                                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
-                                  {pros.isCurrent ? "Current Official Edition" : "Official Edition"}
-                                </span>
+                                {pros.isCurrent && (
+                                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                                    Current Official Edition
+                                  </span>
+                                )}
                               </div>
 
                               <h3 className="font-outfit text-2xl sm:text-3xl font-black text-[#002147] tracking-tight leading-snug">
@@ -2458,9 +2475,11 @@ export default function HomePage() {
                           className="bg-white rounded-3xl p-6 border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
                         >
                           <div className="flex flex-col gap-3.5">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider w-fit">
-                              Archive Edition • {pros.academicYear}
-                            </span>
+                            {pros.academicYear && (
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider w-fit">
+                                {pros.academicYear}
+                              </span>
+                            )}
 
                             <h4 className="font-outfit text-xl font-bold text-slate-900 leading-snug">
                               {pros.title}

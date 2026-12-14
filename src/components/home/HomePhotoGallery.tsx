@@ -49,8 +49,18 @@ interface HomePhotoGalleryProps {
   galleries?: HomeGalleryDoc[];
 }
 
+const EMPTY_CAMPUS_LIFE: CampusLifeData = {
+  sectionTitle: "Life at St. Ann's College",
+  sectionSubtitle: "Campus Tour & Gallery",
+  sectionDescription:
+    "Glimpses of academic conventions, cultural festivities, sports meets, and student initiatives on campus.",
+  videos: [],
+  gallery: [],
+};
+
 export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryProps) {
-  const [campusData, setCampusData] = useState<CampusLifeData>(defaultCampusLife as CampusLifeData);
+  const [campusData, setCampusData] = useState<CampusLifeData>(EMPTY_CAMPUS_LIFE);
+  const [campusLoaded, setCampusLoaded] = useState(false);
 
   // Fetch latest dynamic campus life data from API
   useEffect(() => {
@@ -62,8 +72,12 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
         if (isMounted && json.success && json.data) {
           setCampusData(json.data);
         }
-      } catch (err) {
-        // Keep defaultCampusLife fallback
+      } catch {
+        // Leave empty state on network failure
+      } finally {
+        if (isMounted) {
+          setCampusLoaded(true);
+        }
       }
     }
     loadCampusLife();
@@ -72,39 +86,29 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
     };
   }, []);
 
-  // Determine active video (defaulting to the first active video or initial)
-  const activeVideo =
+  // Active video purely from live Sanity Campus Life data (no hardcoded YouTube fallback)
+  const activeVideo: CampusVideoItem | null =
     campusData?.videos?.find((v) => v.isActive) ||
     campusData?.videos?.[0] ||
-    defaultCampusLife.videos[0];
+    null;
 
   const [selectedModalVideo, setSelectedModalVideo] = useState<CampusVideoItem | null>(null);
   const currentVideo = selectedModalVideo || activeVideo;
-  const ytId = extractYouTubeId(currentVideo.youtubeId || currentVideo.youtubeUrl);
+  const ytId = currentVideo ? extractYouTubeId(currentVideo.youtubeId || currentVideo.youtubeUrl) : "";
 
-  // Prioritize dynamic campusData.gallery from Admin Portal, fallback to legacy Sanity galleries or defaults
+  // Live Campus Life photos purely from Sanity Admin Portal data
   const allImages: GalleryImageItem[] = React.useMemo(() => {
-    if (campusData?.gallery && campusData.gallery.length > 0) {
-      return [...campusData.gallery]
-        .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
-        .filter((g) => g.imageUrl)
-        .map((g) => ({
-          id: g.id,
-          imageUrl: g.imageUrl,
-          caption: g.caption,
-          category: g.category,
-        }));
-    }
-    if (galleries && galleries.length > 0) {
-      const sanityImgs = galleries.flatMap((g) => g.images || []).filter((img) => img.imageUrl);
-      if (sanityImgs.length > 0) return sanityImgs;
-    }
-    return defaultCampusLife.gallery.map((g) => ({
-      imageUrl: g.imageUrl,
-      caption: g.caption,
-      category: g.category,
-    }));
-  }, [galleries, campusData]);
+    if (!Array.isArray(campusData?.gallery)) return [];
+    return [...campusData.gallery]
+      .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+      .filter((g) => g.imageUrl)
+      .map((g) => ({
+        id: g.id,
+        imageUrl: g.imageUrl,
+        caption: g.caption,
+        category: g.category,
+      }));
+  }, [campusData]);
 
   const displayImages = allImages;
 
@@ -167,6 +171,7 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
   }, [ytId]);
 
   const handleOpenVideoModal = () => {
+    if (!activeVideo) return;
     setSelectedModalVideo(activeVideo);
     let currentSec = 0;
     try {
@@ -241,10 +246,30 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
           </div>
         </div>
 
-        {/* Dynamic Grid: Video takes 3 cols x 2 rows */}
+        {/* Dynamic Grid or Loading / Empty States */}
+        {!campusLoaded ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div className="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 min-h-[220px] sm:min-h-[380px] lg:min-h-[400px] rounded-2xl bg-slate-800/70 border border-white/10 animate-pulse" />
+            {[0, 1, 2, 3, 4, 5].map((s) => (
+              <div
+                key={s}
+                className="h-40 sm:h-48 rounded-2xl bg-slate-800/70 border border-white/10 animate-pulse"
+              />
+            ))}
+          </div>
+        ) : !activeVideo && displayImages.length === 0 ? (
+          <div className="rounded-3xl bg-slate-900/70 border border-white/10 p-12 text-center text-slate-300">
+            <Camera className="h-9 w-9 mx-auto mb-3 text-indigo-400/80" />
+            <p className="font-outfit font-bold text-base text-white">Will be updated soon</p>
+            <p className="text-xs text-slate-400 mt-1">
+              Campus tour videos and event gallery highlights will be published here shortly.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           
           {/* YouTube Video Feature Block (Video playing live inside the card) */}
+          {activeVideo ? (
           <div
             onClick={handleOpenVideoModal}
             className="group relative col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 rounded-2xl overflow-hidden bg-slate-950 border border-rose-500/30 cursor-pointer shadow-2xl hover:border-rose-400/80 hover:shadow-rose-900/30 transition-all duration-500 flex flex-col justify-between min-h-[220px] sm:min-h-[380px] lg:min-h-[400px]"
@@ -288,9 +313,21 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
               )}
             </div>
           </div>
+          ) : (
+            <div className="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 rounded-2xl bg-slate-900/80 border border-white/10 p-8 flex flex-col items-center justify-center text-center min-h-[220px] sm:min-h-[380px] lg:min-h-[400px]">
+              <Video className="h-8 w-8 text-rose-400/70 mb-2" />
+              <p className="font-outfit font-bold text-sm text-white">Campus video tour will be updated soon</p>
+            </div>
+          )}
 
           {/* Remaining Photo Gallery Images (show first 4 on mobile with View All toggle; all visible on desktop) */}
-          {displayImages.map((img, idx) => (
+          {displayImages.length === 0 ? (
+            <div className="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-3 lg:row-span-2 rounded-2xl bg-slate-900/60 border border-dashed border-white/15 p-8 flex flex-col items-center justify-center text-center min-h-[220px]">
+              <Camera className="h-7 w-7 text-indigo-400/70 mb-2" />
+              <p className="font-outfit font-bold text-sm text-white">Campus photos will be updated soon</p>
+            </div>
+          ) : (
+            displayImages.map((img, idx) => (
             <div
               key={idx}
               onClick={() => setLightboxIndex(idx)}
@@ -312,8 +349,10 @@ export default function HomePhotoGallery({ galleries = [] }: HomePhotoGalleryPro
                 </span>
               </div>
             </div>
-          ))}
+          ))
+          )}
         </div>
+        )}
 
         {/* Mobile View All / Show Less Toggle */}
         {displayImages.length > 4 && (

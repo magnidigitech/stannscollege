@@ -294,7 +294,9 @@ export async function POST(req: NextRequest) {
         description: item.description || "",
         isCurrent: item.isCurrent !== false,
         displayOrder: Number(item.displayOrder) || 1,
-        highlights: Array.isArray(item.highlights) ? item.highlights : [],
+        highlights: Array.isArray(item.highlights)
+          ? item.highlights.map((h: any) => String(h || "").trim()).filter(Boolean)
+          : [],
         ...(item.assetId && {
           file: { _type: "file", asset: { _type: "reference", _ref: item.assetId } },
         }),
@@ -397,7 +399,9 @@ export async function PUT(req: NextRequest) {
         description: item.description,
         isCurrent: Boolean(item.isCurrent),
         displayOrder: Number(item.displayOrder) || 1,
-        highlights: Array.isArray(item.highlights) ? item.highlights : [],
+        highlights: Array.isArray(item.highlights)
+          ? item.highlights.map((h: any) => String(h || "").trim()).filter(Boolean)
+          : [],
         ...(item.assetId && {
           file: { _type: "file", asset: { _type: "reference", _ref: item.assetId } },
         }),

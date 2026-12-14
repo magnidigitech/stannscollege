@@ -1159,7 +1159,7 @@ export default function AdmissionsClientPortal({
 
                     <div className="p-2.5 sm:p-3.5 space-y-3 transition-colors duration-200" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
                       
-                      {/* College Prospectus 2025-26 */}
+                      {/* College Prospectus */}
                       <div
                         id="sec-prospectus-view"
                         className="scroll-mt-52 border-2 border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col gap-4 bg-white"
@@ -1170,34 +1170,54 @@ export default function AdmissionsClientPortal({
                           </span>
                           <div>
                             <h4 className="font-outfit text-blue-600 font-extrabold text-base md:text-lg uppercase tracking-wider">
-                              College Prospectus 2025–26
+                              {admissionDocuments.prospectusTitle
+                                ? `${admissionDocuments.prospectusTitle}${admissionDocuments.prospectusYear ? ` (${admissionDocuments.prospectusYear})` : ""}`
+                                : "College Prospectus"}
                             </h4>
                             <p className="text-xs text-slate-500 font-medium">Comprehensive Institutional Academic Handbook &amp; Guidelines</p>
                           </div>
                         </div>
 
                         <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">
-                          The College Prospectus contains in-depth information about the institution&apos;s history, vision, academic curriculum, faculty credentials, campus infrastructure, student welfare cells, code of conduct, and fee structures.
+                          {admissionDocuments.prospectusDescription ||
+                            "The College Prospectus contains in-depth information about the institution's history, vision, academic curriculum, faculty credentials, campus infrastructure, student welfare cells, code of conduct, and fee structures."}
                         </p>
 
-                        <div className="flex flex-wrap gap-3 pt-2">
-                          <button
-                            type="button"
-                            onClick={() => openPdf(admissionDocuments.prospectusPdf || DEFAULT_PDF, "College Prospectus 2025–26")}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#002147] hover:bg-[#0c478a] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                          >
-                            <Eye className="h-4 w-4 text-amber-300" />
-                            <span>View Prospectus PDF</span>
-                          </button>
-                          <a
-                            href={getCleanPdfUrl(admissionDocuments.prospectusPdf || DEFAULT_PDF, "College Prospectus 2025–26", true)}
-                            download
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
-                          >
-                            <Download className="h-4 w-4" />
-                            <span>Download PDF</span>
-                          </a>
-                        </div>
+                        {admissionDocuments.prospectusPdf ? (
+                          <div className="flex flex-wrap gap-3 pt-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openPdf(
+                                  admissionDocuments.prospectusPdf,
+                                  admissionDocuments.prospectusTitle || "College Prospectus"
+                                )
+                              }
+                              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#002147] hover:bg-[#0c478a] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            >
+                              <Eye className="h-4 w-4 text-amber-300" />
+                              <span>View Prospectus PDF</span>
+                            </button>
+                            <a
+                              href={getCleanPdfUrl(
+                                admissionDocuments.prospectusPdf,
+                                admissionDocuments.prospectusTitle || "College Prospectus",
+                                true
+                              )}
+                              download
+                              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                            >
+                              <Download className="h-4 w-4" />
+                              <span>Download PDF</span>
+                            </a>
+                          </div>
+                        ) : (
+                          <div className="pt-2">
+                            <span className="inline-flex items-center px-4 py-2 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs font-bold text-slate-500">
+                              Will be updated soon
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Admissions Pamphlets & Brochures */}

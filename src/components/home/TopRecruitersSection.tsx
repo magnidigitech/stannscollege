@@ -98,10 +98,23 @@ interface TopRecruitersSectionProps {
   customConfig?: any;
 }
 
+interface CompanyWiseStatItem {
+  year?: string;
+  title?: string;
+  fileUrl?: string;
+}
+
+interface PlacementStatsData {
+  selections2024_25?: string;
+  selections2025_26?: string;
+  companyWiseStats?: CompanyWiseStatItem[];
+}
+
 export default function TopRecruitersSection({ customConfig }: TopRecruitersSectionProps) {
   const [statsModalOpen, setStatsModalOpen] = useState(false);
-  const [selectedYear, setSelectedYear] = useState<"2024-25" | "2025-26">("2024-25");
+  const [selectedStatIdx, setSelectedStatIdx] = useState(0);
   const [liveRecruiters, setLiveRecruiters] = useState<Recruiter[]>([]);
+  const [liveStats, setLiveStats] = useState<PlacementStatsData | null>(null);
   const [recruitersLoaded, setRecruitersLoaded] = useState(false);
 
   useEffect(() => {
@@ -111,8 +124,13 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
         const res = await fetch("/api/placements", { cache: "no-store" });
         const json = await res.json();
         const rawList = json?.data?.recruiters;
-        if (isMounted && json?.success && Array.isArray(rawList)) {
-          setLiveRecruiters(rawList.map((item: any, idx: number) => mapAdminRecruiter(item, idx)));
+        if (isMounted && json?.success) {
+          if (Array.isArray(rawList)) {
+            setLiveRecruiters(rawList.map((item: any, idx: number) => mapAdminRecruiter(item, idx)));
+          }
+          if (json?.data?.statistics) {
+            setLiveStats(json.data.statistics);
+          }
         }
       } catch {
         // Leave empty state on network failure
@@ -127,6 +145,17 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
       isMounted = false;
     };
   }, []);
+
+  const companyWiseStats = useMemo(() => {
+    const list = liveStats?.companyWiseStats;
+    return Array.isArray(list) ? list.filter((item) => item?.fileUrl) : [];
+  }, [liveStats]);
+
+  useEffect(() => {
+    if (selectedStatIdx >= companyWiseStats.length && companyWiseStats.length > 0) {
+      setSelectedStatIdx(0);
+    }
+  }, [companyWiseStats.length, selectedStatIdx]);
 
   const { row1Loop, row2Loop } = useMemo(() => {
     if (liveRecruiters.length === 0) {
@@ -216,25 +245,33 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
 
           {/* Quick Metrics & Actions (Compact 2-col row + full CTA on mobile; inline on desktop) */}
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
-            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
-                <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            {(liveStats?.selections2024_25 === undefined || liveStats.selections2024_25.trim() !== "") && (
+              <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
+                  <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2024–25 Selections</p>
+                  <p className="text-sm sm:text-base font-black text-slate-900 leading-tight">
+                    {liveStats ? liveStats.selections2024_25 : "173 Placed"}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2024–25 Selections</p>
-                <p className="text-sm sm:text-base font-black text-slate-900 leading-tight">173 Placed</p>
-              </div>
-            </div>
+            )}
 
-            <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
-                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            {(liveStats?.selections2025_26 === undefined || liveStats.selections2025_26.trim() !== "") && (
+              <div className="flex items-center gap-2 px-3 py-2 sm:px-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
+                  <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2025–26 Selections</p>
+                  <p className="text-sm sm:text-base font-black text-emerald-600 leading-tight">
+                    {liveStats ? liveStats.selections2025_26 : "207 Placed"}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-[9.5px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">2025–26 Selections</p>
-                <p className="text-sm sm:text-base font-black text-emerald-600 leading-tight">207 Placed</p>
-              </div>
-            </div>
+            )}
 
             <button
               type="button"
@@ -340,31 +377,27 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
             {/* Modal Body */}
             <div className="p-6 max-h-[80vh] overflow-y-auto space-y-5 bg-slate-50/50">
               {/* Year Switcher Pills */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedYear("2024-25")}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      selectedYear === "2024-25"
-                        ? "bg-[#002147] text-white shadow-xs"
-                        : "text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    Placements Statistics (2024–2025)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedYear("2025-26")}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      selectedYear === "2025-26"
-                        ? "bg-[#002147] text-white shadow-xs"
-                        : "text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    Placements Statistics (2025–2026)
-                  </button>
-                </div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {companyWiseStats.length > 0 ? (
+                  <div className="flex flex-wrap items-center gap-2 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+                    {companyWiseStats.map((stat, idx) => (
+                      <button
+                        key={`${stat.year || idx}-${idx}`}
+                        type="button"
+                        onClick={() => setSelectedStatIdx(idx)}
+                        className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          selectedStatIdx === idx
+                            ? "bg-[#002147] text-white shadow-xs"
+                            : "text-slate-600 hover:bg-slate-100"
+                        }`}
+                      >
+                        {stat.year ? `Placements Statistics (${stat.year})` : stat.title || `Year ${idx + 1}`}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="text-xs font-bold text-slate-500">Yearly Placement Statistics</span>
+                )}
 
                 <Link
                   href="/placements"
@@ -375,22 +408,23 @@ export default function TopRecruitersSection({ customConfig }: TopRecruitersSect
                 </Link>
               </div>
 
-              {/* Official Verified Placement Statistics Image / Table */}
-              <div className="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm overflow-hidden flex flex-col items-center">
-                {selectedYear === "2024-25" ? (
+              {/* Official Verified Placement Statistics Image or Empty State */}
+              {companyWiseStats.length === 0 ? (
+                <div className="bg-white rounded-2xl p-10 border border-dashed border-slate-200 text-center text-slate-500">
+                  <p className="font-outfit font-bold text-base text-slate-800">Will be updated soon</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Updated placement statistics charts will be published here shortly.
+                  </p>
+                </div>
+              ) : (
+                <div className="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm overflow-hidden flex flex-col items-center">
                   <img
-                    src="/images/placements/Placements Statistics 2024-2025.png"
-                    alt="Placements Statistics 2024-2025 - St. Ann's College for Women"
+                    src={companyWiseStats[selectedStatIdx]?.fileUrl || companyWiseStats[0]?.fileUrl}
+                    alt={companyWiseStats[selectedStatIdx]?.title || "Placements Statistics - St. Ann's College for Women"}
                     className="w-full h-auto object-contain rounded-xl select-none"
                   />
-                ) : (
-                  <img
-                    src="/images/placements/Placemetn Statistics 2025-2026.png"
-                    alt="Placements Statistics 2025-2026 - St. Ann's College for Women"
-                    className="w-full h-auto object-contain rounded-xl select-none"
-                  />
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             {/* Modal Footer */}

@@ -499,6 +499,25 @@ export default function CampusLifeManager() {
           </div>
 
           {/* Videos Grid */}
+          {(!data?.videos || data.videos.length === 0) ? (
+            <div className="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-10 text-center space-y-3">
+              <Video className="w-10 h-10 text-slate-300 mx-auto" />
+              <div className="space-y-1">
+                <h4 className="text-sm font-bold text-slate-700">No Campus Videos Added Yet</h4>
+                <p className="text-xs text-slate-500">
+                  Add a YouTube campus tour or orientation video to display on the homepage.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleOpenAddVideo}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add First Video</span>
+              </button>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {data?.videos.map((video, idx) => (
               <div
@@ -598,6 +617,7 @@ export default function CampusLifeManager() {
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
 

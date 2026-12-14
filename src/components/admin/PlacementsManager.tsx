@@ -1114,64 +1114,94 @@ export function PlacementsManager({
                 </p>
               </div>
 
-              {/* Key Placement Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Highest Package</span>
-                  <input
-                    type="text"
-                    value={data.statistics?.highestPackage || "₹ 8.50 LPA"}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        statistics: { ...data.statistics, highestPackage: e.target.value },
-                      })
-                    }
-                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
-                  />
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Average Package</span>
-                  <input
-                    type="text"
-                    value={data.statistics?.averagePackage || "₹ 3.80 LPA"}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        statistics: { ...data.statistics, averagePackage: e.target.value },
-                      })
-                    }
-                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
-                  />
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Placement Rate</span>
-                  <input
-                    type="text"
-                    value={data.statistics?.placementRate || "85%+"}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        statistics: { ...data.statistics, placementRate: e.target.value },
-                      })
-                    }
-                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
-                  />
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Recruiting Partners</span>
-                  <input
-                    type="text"
-                    value={data.statistics?.recruitingCompaniesCount || "50+"}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        statistics: { ...data.statistics, recruitingCompaniesCount: e.target.value },
-                      })
-                    }
-                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
-                  />
-                </div>
+              {/* Key Placement Metrics */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Highest Package</span>
+                  <input
+                    type="text"
+                    value={data.statistics?.highestPackage ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, highestPackage: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
+                  />
+                </div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Average Package</span>
+                  <input
+                    type="text"
+                    value={data.statistics?.averagePackage ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, averagePackage: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
+                  />
+                </div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Placement Rate</span>
+                  <input
+                    type="text"
+                    value={data.statistics?.placementRate ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, placementRate: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
+                  />
+                </div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Recruiting Partners</span>
+                  <input
+                    type="text"
+                    value={data.statistics?.recruitingCompaniesCount ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, recruitingCompaniesCount: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-blue-900 bg-transparent border-b border-slate-300 focus:outline-none"
+                  />
+                </div>
+                <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200">
+                  <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">2024–25 Selections (Home)</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. 173 Placed"
+                    value={data.statistics?.selections2024_25 ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, selections2024_25: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-slate-900 bg-transparent border-b border-indigo-300 focus:outline-none"
+                  />
+                </div>
+                <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                  <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">2025–26 Selections (Home)</span>
+                  <input
+                    type="text"
+                    placeholder="e.g. 207 Placed"
+                    value={data.statistics?.selections2025_26 ?? ""}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        statistics: { ...data.statistics, selections2025_26: e.target.value },
+                      })
+                    }
+                    className="mt-1 w-full font-outfit font-black text-base text-emerald-700 bg-transparent border-b border-emerald-300 focus:outline-none"
+                  />
+                </div>
               </div>
 
               {/* Company-wise Infographic & Charts */}

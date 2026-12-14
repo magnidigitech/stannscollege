@@ -118,9 +118,14 @@ export default function NewslettersSection({ newsletters }: NewslettersSectionPr
           ? b.academicYear.localeCompare(a.academicYear)
           : a.academicYear.localeCompare(b.academicYear);
       }
-      // Then by display order or month sequence (Higher month/displayOrder e.g. Dec/Nov/Oct = newest first)
-      const orderA = a.displayOrder ?? monthOrder[a.month?.toLowerCase()] ?? 0;
-      const orderB = b.displayOrder ?? monthOrder[b.month?.toLowerCase()] ?? 0;
+      // Sort chronologically by month within the academic year, using displayOrder as tie-breaker
+      const moA = monthOrder[a.month?.toLowerCase()] ?? 0;
+      const moB = monthOrder[b.month?.toLowerCase()] ?? 0;
+      if (moA !== moB) {
+        return sortLatestFirst ? moB - moA : moA - moB;
+      }
+      const orderA = a.displayOrder ?? 0;
+      const orderB = b.displayOrder ?? 0;
       return sortLatestFirst ? orderB - orderA : orderA - orderB;
     });
   }, [newsletters, selectedYear, searchQuery, sortLatestFirst]);

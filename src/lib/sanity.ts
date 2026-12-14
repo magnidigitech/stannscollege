@@ -651,7 +651,7 @@ export async function getStrategicPlan() {
 
 export async function getStudentHandbooks() {
   try {
-    const query = `*[_type == "studentHandbook" && !(_id in path("drafts.**"))] | order(order asc) {
+    const query = `*[_type == "studentHandbook" && !(_id in path("drafts.**"))] | order(year desc, order asc) {
       _id,
       year,
       title,
@@ -1154,7 +1154,7 @@ export async function getPlacementYearlyStats() {
 
 export async function getCollegeMagazines() {
   try {
-    const query = `*[_type == "collegeMagazine" && !(_id in path("drafts.**"))] | order(displayOrder asc) {
+    const query = `*[_type == "collegeMagazine" && !(_id in path("drafts.**"))] | order(academicYear desc, displayOrder asc) {
       _id,
       title,
       academicYear,
@@ -2547,9 +2547,34 @@ export async function getStudentSupportPortalData() {
 export async function getAdmissionsPortalData() {
   try {
     const query = `*[_type == "admissionsPortal" && !(_id in path("drafts.**"))][0]`;
-    const data = await sanityClient.fetch(query, {}, { useCdn: false });
+    const prosQuery = `*[_type == "collegeProspectus" && !(_id in path("drafts.**"))] | order(isCurrent desc, displayOrder asc) {
+      _id,
+      title,
+      academicYear,
+      description,
+      isCurrent,
+      "fileUrl": coalesce(file.asset->url, ""),
+      "assetId": file.asset._ref
+    }`;
+    const [data, prosList] = await Promise.all([
+      sanityClient.fetch(query, {}, { useCdn: false }),
+      sanityClient.fetch(prosQuery, {}, { useCdn: false }),
+    ]);
     if (data && data.portalData) {
-      return data.portalData;
+      const activePros = Array.isArray(prosList) && prosList.length > 0 ? prosList[0] : null;
+      return {
+        ...data.portalData,
+        documents: {
+          ...(data.portalData.documents || {}),
+          prospectusCount: Array.isArray(prosList) ? prosList.length : 0,
+          prospectusPdf: activePros ? activePros.fileUrl : "",
+          prospectusDocId: activePros?._id || "",
+          prospectusAssetId: activePros?.assetId || "",
+          prospectusTitle: activePros?.title || "",
+          prospectusYear: activePros?.academicYear || "",
+          prospectusDescription: activePros?.description || "",
+        },
+      };
     }
     return null;
   } catch (err) {

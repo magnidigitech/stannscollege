@@ -41,13 +41,39 @@ export async function GET() {
   try {
     const client = getSanityClient();
     const query = `*[_type == "admissionsPortal" && !(_id in path("drafts.**"))][0]`;
-    const doc = await client.fetch(query);
+    const prosQuery = `*[_type == "collegeProspectus" && !(_id in path("drafts.**"))] | order(isCurrent desc, displayOrder asc) {
+      _id,
+      title,
+      academicYear,
+      description,
+      isCurrent,
+      "fileUrl": coalesce(file.asset->url, ""),
+      "assetId": file.asset._ref
+    }`;
+    const [doc, prosList] = await Promise.all([
+      client.fetch(query),
+      client.fetch(prosQuery),
+    ]);
+    const activePros = Array.isArray(prosList) && prosList.length > 0 ? prosList[0] : null;
 
     if (doc && doc.portalData) {
+      const mergedData = {
+        ...doc.portalData,
+        documents: {
+          ...(doc.portalData.documents || {}),
+          prospectusCount: Array.isArray(prosList) ? prosList.length : 0,
+          prospectusPdf: activePros ? activePros.fileUrl : "",
+          prospectusDocId: activePros?._id || "",
+          prospectusAssetId: activePros?.assetId || "",
+          prospectusTitle: activePros?.title || "",
+          prospectusYear: activePros?.academicYear || "",
+          prospectusDescription: activePros?.description || "",
+        },
+      };
       return NextResponse.json(
         {
           success: true,
-          data: doc.portalData,
+          data: mergedData,
           lastUpdated: doc._updatedAt || null,
         },
         {

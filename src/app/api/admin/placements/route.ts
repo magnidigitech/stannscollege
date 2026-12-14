@@ -67,6 +67,8 @@ const DEFAULT_PLACEMENTS_DATA = {
     averagePackage: "₹ 3.80 LPA",
     placementRate: "85%+",
     recruitingCompaniesCount: "50+",
+    selections2024_25: "173 Placed",
+    selections2025_26: "207 Placed",
     companyWiseStats: [
       {
         year: "2025-2026",
