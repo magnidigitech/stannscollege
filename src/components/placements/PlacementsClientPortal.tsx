@@ -209,7 +209,11 @@ export default function PlacementsClientPortal({
   const [galleryModal, setGalleryModal] = useState<{ title: string; category: string } | null>(null);
 
   const currentTpo = placementsData?.tpoOfficer || tpoOfficer;
-  const currentRecruitersList = Array.isArray(placementsData?.recruiters) ? placementsData.recruiters : RICH_RECRUITERS;
+  const currentRecruitersList = Array.isArray(placementsData?.recruiters)
+    ? placementsData.recruiters
+    : placementsData
+      ? []
+      : RICH_RECRUITERS;
   const currentAnnualReports = Array.isArray(placementsData?.annualReports) ? placementsData.annualReports : annualReportsList;
   const currentSkillDomains = Array.isArray(placementsData?.skillDomains) ? placementsData.skillDomains : skillDomains;
   const currentApssdcAreas = Array.isArray(placementsData?.apssdcSupportAreas) ? placementsData.apssdcSupportAreas : apssdcSupportAreas;
@@ -1240,96 +1244,113 @@ export default function PlacementsClientPortal({
                           onMouseEnter={() => setIsRecruiterPaused(true)}
                           onMouseLeave={() => setIsRecruiterPaused(false)}
                         >
-                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 min-h-[175px] transition-all duration-300">
-                            {currentSlideRecruiters.map((rec: any) => (
-                              <div
-                                key={rec.id || rec.name}
-                                className="p-4 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between gap-3 group min-h-[175px]"
-                              >
-                                <div>
-                                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                                    <div className="relative h-11 w-11 rounded-xl overflow-hidden border border-slate-200/90 shadow-2xs shrink-0 flex items-center justify-center bg-slate-100">
-                                      {/* Fail-safe Monogram Badge (Always rendered underneath) */}
-                                      <div className={`absolute inset-0 bg-gradient-to-br ${rec.color || "from-blue-900 to-indigo-950"} text-white flex items-center justify-center font-black text-xs`}>
-                                        {rec.short || rec.name.substring(0, 3).toUpperCase()}
-                                      </div>
-                                      {/* Logo Image Layer (If logoUrl provided) */}
-                                      {rec.logoUrl && (
-                                        <div className="absolute inset-0 bg-white p-1.5 flex items-center justify-center">
-                                          <img
-                                            src={rec.logoUrl}
-                                            alt={rec.name}
-                                            className="h-full w-full object-contain"
-                                            onError={(e) => {
-                                              const parent = (e.target as HTMLElement).parentElement;
-                                              if (parent) parent.style.display = "none";
-                                            }}
-                                          />
+                          {filteredRecruiters.length === 0 ? (
+                            <div className="py-12 px-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 text-center">
+                              <p className="font-outfit font-bold text-slate-800 text-base">
+                                {currentRecruitersList.length === 0
+                                  ? "Will be updated soon"
+                                  : "No recruiting partners match this domain filter"}
+                              </p>
+                              <p className="text-xs text-slate-500 mt-1">
+                                {currentRecruitersList.length === 0
+                                  ? "Our updated list of campus recruiting partners will be published shortly."
+                                  : "Try selecting another industry sector above to view recruiting partners."}
+                              </p>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 min-h-[175px] transition-all duration-300">
+                                {currentSlideRecruiters.map((rec: any) => (
+                                  <div
+                                    key={rec.id || rec.name}
+                                    className="p-4 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between gap-3 group min-h-[175px]"
+                                  >
+                                    <div>
+                                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                                        <div className="relative h-11 w-11 rounded-xl overflow-hidden border border-slate-200/90 shadow-2xs shrink-0 flex items-center justify-center bg-slate-100">
+                                          {/* Fail-safe Monogram Badge (Always rendered underneath) */}
+                                          <div className={`absolute inset-0 bg-gradient-to-br ${rec.color || "from-blue-900 to-indigo-950"} text-white flex items-center justify-center font-black text-xs`}>
+                                            {rec.short || rec.name.substring(0, 3).toUpperCase()}
+                                          </div>
+                                          {/* Logo Image Layer (If logoUrl provided) */}
+                                          {rec.logoUrl && (
+                                            <div className="absolute inset-0 bg-white p-1.5 flex items-center justify-center">
+                                              <img
+                                                src={rec.logoUrl}
+                                                alt={rec.name}
+                                                className="h-full w-full object-contain"
+                                                onError={(e) => {
+                                                  const parent = (e.target as HTMLElement).parentElement;
+                                                  if (parent) parent.style.display = "none";
+                                                }}
+                                              />
+                                            </div>
+                                          )}
                                         </div>
-                                      )}
+                                        <span className="text-[10px] font-bold text-blue-900 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                          {rec.tag || rec.sector}
+                                        </span>
+                                      </div>
+                                      <h6 className="font-outfit font-black text-slate-900 text-sm group-hover:text-blue-900 transition-colors leading-snug line-clamp-2 min-h-[2.5rem] flex items-start">
+                                        {rec.name}
+                                      </h6>
+                                      <p className="text-[11px] text-slate-500 font-medium mt-1 line-clamp-1">{rec.sector}</p>
                                     </div>
-                                    <span className="text-[10px] font-bold text-blue-900 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                                      {rec.tag || rec.sector}
-                                    </span>
+
+                                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-600">
+                                      <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Hiring Partner</span>
+                                      <span className="text-slate-400">Campus Drives</span>
+                                    </div>
                                   </div>
-                                  <h6 className="font-outfit font-black text-slate-900 text-sm group-hover:text-blue-900 transition-colors leading-snug line-clamp-2 min-h-[2.5rem] flex items-start">
-                                    {rec.name}
-                                  </h6>
-                                  <p className="text-[11px] text-slate-500 font-medium mt-1 line-clamp-1">{rec.sector}</p>
-                                </div>
-
-                                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-600">
-                                  <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Hiring Partner</span>
-                                  <span className="text-slate-400">Campus Drives</span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* Slider Navigation Bar */}
-                          <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-2">
-                            <span className="text-xs text-slate-500 font-medium">
-                              Showing {sliderIndex * itemsPerPage + 1}–{Math.min((sliderIndex + 1) * itemsPerPage, filteredRecruiters.length)} of {filteredRecruiters.length} recruiting partners
-                            </span>
-
-                            <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={handlePrevSlide}
-                                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition-all cursor-pointer shadow-xs"
-                                title="Previous Companies"
-                              >
-                                <ChevronLeft className="h-4 w-4" />
-                              </button>
-
-                              {/* Dot Indicators */}
-                              <div className="flex items-center gap-1 px-1">
-                                {Array.from({ length: maxSlideIndex + 1 }).map((_, idx) => (
-                                  <button
-                                    type="button"
-                                    key={idx}
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      e.stopPropagation();
-                                      setSliderIndex(idx);
-                                    }}
-                                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                                      sliderIndex === idx ? "w-5 bg-[#002147]" : "w-2 bg-slate-200 hover:bg-slate-300"
-                                    }`}
-                                  />
                                 ))}
                               </div>
 
-                              <button
-                                type="button"
-                                onClick={handleNextSlide}
-                                className="p-2 rounded-xl bg-[#002147] hover:bg-blue-900 active:scale-95 text-white transition-all cursor-pointer shadow-xs"
-                                title="Next Companies"
-                              >
-                                <ChevronRight className="h-4 w-4" />
-                              </button>
-                            </div>
-                          </div>
+                              {/* Slider Navigation Bar */}
+                              <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-2">
+                                <span className="text-xs text-slate-500 font-medium">
+                                  Showing {sliderIndex * itemsPerPage + 1}–{Math.min((sliderIndex + 1) * itemsPerPage, filteredRecruiters.length)} of {filteredRecruiters.length} recruiting partners
+                                </span>
+
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={handlePrevSlide}
+                                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition-all cursor-pointer shadow-xs"
+                                    title="Previous Companies"
+                                  >
+                                    <ChevronLeft className="h-4 w-4" />
+                                  </button>
+
+                                  {/* Dot Indicators */}
+                                  <div className="flex items-center gap-1 px-1">
+                                    {Array.from({ length: maxSlideIndex + 1 }).map((_, idx) => (
+                                      <button
+                                        type="button"
+                                        key={idx}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          setSliderIndex(idx);
+                                        }}
+                                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                                          sliderIndex === idx ? "w-5 bg-[#002147]" : "w-2 bg-slate-200 hover:bg-slate-300"
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    onClick={handleNextSlide}
+                                    className="p-2 rounded-xl bg-[#002147] hover:bg-blue-900 active:scale-95 text-white transition-all cursor-pointer shadow-xs"
+                                    title="Next Companies"
+                                  >
+                                    <ChevronRight className="h-4 w-4" />
+                                  </button>
+                                </div>
+                              </div>
+                            </>
+                          )}
                         </div>
 
                         {/* 4 Recruitment Pillars */}

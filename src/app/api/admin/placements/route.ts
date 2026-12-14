@@ -208,6 +208,7 @@ export async function GET(req: NextRequest) {
           data: {
             ...DEFAULT_PLACEMENTS_DATA,
             ...sanityDoc,
+            recruiters: Array.isArray(sanityDoc.recruiters) ? sanityDoc.recruiters : [],
             internshipGalleries: Array.isArray(sanityDoc.internshipGalleries)
               ? sanityDoc.internshipGalleries
               : DEFAULT_PLACEMENTS_DATA.internshipGalleries,
