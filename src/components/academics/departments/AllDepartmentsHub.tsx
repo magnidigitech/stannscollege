@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building, GraduationCap, ArrowRight, Sparkles, BookOpen } from "lucide-react";
+import { getAllDepartments } from "@/lib/sanity";
 
 interface DepartmentCardData {
   id: string;
@@ -152,6 +153,35 @@ const departmentHubCards: DepartmentCardData[] = [
 ];
 
 export function AllDepartmentsHub() {
+  const [liveCards, setLiveCards] = useState<DepartmentCardData[]>(departmentHubCards);
+
+  useEffect(() => {
+    getAllDepartments()
+      .then((sanDepts: any[]) => {
+        if (!Array.isArray(sanDepts) || sanDepts.length === 0) return;
+        setLiveCards(
+          departmentHubCards.map((card) => {
+            const normCard = card.id.replace(/^department-(of-)?/, "");
+            const match = sanDepts.find((d) => {
+              const s = (d.slug || d._id || "").replace(/^department-(of-)?/, "");
+              return d.slug === card.id || d._id === card.id || s === normCard;
+            });
+            if (!match) return card;
+            const liveImg = match.coverImageUrl || match.coverFallbackUrl;
+            const rawName = (match.name || "").replace(/^\d+\.\s*/, "").trim();
+            return {
+              ...card,
+              shortName: rawName || card.shortName,
+              quote: match.tagline || match.description || card.quote,
+              established: match.established || card.established,
+              imageUrl: liveImg || card.imageUrl,
+            };
+          })
+        );
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="flex flex-col gap-8 animate-fadeIn font-sans pb-12">
       {/* Site-wide Clean Header */}
@@ -170,7 +200,7 @@ export function AllDepartmentsHub() {
 
       {/* Grid of 16 Department Cards matching Image 2 style */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        {departmentHubCards.map((dept) => (
+        {liveCards.map((dept) => (
           <Link
             key={dept.id}
             href={`/academics/departments/${dept.id}`}

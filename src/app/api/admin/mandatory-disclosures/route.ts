@@ -300,7 +300,7 @@ export async function POST(req: NextRequest) {
           ...item,
           _key: item._key || `key_${Date.now()}_${idx}`,
         };
-        if (item.assetId) {
+        if (item.assetId && item.fileUrl) {
           cleaned.file = {
             _type: "file",
             asset: {
@@ -308,8 +308,10 @@ export async function POST(req: NextRequest) {
               _ref: item.assetId,
             }
           };
+        } else {
+          delete cleaned.file;
         }
-        if (item.secondAssetId) {
+        if (item.secondAssetId && item.secondFileUrl) {
           cleaned.secondFile = {
             _type: "file",
             asset: {
@@ -317,6 +319,8 @@ export async function POST(req: NextRequest) {
               _ref: item.secondAssetId,
             }
           };
+        } else {
+          delete cleaned.secondFile;
         }
         delete cleaned.assetId;
         delete cleaned.secondAssetId;
@@ -327,20 +331,20 @@ export async function POST(req: NextRequest) {
     const docToSave = {
       _id: MANDATORY_DOC_ID,
       _type: "mandatoryDisclosures",
-      title: body.title || "Mandatory Disclosures & Compliance",
-      lastUpdated: body.lastUpdated || new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }),
-      verifiedBy: body.verifiedBy || "Principal / IQAC Coordinator",
+      title: body.title ?? "Mandatory Disclosures & Compliance",
+      lastUpdated: body.lastUpdated ?? new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }),
+      verifiedBy: body.verifiedBy ?? "Principal / IQAC Coordinator",
       mandatoryDisclosureDocs: cleanArrayWithFile(body.mandatoryDisclosureDocs),
       institutionalProfile: body.institutionalProfile ? {
-        title: body.institutionalProfile.title || "2. Institutional Profile & Programme Details",
-        subtitle: body.institutionalProfile.subtitle || "Academic programmes, duration, eligibility, and sanctioned intake",
-        description: body.institutionalProfile.description || "",
-        programmesBtnLabel: body.institutionalProfile.programmesBtnLabel || "View All Academic Programmes",
-        programmesLink: body.institutionalProfile.programmesLink || "/courses",
-        sanctionedOrderBtnLabel: body.institutionalProfile.sanctionedOrderBtnLabel || "Institutional Profile",
-        sanctionedOrderFileUrl: body.institutionalProfile.sanctionedOrderFileUrl || "",
-        buttonOrder: body.institutionalProfile.buttonOrder || "profileFirst",
-        ...(body.institutionalProfile.sanctionedOrderAssetId ? {
+        title: body.institutionalProfile.title ?? "2. Institutional Profile & Programme Details",
+        subtitle: body.institutionalProfile.subtitle ?? "Academic programmes, duration, eligibility, and sanctioned intake",
+        description: body.institutionalProfile.description ?? "",
+        programmesBtnLabel: body.institutionalProfile.programmesBtnLabel ?? "View All Academic Programmes",
+        programmesLink: body.institutionalProfile.programmesLink ?? "/courses",
+        sanctionedOrderBtnLabel: body.institutionalProfile.sanctionedOrderBtnLabel ?? "Institutional Profile",
+        sanctionedOrderFileUrl: body.institutionalProfile.sanctionedOrderFileUrl ?? "",
+        buttonOrder: body.institutionalProfile.buttonOrder ?? "profileFirst",
+        ...(body.institutionalProfile.sanctionedOrderAssetId && body.institutionalProfile.sanctionedOrderFileUrl ? {
           sanctionedOrderFile: {
             _type: "file",
             asset: {

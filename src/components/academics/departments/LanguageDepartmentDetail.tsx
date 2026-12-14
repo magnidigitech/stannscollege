@@ -54,17 +54,22 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
       .catch((err) => console.error("Error loading department dynamic data:", err));
   }, [normalizedSlug]);
 
-  const deptName = staticDept?.name || (isEnglish ? "English" : isTelugu ? "Telugu" : "Sanskrit & Hindi");
+  const deptName = dynamicDept?.name?.replace(/^\d+\.\s*/, "") || staticDept?.name || (isEnglish ? "English" : isTelugu ? "Telugu" : "Sanskrit & Hindi");
   const deptSubtext = "(Under the Department of Oriental Languages)";
-  const introParagraph = dynamicDept?.description || staticDept?.description || "";
-  const overviewPdf = dynamicDept?.overviewDocUrl || staticDept?.overviewDocUrl || "/documents/DefaultFile_1.pdf";
+  const introParagraph = dynamicDept?.description !== undefined
+    ? (dynamicDept.description || "")
+    : (staticDept?.description || "");
+  const overviewPdf = dynamicDept
+    ? (dynamicDept.overviewDocUrl || "")
+    : (staticDept?.overviewDocUrl || "");
 
   // Modals state
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState<string>("");
 
   const handleOpenPdf = (url: string, title: string) => {
-    setPreviewUrl(url || "/documents/DefaultFile_1.pdf");
+    if (!url) return;
+    setPreviewUrl(url);
     setPreviewTitle(title);
   };
 
@@ -323,6 +328,16 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
   }, [lightboxData, handleNextPhoto, handlePrevPhoto]);
 
   const uploadedPhotos: PhotoItem[] = useMemo(() => {
+    if (Array.isArray(dynamicDept?.gallery)) {
+      return dynamicDept.gallery
+        .filter((img: any) => img?.url)
+        .map((img: any, idx: number) => ({
+          url: img.url,
+          year: img.year || "2025–2026",
+          title: img.title || `${deptName} Event ${idx + 1}`,
+          date: img.date || img.year || "2025–2026",
+        }));
+    }
     if (staticDept?.galleryImages && Array.isArray(staticDept.galleryImages) && staticDept.galleryImages.length > 0) {
       return staticDept.galleryImages.map((img: any, idx: number) => {
         if (typeof img === "string") {
@@ -402,7 +417,7 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
         }
       ];
     }
-  }, [staticDept, deptName, isEnglish, isTelugu]);
+  }, [dynamicDept, staticDept, deptName, isEnglish, isTelugu]);
 
   const galleryYears = useMemo(() => {
     return Array.from(new Set(uploadedPhotos.map(p => p.year).filter(Boolean))).sort().reverse() as string[];
@@ -425,22 +440,26 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
         title={deptName}
         subtitle={deptSubtext}
         rightSlot={
-          <button
-            onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
-            className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
-          >
-            <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
-          </button>
+          overviewPdf ? (
+            <button
+              onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
+              className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
+            </button>
+          ) : undefined
         }
       />
 
       {/* ============================================================== */}
       {/* 2. AUTHENTIC INTRO PARAGRAPH                                   */}
       {/* ============================================================== */}
-      <SubtextBox
-        className="!p-4 sm:!p-5 !rounded-2xl"
-        subtext={introParagraph}
-      />
+      {introParagraph && (
+        <SubtextBox
+          className="!p-4 sm:!p-5 !rounded-2xl"
+          subtext={introParagraph}
+        />
+      )}
 
       {/* ============================================================== */}
       {/* SECTION 1: FACULTY DIRECTORY                                   */}
@@ -514,7 +533,7 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {activeCurriculumDocs.map((item: any, idx: number) => {
-                  const targetDoc = item.documentUrl || item.docUrl || item.url || "/documents/DefaultFile_1.pdf";
+                  const targetDoc = item.documentUrl || item.docUrl || item.url || "";
                   return (
                     <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
                       <td className="py-3.5 px-3 text-center font-bold text-slate-700 border-r border-slate-200/80">{item.sNo || idx + 1}</td>
@@ -522,13 +541,17 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                         {item.particular || item.title || item.name} ({curriculumYear})
                       </td>
                       <td className="py-3.5 px-4 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(targetDoc, `${deptName} - ${item.particular || item.title || item.name} (${curriculumYear})`)}
-                          className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View PDF</span>
-                        </button>
+                        {targetDoc ? (
+                          <button
+                            onClick={() => handleOpenPdf(targetDoc, `${deptName} - ${item.particular || item.title || item.name} (${curriculumYear})`)}
+                            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View PDF</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   );
@@ -606,7 +629,7 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                       <td className="py-3.5 px-3 text-center font-semibold text-slate-700 border-r border-slate-200/80">{r.passed || "—"}</td>
                       <td className="py-3.5 px-3 text-center font-black text-emerald-700 bg-emerald-50/50">
                         <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">
-                          {r.passPercentage || "—"}
+                          {r.passPercentage || r.percentage || "—"}
                         </span>
                       </td>
                     </tr>
@@ -692,13 +715,17 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                         {ach.award}
                       </td>
                       <td className="py-3.5 px-3 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(ach.certificateUrl || ach.docUrl || ach.documentUrl || "/documents/DefaultFile_1.pdf", `${ach.studentName || ach.name} - Achievement Certificate`)}
-                          className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View PDF</span>
-                        </button>
+                        {(ach.certificateUrl || ach.docUrl || ach.documentUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(ach.certificateUrl || ach.docUrl || ach.documentUrl, `${ach.studentName || ach.name} - Achievement Certificate`)}
+                            className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View PDF</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -774,13 +801,17 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                       </td>
                       <td className="py-3.5 px-3 text-center font-bold text-slate-800 border-r border-slate-200/80">{act.participants || "—"}</td>
                       <td className="py-3.5 px-4 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(act.reportUrl || act.documentUrl || act.docUrl || "/documents/DefaultFile_1.pdf", `${act.title || act.name} - Activity Report`)}
-                          className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View Report</span>
-                        </button>
+                        {(act.reportUrl || act.documentUrl || act.docUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(act.reportUrl || act.documentUrl || act.docUrl, `${act.title || act.name} - Activity Report`)}
+                            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View Report</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -852,13 +883,17 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                       <td className="py-3.5 px-5 font-normal text-slate-600 border-r border-slate-200/80">{bp.objectives}</td>
                       <td className="py-3.5 px-5 font-medium text-slate-700 border-r border-slate-200/80">{bp.outcomes}</td>
                       <td className="py-3.5 px-3 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(bp.reportUrl || bp.documentUrl || bp.docUrl || "/documents/DefaultFile_1.pdf", `${bp.title} - Best Practice Report`)}
-                          className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View PDF</span>
-                        </button>
+                        {(bp.reportUrl || bp.documentUrl || bp.docUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(bp.reportUrl || bp.documentUrl || bp.docUrl, `${bp.title} - Best Practice Report`)}
+                            className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View PDF</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -929,24 +964,28 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                     <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
                       <td className="py-3.5 px-3 text-center font-bold text-slate-700 border-r border-slate-200/80">{idx + 1}</td>
                       <td className="py-3.5 px-3 text-center font-semibold text-slate-700 border-r border-slate-200/80 whitespace-nowrap">{c.year}</td>
-                      <td className="py-3.5 px-4 font-bold text-slate-800 border-r border-slate-200/80">{c.courseName || c.title}</td>
+                      <td className="py-3.5 px-4 font-bold text-slate-800 border-r border-slate-200/80">{c.courseName || c.name || c.title}</td>
                       <td className="py-3.5 px-4 text-center font-semibold text-slate-700 border-r border-slate-200/80">
                         <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold">
-                          {c.courseType || "Certificate"}
+                          {c.courseType || c.type || "Certificate"}
                         </span>
                       </td>
-                      <td className="py-3.5 px-3 text-center font-mono font-bold text-slate-700 border-r border-slate-200/80">{c.courseCode || "—"}</td>
+                      <td className="py-3.5 px-3 text-center font-mono font-bold text-slate-700 border-r border-slate-200/80">{c.courseCode || c.code || "—"}</td>
                       <td className="py-3.5 px-3 text-center font-medium text-slate-700 border-r border-slate-200/80">{c.duration || "30 Hours"}</td>
                       <td className="py-3.5 px-3 text-center font-bold text-slate-800 border-r border-slate-200/80">{c.enrolled || "—"}</td>
                       <td className="py-3.5 px-3 text-center font-black text-amber-800 bg-amber-50/40 border-r border-slate-200/80">{c.certified || "—"}</td>
                       <td className="py-3.5 px-3 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(c.reportUrl || c.documentUrl || c.docUrl || "/documents/DefaultFile_1.pdf", `${c.courseName || c.title || "Certificate Course"} - Course Report`)}
-                          className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View PDF</span>
-                        </button>
+                        {(c.reportUrl || c.documentUrl || c.docUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(c.reportUrl || c.documentUrl || c.docUrl, `${c.courseName || c.name || c.title || "Certificate Course"} - Course Report`)}
+                            className="inline-flex items-center gap-1 bg-[#002147] hover:bg-[#00387a] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View PDF</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -988,22 +1027,30 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                       <td className="py-3.5 px-5 font-bold text-slate-800 border-r border-slate-200/80">{m.organization || m.name}</td>
                       <td className="py-3.5 px-4 text-center font-semibold text-slate-700 border-r border-slate-200/80">{m.duration || "3 Years"}</td>
                       <td className="py-3.5 px-4 text-center border-r border-slate-200/80">
-                        <button
-                          onClick={() => handleOpenPdf(m.documentUrl || m.mouDocUrl || m.docUrl || "/documents/DefaultFile_1.pdf", `${m.organization || m.name} - MoU Document`)}
-                          className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View MoU</span>
-                        </button>
+                        {(m.documentUrl || m.mouDocUrl || m.docUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(m.documentUrl || m.mouDocUrl || m.docUrl, `${m.organization || m.name} - MoU Document`)}
+                            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View MoU</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                       <td className="py-3.5 px-4 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(m.reportUrl || m.activityReportUrl || "/documents/DefaultFile_1.pdf", `${m.organization || m.name} - Activity Report`)}
-                          className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileCheck className="h-3.5 w-3.5" />
-                          <span>View Activity Report</span>
-                        </button>
+                        {(m.reportUrl || m.activityReportUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(m.reportUrl || m.activityReportUrl, `${m.organization || m.name} - Activity Report`)}
+                            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileCheck className="h-3.5 w-3.5" />
+                            <span>View Activity Report</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -1071,13 +1118,17 @@ export function LanguageDepartmentDetail({ itemSlug }: LanguageDepartmentDetailP
                       <td className="py-3.5 px-4 text-center font-bold text-slate-800 border-r border-slate-200/80 whitespace-nowrap">{ar.year}</td>
                       <td className="py-3.5 px-4 text-center font-black text-slate-800 border-r border-slate-200/80">{ar.count || "12"}</td>
                       <td className="py-3.5 px-4 text-center">
-                        <button
-                          onClick={() => handleOpenPdf(ar.reportUrl || ar.documentUrl || ar.proofUrl || "/documents/DefaultFile_1.pdf", `${deptName} - Annual Activity Report (${ar.year})`)}
-                          className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                          <FileText className="h-3.5 w-3.5" />
-                          <span>View PDF</span>
-                        </button>
+                        {(ar.reportUrl || ar.documentUrl || ar.proofUrl) ? (
+                          <button
+                            onClick={() => handleOpenPdf(ar.reportUrl || ar.documentUrl || ar.proofUrl, `${deptName} - Annual Activity Report (${ar.year})`)}
+                            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-[#00387a] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-2xs"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>View PDF</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))

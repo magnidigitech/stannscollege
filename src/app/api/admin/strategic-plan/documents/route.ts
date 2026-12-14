@@ -80,8 +80,8 @@ export async function GET() {
       }`
     );
 
-    const documents = (doc?.documents && doc.documents.length > 0)
-      ? doc.documents
+    const documents = doc
+      ? (Array.isArray(doc.documents) ? doc.documents : [])
       : DEFAULT_DOCUMENTS;
 
     return NextResponse.json(

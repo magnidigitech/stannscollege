@@ -217,16 +217,36 @@ export default function PlacementsClientPortal({
   const currentAnnualReports = Array.isArray(placementsData?.annualReports) ? placementsData.annualReports : annualReportsList;
   const currentSkillDomains = Array.isArray(placementsData?.skillDomains) ? placementsData.skillDomains : skillDomains;
   const currentApssdcAreas = Array.isArray(placementsData?.apssdcSupportAreas) ? placementsData.apssdcSupportAreas : apssdcSupportAreas;
+  const currentApssdcReports = useMemo(() => {
+    if (Array.isArray(placementsData?.apssdcReports)) {
+      return placementsData.apssdcReports;
+    }
+    if (placementsData) return [];
+    return [
+      { year: "2025–2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf" },
+      { year: "2024–2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf" }
+    ];
+  }, [placementsData]);
+  const nypunyamUrl = placementsData
+    ? (placementsData.externalLinks?.nypunyamPortalUrl ?? "")
+    : defaultPlacementExternalLinks.nypunyamPortalUrl;
+  const apssdcPortalUrl = placementsData
+    ? (placementsData.externalLinks?.apssdcPortalUrl ?? "")
+    : (defaultPlacementExternalLinks.apssdcPortalUrl || "");
+  const aicteInternshipUrl = placementsData
+    ? (placementsData.externalLinks?.aicteInternshipUrl ?? "")
+    : (defaultPlacementExternalLinks.aicteInternshipUrl || "");
   const currentCompetitiveExams = Array.isArray(placementsData?.competitiveExamsList) ? placementsData.competitiveExamsList : competitiveExamsList;
 
   // Helper to normalize academic year strings (handles en-dashes, em-dashes, spaces, AY prefixes)
   const normalizeYear = (y: string) => (y || "").trim().replace(/[\u2010\u2011\u2012\u2013\u2014\u2015]/g, "-").replace(/\s+/g, "").replace(/^AY/i, "");
 
-  // Dynamic Company-wise and Programme-wise Statistics from Sanity with Fallbacks
+  // Dynamic Company-wise and Programme-wise Statistics from Sanity
   const liveCompanyStats = useMemo(() => {
     if (Array.isArray(placementsData?.statistics?.companyWiseStats)) {
       return placementsData.statistics.companyWiseStats;
     }
+    if (placementsData) return [];
     return [
       { year: "2025-2026", title: "Company-wise Placed Students 2025–2026", fileUrl: "/documents/placements/Students palced company wise data 2025-2026.png" },
       { year: "2024-2025", title: "Placement Statistics Summary 2024–2025", fileUrl: "/documents/placements/2024-2025 Placement statisitcs.png" }
@@ -237,6 +257,7 @@ export default function PlacementsClientPortal({
     if (Array.isArray(placementsData?.statistics?.programmeWiseStats)) {
       return placementsData.statistics.programmeWiseStats;
     }
+    if (placementsData) return [];
     return [
       { year: "2025-2026", title: "Programme-wise Placement Statistics 2025–2026", fileUrl: "/documents/placements/Programmewsie palcement statitics 2025-2026.pdf" },
       { year: "2024-2025", title: "Programme-wise Placement Statistics 2024–2025", fileUrl: "/documents/placements/Programme Wise Placement statisicts 2024-2025.pdf" }
@@ -245,12 +266,13 @@ export default function PlacementsClientPortal({
 
   const availableStatsYears = useMemo(() => {
     const yearsSet = new Set<string>();
-    // Guarantee 2025-2026 and 2024-2025
-    yearsSet.add("2025-2026");
-    yearsSet.add("2024-2025");
     liveCompanyStats.forEach((s: any) => s.year && yearsSet.add(normalizeYear(s.year)));
     liveProgrammeStats.forEach((s: any) => s.year && yearsSet.add(normalizeYear(s.year)));
-    return Array.from(yearsSet);
+    return Array.from(yearsSet).sort((a, b) => {
+      const numA = parseInt(a.replace(/[^0-9]/g, "").slice(0, 4), 10) || 0;
+      const numB = parseInt(b.replace(/[^0-9]/g, "").slice(0, 4), 10) || 0;
+      return numB - numA;
+    });
   }, [liveCompanyStats, liveProgrammeStats]);
 
   // Dynamic Internship & Competitive Coaching Reports from Sanity
@@ -454,6 +476,7 @@ export default function PlacementsClientPortal({
   }, [availableStatsYears, statsYear]);
 
   const currentCompanyStat = useMemo(() => {
+    if (!statsYear) return null;
     const norm = normalizeYear(statsYear);
     const found = liveCompanyStats.find((s: any) => normalizeYear(s.year) === norm);
     if (found && (found.fileUrl || found.imageUrl)) {
@@ -462,19 +485,17 @@ export default function PlacementsClientPortal({
         fileUrl: found.fileUrl || found.imageUrl
       };
     }
-    if (companyWiseStatsImages[norm]) {
+    if (!placementsData && companyWiseStatsImages[norm]) {
       return {
         title: companyWiseStatsImages[norm].title,
         fileUrl: companyWiseStatsImages[norm].imageUrl
       };
     }
-    return {
-      title: `Company-wise Placed Students ${statsYear}`,
-      fileUrl: "/documents/placements/Students palced company wise data 2025-2026.png"
-    };
-  }, [liveCompanyStats, statsYear]);
+    return null;
+  }, [liveCompanyStats, statsYear, placementsData]);
 
   const currentProgrammeStat = useMemo(() => {
+    if (!statsYear) return null;
     const norm = normalizeYear(statsYear);
     const found = liveProgrammeStats.find((s: any) => normalizeYear(s.year) === norm);
     if (found && found.fileUrl) {
@@ -483,17 +504,14 @@ export default function PlacementsClientPortal({
         fileUrl: found.fileUrl
       };
     }
-    if (programmeWiseStatsPdfs[norm]) {
+    if (!placementsData && programmeWiseStatsPdfs[norm]) {
       return {
         title: programmeWiseStatsPdfs[norm].title,
         fileUrl: programmeWiseStatsPdfs[norm].fileUrl
       };
     }
-    return {
-      title: `Programme-wise Placement Statistics ${statsYear}`,
-      fileUrl: "/documents/placements/Programmewsie palcement statitics 2025-2026.pdf"
-    };
-  }, [liveProgrammeStats, statsYear]);
+    return null;
+  }, [liveProgrammeStats, statsYear, placementsData]);
 
   // Annual Reports "View All" Archive Modal State
   const [annualReportsModalOpen, setAnnualReportsModalOpen] = useState(false);
@@ -666,12 +684,11 @@ export default function PlacementsClientPortal({
   };
 
   const openPdf = (url: string | undefined | null, title: string) => {
-    const finalUrl = url && url.trim() !== "" ? url : DEFAULT_PDF;
-    setActivePdfUrl(finalUrl);
+    if (!url || url.trim() === "") return;
+    setActivePdfUrl(url);
     setPreviewTitle(title);
   };
 
-  // Sample verified signed MoUs for tabular view
   // Dynamic Signed MoUs mapping
   const dynamicMous: Record<string, any[]> = useMemo(() => {
     if (Array.isArray(placementsData?.mous)) {
@@ -684,7 +701,7 @@ export default function PlacementsClientPortal({
           title: m.title,
           department: m.department || "Training & Placement Cell",
           year: m.year,
-          fileUrl: m.fileUrl || DEFAULT_PDF
+          fileUrl: m.fileUrl || ""
         });
       });
       return grouped;
@@ -712,8 +729,18 @@ export default function PlacementsClientPortal({
   }, [placementsData]);
 
   const availableMouYears = useMemo(() => {
-    return Object.keys(dynamicMous);
+    return Object.keys(dynamicMous).sort((a, b) => {
+      const numA = parseInt(a.replace(/[^0-9]/g, "").slice(0, 4), 10) || 0;
+      const numB = parseInt(b.replace(/[^0-9]/g, "").slice(0, 4), 10) || 0;
+      return numB - numA;
+    });
   }, [dynamicMous]);
+
+  useEffect(() => {
+    if (availableMouYears.length > 0 && !availableMouYears.includes(mouYear)) {
+      setMouYear(availableMouYears[0]);
+    }
+  }, [availableMouYears, mouYear]);
 
   return (
     <div className="min-h-screen bg-[#fafbfc] font-sans text-slate-900 selection:bg-[#002147] selection:text-white">
@@ -1050,154 +1077,180 @@ export default function PlacementsClientPortal({
                           </div>
 
                           {/* Year Selection Dropdown */}
-                          <div className="flex items-center gap-2">
-                            <label htmlFor="placement-stats-year-select" className="text-xs font-bold text-slate-600 whitespace-nowrap">
-                              Academic Year:
-                            </label>
-                            <div className="relative min-w-[150px]">
-                              <select
-                                id="placement-stats-year-select"
-                                value={statsYear}
-                                onChange={(e) => setStatsYear(e.target.value)}
-                                className="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-300 focus:border-[#002147] focus:ring-2 focus:ring-[#002147]/10 text-slate-800 text-xs font-bold py-2 pl-3 pr-8 rounded-xl transition-all cursor-pointer shadow-xs focus:outline-none"
-                              >
-                                {availableStatsYears.map((yearKey) => (
-                                  <option key={yearKey} value={yearKey}>
-                                    AY {yearKey}
-                                  </option>
-                                ))}
-                              </select>
-                              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                          {availableStatsYears.length > 0 && (
+                            <div className="flex items-center gap-2">
+                              <label htmlFor="placement-stats-year-select" className="text-xs font-bold text-slate-600 whitespace-nowrap">
+                                Academic Year:
+                              </label>
+                              <div className="relative min-w-[150px]">
+                                <select
+                                  id="placement-stats-year-select"
+                                  value={statsYear}
+                                  onChange={(e) => setStatsYear(e.target.value)}
+                                  className="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-300 focus:border-[#002147] focus:ring-2 focus:ring-[#002147]/10 text-slate-800 text-xs font-bold py-2 pl-3 pr-8 rounded-xl transition-all cursor-pointer shadow-xs focus:outline-none"
+                                >
+                                  {availableStatsYears.map((yearKey) => (
+                                    <option key={yearKey} value={yearKey}>
+                                      AY {yearKey}
+                                    </option>
+                                  ))}
+                                </select>
+                                <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </div>
 
                         {/* KPI Highlights Row */}
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                           {[
-                            { label: "Highest Package", value: placementsData?.statistics?.highestPackage || "₹ 8.50 LPA", tone: "bg-blue-50 border-blue-200/80 text-blue-900" },
-                            { label: "Average Package", value: placementsData?.statistics?.averagePackage || "₹ 3.80 LPA", tone: "bg-emerald-50 border-emerald-200/80 text-emerald-900" },
-                            { label: "Placement Rate", value: placementsData?.statistics?.placementRate || "85%+", tone: "bg-amber-50 border-amber-200/80 text-amber-900" },
-                            { label: "Recruiting Companies", value: placementsData?.statistics?.recruitingCompaniesCount || "50+", tone: "bg-indigo-50 border-indigo-200/80 text-indigo-900" },
+                            {
+                              label: "Highest Package",
+                              value: placementsData?.statistics?.highestPackage !== undefined ? (placementsData.statistics.highestPackage || "Will be updated soon") : "₹ 8.50 LPA",
+                              tone: "bg-blue-50 border-blue-200/80 text-blue-900"
+                            },
+                            {
+                              label: "Average Package",
+                              value: placementsData?.statistics?.averagePackage !== undefined ? (placementsData.statistics.averagePackage || "Will be updated soon") : "₹ 3.80 LPA",
+                              tone: "bg-emerald-50 border-emerald-200/80 text-emerald-900"
+                            },
+                            {
+                              label: "Placement Rate",
+                              value: placementsData?.statistics?.placementRate !== undefined ? (placementsData.statistics.placementRate || "Will be updated soon") : "85%+",
+                              tone: "bg-amber-50 border-amber-200/80 text-amber-900"
+                            },
+                            {
+                              label: "Recruiting Companies",
+                              value: placementsData?.statistics?.recruitingCompaniesCount !== undefined ? (placementsData.statistics.recruitingCompaniesCount || "Will be updated soon") : "50+",
+                              tone: "bg-indigo-50 border-indigo-200/80 text-indigo-900"
+                            },
                           ].map((kpi, idx) => (
                             <div key={idx} className={`p-3.5 rounded-xl border ${kpi.tone} flex flex-col gap-0.5`}>
                               <span className="text-[10px] font-black uppercase tracking-wider opacity-75">{kpi.label}</span>
-                              <span className="font-outfit font-black text-base sm:text-lg">{kpi.value}</span>
+                              <span className={`font-outfit font-black ${kpi.value === "Will be updated soon" ? "text-xs text-slate-500 italic" : "text-base sm:text-lg"}`}>{kpi.value}</span>
                             </div>
                           ))}
                         </div>
 
                         {/* Split Cards: Company-wise & Programme-wise */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                          {/* Company-wise */}
-                          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between gap-4">
-                            <div>
-                              <span className="text-[10px] font-bold text-[#002147] bg-blue-100 px-2 py-0.5 rounded-full uppercase">
-                                Company-wise Statistics ({statsYear})
-                              </span>
-                              <h6 className="font-outfit font-bold text-slate-900 text-sm mt-2">
-                                {currentCompanyStat.title || `Placed Students by Recruiting Company (${statsYear})`}
-                              </h6>
-                              <p className="text-xs text-slate-500 font-medium mt-1">
-                                High-resolution graphical analysis of placements across hiring organizations.
-                              </p>
-                            </div>
+                        {availableStatsYears.length === 0 ? (
+                          <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-slate-500 text-sm font-medium italic">
+                            Will be updated soon
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            {/* Company-wise */}
+                            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between gap-4">
+                              <div>
+                                <span className="text-[10px] font-bold text-[#002147] bg-blue-100 px-2 py-0.5 rounded-full uppercase">
+                                  Company-wise Statistics ({statsYear})
+                                </span>
+                                <h6 className="font-outfit font-bold text-slate-900 text-sm mt-2">
+                                  {currentCompanyStat?.title || `Placed Students by Recruiting Company (${statsYear})`}
+                                </h6>
+                                <p className="text-xs text-slate-500 font-medium mt-1">
+                                  High-resolution graphical analysis of placements across hiring organizations.
+                                </p>
+                              </div>
 
-                            {/* Image Graphic Preview Box */}
-                            <div className="relative group rounded-xl overflow-hidden border border-slate-200 bg-white aspect-[16/10] flex items-center justify-center">
-                              {currentCompanyStat.fileUrl ? (
-                                <img
-                                  src={currentCompanyStat.fileUrl}
-                                  alt={currentCompanyStat.title}
-                                  className="object-contain w-full h-full p-2 transition-transform duration-300 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="text-slate-400 text-xs font-medium">No graphic uploaded for {statsYear}</div>
+                              {/* Image Graphic Preview Box */}
+                              <div className="relative group rounded-xl overflow-hidden border border-slate-200 bg-white aspect-[16/10] flex items-center justify-center">
+                                {currentCompanyStat?.fileUrl ? (
+                                  <img
+                                    src={currentCompanyStat.fileUrl}
+                                    alt={currentCompanyStat.title}
+                                    className="object-contain w-full h-full p-2 transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                ) : (
+                                  <div className="text-slate-400 text-xs font-medium italic">Will be updated soon</div>
+                                )}
+                              </div>
+
+                              {currentCompanyStat?.fileUrl && (
+                                <button
+                                  onClick={() => setZoomImage({ url: currentCompanyStat.fileUrl, title: currentCompanyStat.title })}
+                                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                >
+                                  <Maximize2 className="h-3.5 w-3.5" />
+                                  <span>View Full Graphic ({statsYear})</span>
+                                </button>
                               )}
                             </div>
 
-                            {currentCompanyStat.fileUrl && (
-                              <button
-                                onClick={() => setZoomImage({ url: currentCompanyStat.fileUrl, title: currentCompanyStat.title })}
-                                className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                              >
-                                <Maximize2 className="h-3.5 w-3.5" />
-                                <span>View Full Graphic ({statsYear})</span>
-                              </button>
-                            )}
-                          </div>
-
-                          {/* Programme-wise Document Card (Rich Interactive Document Mockup) */}
-                          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between gap-4">
-                            <div>
-                              <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full uppercase">
-                                Programme-wise Statistics ({statsYear})
-                              </span>
-                              <h6 className="font-outfit font-bold text-slate-900 text-sm mt-2">
-                                {currentProgrammeStat.title || `Placed Students by Programme (${statsYear})`}
-                              </h6>
-                              <p className="text-xs text-slate-500 font-medium mt-1">
-                                Verified institutional PDF report detailing degree and PG course distributions.
-                              </p>
-                            </div>
-
-                            {/* Rich Document Representation Box */}
-                            <div
-                              onClick={() => currentProgrammeStat.fileUrl && openPdf(currentProgrammeStat.fileUrl, currentProgrammeStat.title)}
-                              className="group relative rounded-xl border border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100 p-4 flex flex-col justify-between aspect-[16/10] shadow-xs hover:border-emerald-400 hover:shadow-md transition-all cursor-pointer overflow-hidden"
-                            >
-                              {/* Top Doc Header */}
-                              <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                                <div className="flex items-center gap-2">
-                                  <div className="h-7 w-7 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold text-xs">
-                                    <FileText className="h-4 w-4" />
-                                  </div>
-                                  <div>
-                                    <span className="text-[10px] font-black uppercase text-red-600 tracking-wider">PDF Report</span>
-                                    <span className="block text-[11px] font-bold text-slate-800">Academic Year {statsYear}</span>
-                                  </div>
-                                </div>
-                                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1">
-                                  <FileCheck2 className="h-3 w-3" /> Official
+                            {/* Programme-wise Document Card */}
+                            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between gap-4">
+                              <div>
+                                <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full uppercase">
+                                  Programme-wise Statistics ({statsYear})
                                 </span>
+                                <h6 className="font-outfit font-bold text-slate-900 text-sm mt-2">
+                                  {currentProgrammeStat?.title || `Placed Students by Programme (${statsYear})`}
+                                </h6>
+                                <p className="text-xs text-slate-500 font-medium mt-1">
+                                  Verified institutional PDF report detailing degree and PG course distributions.
+                                </p>
                               </div>
 
-                              {/* Document Body Mockup */}
-                              <div className="flex flex-col gap-1.5 py-2">
-                                <div className="text-[11px] font-extrabold text-[#002147] line-clamp-1">
-                                  {currentProgrammeStat.title}
-                                </div>
-                                <div className="space-y-1">
-                                  <div className="h-1.5 w-full bg-slate-200 rounded-full" />
-                                  <div className="h-1.5 w-5/6 bg-slate-200 rounded-full" />
-                                  <div className="h-1.5 w-4/6 bg-emerald-200 rounded-full" />
-                                </div>
-                                <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 font-medium">
-                                  <span>Format: Multi-Page PDF</span>
-                                  <span>Affiliated to ANU</span>
-                                </div>
-                              </div>
+                              {currentProgrammeStat?.fileUrl ? (
+                                <>
+                                  <div
+                                    onClick={() => openPdf(currentProgrammeStat.fileUrl, currentProgrammeStat.title)}
+                                    className="group relative rounded-xl border border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100 p-4 flex flex-col justify-between aspect-[16/10] shadow-xs hover:border-emerald-400 hover:shadow-md transition-all cursor-pointer overflow-hidden"
+                                  >
+                                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                                      <div className="flex items-center gap-2">
+                                        <div className="h-7 w-7 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold text-xs">
+                                          <FileText className="h-4 w-4" />
+                                        </div>
+                                        <div>
+                                          <span className="text-[10px] font-black uppercase text-red-600 tracking-wider">PDF Report</span>
+                                          <span className="block text-[11px] font-bold text-slate-800">Academic Year {statsYear}</span>
+                                        </div>
+                                      </div>
+                                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center gap-1">
+                                        <FileCheck2 className="h-3 w-3" /> Official
+                                      </span>
+                                    </div>
 
-                              {/* Hover Overlay Hint */}
-                              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-emerald-700 font-bold group-hover:text-emerald-800">
-                                <span className="flex items-center gap-1">
-                                  <Eye className="h-3.5 w-3.5" /> Click to Preview PDF
-                                </span>
-                                <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                              </div>
+                                    <div className="flex flex-col gap-1.5 py-2">
+                                      <div className="text-[11px] font-extrabold text-[#002147] line-clamp-1">
+                                        {currentProgrammeStat.title}
+                                      </div>
+                                      <div className="space-y-1">
+                                        <div className="h-1.5 w-full bg-slate-200 rounded-full" />
+                                        <div className="h-1.5 w-5/6 bg-slate-200 rounded-full" />
+                                        <div className="h-1.5 w-4/6 bg-emerald-200 rounded-full" />
+                                      </div>
+                                      <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 font-medium">
+                                        <span>Format: Multi-Page PDF</span>
+                                        <span>Affiliated to ANU</span>
+                                      </div>
+                                    </div>
+
+                                    <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-emerald-700 font-bold group-hover:text-emerald-800">
+                                      <span className="flex items-center gap-1">
+                                        <Eye className="h-3.5 w-3.5" /> Click to Preview PDF
+                                      </span>
+                                      <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                                    </div>
+                                  </div>
+
+                                  <button
+                                    onClick={() => openPdf(currentProgrammeStat.fileUrl, currentProgrammeStat.title)}
+                                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                  >
+                                    <Eye className="h-3.5 w-3.5" />
+                                    <span>View PDF ({statsYear})</span>
+                                  </button>
+                                </>
+                              ) : (
+                                <div className="relative rounded-xl border border-slate-200 bg-white aspect-[16/10] flex items-center justify-center">
+                                  <div className="text-slate-400 text-xs font-medium italic">Will be updated soon</div>
+                                </div>
+                              )}
                             </div>
-
-                            {currentProgrammeStat.fileUrl && (
-                              <button
-                                onClick={() => openPdf(currentProgrammeStat.fileUrl, currentProgrammeStat.title)}
-                                className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                              >
-                                <Eye className="h-3.5 w-3.5" />
-                                <span>View PDF ({statsYear})</span>
-                              </button>
-                            )}
                           </div>
-                        </div>
+                        )}
                       </div>
 
                       {/* Subsection B: Recruiters / Companies - INTERACTIVE SLIDE SHOW / CAROUSEL */}
@@ -1407,15 +1460,28 @@ export default function PlacementsClientPortal({
                               <span>View APSSDC Report PDF</span>
                             </button>
                           )}
-                          <a
-                            href={placementsData?.externalLinks?.nypunyamPortalUrl || "https://naipunyam.ap.gov.in/"}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                          >
-                            <span>View Nypunyam Portal</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                          {nypunyamUrl && (
+                            <a
+                              href={nypunyamUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            >
+                              <span>View Nypunyam Portal</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                          {apssdcPortalUrl && (
+                            <a
+                              href={apssdcPortalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            >
+                              <span>APSSDC Portal</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
                         </div>
                       </div>
 
@@ -1429,24 +1495,30 @@ export default function PlacementsClientPortal({
                       {/* 8 Support Pillars (Alternating Box Backgrounds) */}
                       <div className="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 flex flex-col gap-3">
                         <span className="text-xs font-black uppercase tracking-wider text-slate-800">Major Areas of Support:</span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {currentApssdcAreas.map((area: any, idx: number) => (
-                            <div
-                              key={idx}
-                              className={`p-3 rounded-xl border flex items-start gap-2.5 transition-colors ${
-                                idx % 4 === 0 || idx % 4 === 3
-                                    ? "bg-white border-slate-200/90 shadow-2xs hover:border-slate-300"
-                                    : "bg-amber-50/70 border-amber-200/80 shadow-2xs hover:bg-amber-50"
-                              }`}
-                            >
-                              <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                              <div>
-                                <span className="font-bold text-slate-900 text-xs">{area.title}</span>
-                                <p className="text-[11px] text-slate-500 mt-0.5">{area.desc}</p>
+                        {currentApssdcAreas.length === 0 ? (
+                          <div className="p-4 text-center text-xs text-slate-500 italic bg-white rounded-xl border border-dashed border-slate-200">
+                            Will be updated soon
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {currentApssdcAreas.map((area: any, idx: number) => (
+                              <div
+                                key={idx}
+                                className={`p-3 rounded-xl border flex items-start gap-2.5 transition-colors ${
+                                  idx % 4 === 0 || idx % 4 === 3
+                                      ? "bg-white border-slate-200/90 shadow-2xs hover:border-slate-300"
+                                      : "bg-amber-50/70 border-amber-200/80 shadow-2xs hover:bg-amber-50"
+                                }`}
+                              >
+                                <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                                <div>
+                                  <span className="font-bold text-slate-900 text-xs">{area.title}</span>
+                                  <p className="text-[11px] text-slate-500 mt-0.5">{area.desc}</p>
+                                </div>
                               </div>
-                            </div>
-                          ))}
-                        </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* Year-wise APSSDC Activity Reports Table (Zebra Striped Rows) */}
@@ -1460,29 +1532,38 @@ export default function PlacementsClientPortal({
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {[
-                              { year: "2025–2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf" },
-                              { year: "2024–2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf" }
-                            ].map((rep, idx) => (
-                              <tr
-                                key={idx}
-                                className={`transition-colors ${
-                                  idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-slate-50/90 hover:bg-blue-50/50"
-                                }`}
-                              >
-                                <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{rep.year}</td>
-                                <td className="py-3 px-4 font-medium text-slate-800">{rep.title}</td>
-                                <td className="py-3 px-4 text-right whitespace-nowrap">
-                                  <button
-                                    onClick={() => openPdf(rep.fileUrl, rep.title)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                                  >
-                                    <Eye className="h-3.5 w-3.5" />
-                                    <span>View</span>
-                                  </button>
+                            {currentApssdcReports.length === 0 ? (
+                              <tr>
+                                <td colSpan={3} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
                                 </td>
                               </tr>
-                            ))}
+                            ) : (
+                              currentApssdcReports.map((rep: any, idx: number) => (
+                                <tr
+                                  key={idx}
+                                  className={`transition-colors ${
+                                    idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-slate-50/90 hover:bg-blue-50/50"
+                                  }`}
+                                >
+                                  <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{rep.year}</td>
+                                  <td className="py-3 px-4 font-medium text-slate-800">{rep.title}</td>
+                                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                                    {rep.fileUrl ? (
+                                      <button
+                                        onClick={() => openPdf(rep.fileUrl, rep.title)}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                      >
+                                        <Eye className="h-3.5 w-3.5" />
+                                        <span>View</span>
+                                      </button>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -1503,7 +1584,11 @@ export default function PlacementsClientPortal({
                             <h4 className="font-outfit text-indigo-800 font-extrabold text-base md:text-lg uppercase tracking-wider">
                               d. Skill Development Training Areas
                             </h4>
-                            <p className="text-xs text-indigo-600/80 font-medium">11 comprehensive skill enhancement domains, career guidance &amp; alumni support</p>
+                            <p className="text-xs text-indigo-600/80 font-medium">
+                              {currentSkillDomains.length > 0
+                                ? `${currentSkillDomains.length} comprehensive skill enhancement domains, career guidance & alumni support`
+                                : "Comprehensive skill enhancement domains, career guidance & alumni support"}
+                            </p>
                           </div>
                         </div>
 
@@ -1523,45 +1608,51 @@ export default function PlacementsClientPortal({
                         St. Ann’s College for Women provides students with diverse skill development and capability enhancement programmes to strengthen their employability, career readiness, personal effectiveness and professional competencies.
                       </p>
 
-                      {/* 11 Major Domains Grid - STRICT ALTERNATING BOXES */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {currentSkillDomains.map((dom: any, idx: number) => (
-                          <div
-                            key={idx}
-                            className={`p-5 rounded-2xl border shadow-2xs flex flex-col justify-between gap-3 transition-all ${
-                              idx % 2 === 0
-                                ? "bg-white border-slate-200/90 hover:border-indigo-300"
-                                : "bg-blue-50/80 border-blue-200/90 hover:border-indigo-300"
-                            }`}
-                          >
-                            <div>
-                              <div className="flex items-center gap-2.5">
-                                <span className="flex h-6 w-6 rounded-full bg-[#002147] text-white text-[10px] items-center justify-center font-black shrink-0">
-                                  {dom.number || String(idx + 1).padStart(2, "0")}
-                                </span>
-                                <h6 className="font-outfit font-black text-slate-900 text-sm">{dom.title}</h6>
-                              </div>
-                              <p className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">{dom.desc}</p>
-                            </div>
-                            {Array.isArray(dom.topics) && dom.topics.length > 0 && (
-                              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60">
-                                {dom.topics.map((t: string, tidx: number) => (
-                                  <span
-                                    key={tidx}
-                                    className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-lg border ${
-                                      idx % 2 === 0
-                                        ? "bg-slate-100 text-slate-700 border-slate-200/80"
-                                        : "bg-white text-blue-900 border-blue-200/80"
-                                    }`}
-                                  >
-                                    • {t}
+                      {/* Major Domains Grid - STRICT ALTERNATING BOXES */}
+                      {currentSkillDomains.length === 0 ? (
+                        <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-indigo-200 text-slate-500 text-sm font-medium italic">
+                          Will be updated soon
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {currentSkillDomains.map((dom: any, idx: number) => (
+                            <div
+                              key={idx}
+                              className={`p-5 rounded-2xl border shadow-2xs flex flex-col justify-between gap-3 transition-all ${
+                                idx % 2 === 0
+                                  ? "bg-white border-slate-200/90 hover:border-indigo-300"
+                                  : "bg-blue-50/80 border-blue-200/90 hover:border-indigo-300"
+                              }`}
+                            >
+                              <div>
+                                <div className="flex items-center gap-2.5">
+                                  <span className="flex h-6 w-6 rounded-full bg-[#002147] text-white text-[10px] items-center justify-center font-black shrink-0">
+                                    {dom.number || String(idx + 1).padStart(2, "0")}
                                   </span>
-                                ))}
+                                  <h6 className="font-outfit font-black text-slate-900 text-sm">{dom.title}</h6>
+                                </div>
+                                <p className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">{dom.desc}</p>
                               </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
+                              {Array.isArray(dom.topics) && dom.topics.length > 0 && (
+                                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/60">
+                                  {dom.topics.map((t: string, tidx: number) => (
+                                    <span
+                                      key={tidx}
+                                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-lg border ${
+                                        idx % 2 === 0
+                                          ? "bg-slate-100 text-slate-700 border-slate-200/80"
+                                          : "bg-white text-blue-900 border-blue-200/80"
+                                      }`}
+                                    >
+                                      • {t}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Career Guidance & Alumni Support Pair (Alternating) */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -1649,6 +1740,18 @@ export default function PlacementsClientPortal({
                             <ImageIcon className="h-4 w-4" />
                             <span>View Photo Gallery</span>
                           </button>
+
+                          {aicteInternshipUrl && (
+                            <a
+                              href={aicteInternshipUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            >
+                              <span>AICTE Internship Portal</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
                         </div>
                       </div>
 
@@ -1978,27 +2081,39 @@ export default function PlacementsClientPortal({
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 font-medium">
-                              {((dynamicMous[mouYear] || dynamicMous[normalizeYear(mouYear)]) || []).map((mou, idx) => (
-                                <tr
-                                  key={mou.id || idx}
-                                  className={`transition-colors ${
-                                    idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-slate-50/90 hover:bg-blue-50/50"
-                                  }`}
-                                >
-                                  <td className="py-3 px-4 text-center font-bold text-slate-900">{idx + 1}</td>
-                                  <td className="py-3 px-4 font-bold text-slate-900">{mou.title}</td>
-                                  <td className="py-3 px-4 text-slate-600">{mou.department}</td>
-                                  <td className="py-3 px-4 text-right whitespace-nowrap">
-                                    <button
-                                      onClick={() => openPdf(mou.fileUrl, mou.title)}
-                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                                    >
-                                      <Eye className="h-3.5 w-3.5" />
-                                      <span>View PDF</span>
-                                    </button>
+                              {availableMouYears.length === 0 || ((dynamicMous[mouYear] || dynamicMous[normalizeYear(mouYear)]) || []).length === 0 ? (
+                                <tr>
+                                  <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                    Will be updated soon
                                   </td>
                                 </tr>
-                              ))}
+                              ) : (
+                                ((dynamicMous[mouYear] || dynamicMous[normalizeYear(mouYear)]) || []).map((mou, idx) => (
+                                  <tr
+                                    key={mou.id || idx}
+                                    className={`transition-colors ${
+                                      idx % 2 === 0 ? "bg-white hover:bg-blue-50/50" : "bg-slate-50/90 hover:bg-blue-50/50"
+                                    }`}
+                                  >
+                                    <td className="py-3 px-4 text-center font-bold text-slate-900">{idx + 1}</td>
+                                    <td className="py-3 px-4 font-bold text-slate-900">{mou.title}</td>
+                                    <td className="py-3 px-4 text-slate-600">{mou.department}</td>
+                                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                                      {mou.fileUrl ? (
+                                        <button
+                                          onClick={() => openPdf(mou.fileUrl, mou.title)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="h-3.5 w-3.5" />
+                                          <span>View PDF</span>
+                                        </button>
+                                      ) : (
+                                        <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                                      )}
+                                    </td>
+                                  </tr>
+                                ))
+                              )}
                             </tbody>
                           </table>
                         </div>
@@ -2104,14 +2219,16 @@ export default function PlacementsClientPortal({
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => openPdf(placementsData?.internationalPolicyPdfUrl || DEFAULT_PDF, "Internationalization & Global Outreach Policy Document")}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
-                    >
-                      <FileText className="h-4 w-4 text-blue-950" />
-                      <span>View PDF</span>
-                    </button>
+                    {placementsData?.internationalPolicyPdfUrl && (
+                      <button
+                        type="button"
+                        onClick={() => openPdf(placementsData.internationalPolicyPdfUrl, "Internationalization & Global Outreach Policy Document")}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
+                      >
+                        <FileText className="h-4 w-4 text-blue-950" />
+                        <span>View PDF</span>
+                      </button>
+                    )}
                   </div>
 
                   <div className="p-2.5 sm:p-3.5 space-y-3" style={{ backgroundColor: "var(--section-container-bg, #eaeff5)" }}>
@@ -2340,7 +2457,7 @@ export default function PlacementsClientPortal({
                     <Mail className="h-3 w-3" /> App
                   </a>
                   <button
-                    onClick={() => copySingle(tpoOfficer.institutionEmail, "inst_email")}
+                    onClick={() => copySingle(currentTpo.institutionEmail, "inst_email")}
                     className="p-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
                     title="Copy Email Address"
                   >
@@ -2586,7 +2703,7 @@ export default function PlacementsClientPortal({
                     MoU Activities &amp; Implementation Reports Archive
                   </h3>
                   <p className="text-xs sm:text-sm text-blue-200/90 font-medium mt-0.5">
-                    Complete year-wise archive of collaborative programs &amp; workshops ({mouActivitiesList.length} records)
+                    Complete year-wise archive of collaborative programs &amp; workshops ({currentMouActivities.length} records)
                   </p>
                 </div>
               </div>
@@ -2744,14 +2861,18 @@ export default function PlacementsClientPortal({
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openPdf(rep.fileUrl || DEFAULT_PDF, rep.title)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#002147] hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer group-hover:shadow-sm"
-                      >
-                        <Eye className="h-3.5 w-3.5 text-teal-300" />
-                        <span>View Report (PDF)</span>
-                      </button>
+                      {rep.fileUrl ? (
+                        <button
+                          type="button"
+                          onClick={() => openPdf(rep.fileUrl, rep.title)}
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#002147] hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer group-hover:shadow-sm"
+                        >
+                          <Eye className="h-3.5 w-3.5 text-teal-300" />
+                          <span>View Report (PDF)</span>
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic text-center py-2">Will be updated soon</span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -2842,14 +2963,18 @@ export default function PlacementsClientPortal({
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openPdf(rep.fileUrl || DEFAULT_PDF, rep.title)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#002147] hover:bg-amber-700 hover:text-white text-amber-300 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer group-hover:shadow-sm"
-                      >
-                        <Eye className="h-3.5 w-3.5 text-amber-300 group-hover:text-white" />
-                        <span>View Syllabus &amp; Report (PDF)</span>
-                      </button>
+                      {rep.fileUrl ? (
+                        <button
+                          type="button"
+                          onClick={() => openPdf(rep.fileUrl, rep.title)}
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#002147] hover:bg-amber-700 hover:text-white text-amber-300 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer group-hover:shadow-sm"
+                        >
+                          <Eye className="h-3.5 w-3.5 text-amber-300 group-hover:text-white" />
+                          <span>View Syllabus &amp; Report (PDF)</span>
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic text-center py-2">Will be updated soon</span>
+                      )}
                     </div>
                   ))}
                 </div>

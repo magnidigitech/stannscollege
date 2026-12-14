@@ -31,32 +31,32 @@ export function TeachingLearningRenderer({ subSlug, data: incomingData }: Teachi
   const topicsList = [
     {
       slug: "teaching-learning-practices",
-      title: tl?.teachingLearningPractices?.title || fallback.teachingLearningPractices.title,
-      summary: tl?.teachingLearningPractices?.summary || fallback.teachingLearningPractices.summary,
+      title: tl?.teachingLearningPractices?.title ?? fallback.teachingLearningPractices.title,
+      summary: tl?.teachingLearningPractices?.summary ?? fallback.teachingLearningPractices.summary,
       icon: BookOpen
     },
     {
       slug: "innovative-teaching-practices",
-      title: tl?.innovativeTeachingPractices?.title || fallback.innovativeTeachingPractices.title,
-      summary: tl?.innovativeTeachingPractices?.summary || fallback.innovativeTeachingPractices.summary,
+      title: tl?.innovativeTeachingPractices?.title ?? fallback.innovativeTeachingPractices.title,
+      summary: tl?.innovativeTeachingPractices?.summary ?? fallback.innovativeTeachingPractices.summary,
       icon: Sparkles
     },
     {
       slug: "experiential-participative-learning",
-      title: tl?.experientialParticipativeLearning?.title || fallback.experientialParticipativeLearning.title,
-      summary: tl?.experientialParticipativeLearning?.summary || fallback.experientialParticipativeLearning.summary,
+      title: tl?.experientialParticipativeLearning?.title ?? fallback.experientialParticipativeLearning.title,
+      summary: tl?.experientialParticipativeLearning?.summary ?? fallback.experientialParticipativeLearning.summary,
       icon: Users
     },
     {
       slug: "ict-enabled-teaching",
-      title: tl?.ictEnabledTeaching?.title || fallback.ictEnabledTeaching.title,
-      summary: tl?.ictEnabledTeaching?.summary || fallback.ictEnabledTeaching.summary,
+      title: tl?.ictEnabledTeaching?.title ?? fallback.ictEnabledTeaching.title,
+      summary: tl?.ictEnabledTeaching?.summary ?? fallback.ictEnabledTeaching.summary,
       icon: Laptop
     },
     {
       slug: "student-centric-learning",
-      title: tl?.studentCentricLearning?.title || fallback.studentCentricLearning.title,
-      summary: tl?.studentCentricLearning?.summary || fallback.studentCentricLearning.summary,
+      title: tl?.studentCentricLearning?.title ?? fallback.studentCentricLearning.title,
+      summary: tl?.studentCentricLearning?.summary ?? fallback.studentCentricLearning.summary,
       icon: Lightbulb
     }
   ];

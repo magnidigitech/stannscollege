@@ -206,31 +206,25 @@ export function StrategicDevelopmentPlan() {
       try {
         const fetchedPlan = await getStrategicPlan();
         if (fetchedPlan) {
+          const cleanLink = (val: string | undefined, fallback: string) => {
+            if (val === undefined) return fallback;
+            const t = String(val || "").trim();
+            return t === "https://www.google.com/search?q=%23" ? "" : t;
+          };
           setData({
-            title: fetchedPlan.title || defaultPlanData.title,
-            executiveSummary: fetchedPlan.executiveSummary?.trim()
-              ? fetchedPlan.executiveSummary.trim()
-              : defaultPlanData.executiveSummary,
-            googleFormUrl: fetchedPlan.googleFormUrl || defaultPlanData.googleFormUrl,
-            studentFeedbackFormUrl: (fetchedPlan.studentFeedbackFormUrl && fetchedPlan.studentFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.studentFeedbackFormUrl
-              : "https://forms.gle/n6QfA4roPrqtPWjM8",
-            facultyFeedbackFormUrl: (fetchedPlan.facultyFeedbackFormUrl && fetchedPlan.facultyFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.facultyFeedbackFormUrl
-              : defaultPlanData.facultyFeedbackFormUrl,
-            parentFeedbackFormUrl: (fetchedPlan.parentFeedbackFormUrl && fetchedPlan.parentFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.parentFeedbackFormUrl
-              : defaultPlanData.parentFeedbackFormUrl,
-            alumniFeedbackFormUrl: (fetchedPlan.alumniFeedbackFormUrl && fetchedPlan.alumniFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.alumniFeedbackFormUrl
-              : defaultPlanData.alumniFeedbackFormUrl,
-            communityFeedbackFormUrl: (fetchedPlan.communityFeedbackFormUrl && fetchedPlan.communityFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.communityFeedbackFormUrl
-              : defaultPlanData.communityFeedbackFormUrl,
-            employerFeedbackFormUrl: (fetchedPlan.employerFeedbackFormUrl && fetchedPlan.employerFeedbackFormUrl !== "https://www.google.com/search?q=%23")
-              ? fetchedPlan.employerFeedbackFormUrl
-              : defaultPlanData.employerFeedbackFormUrl,
-            documents: (fetchedPlan.documents && fetchedPlan.documents.length > 0) ? fetchedPlan.documents : defaultPlanData.documents,
+            title: fetchedPlan.title ?? defaultPlanData.title,
+            executiveSummary:
+              fetchedPlan.executiveSummary !== undefined
+                ? String(fetchedPlan.executiveSummary).trim()
+                : defaultPlanData.executiveSummary,
+            googleFormUrl: fetchedPlan.googleFormUrl ?? defaultPlanData.googleFormUrl,
+            studentFeedbackFormUrl: cleanLink(fetchedPlan.studentFeedbackFormUrl, "https://forms.gle/n6QfA4roPrqtPWjM8"),
+            facultyFeedbackFormUrl: cleanLink(fetchedPlan.facultyFeedbackFormUrl, defaultPlanData.facultyFeedbackFormUrl || ""),
+            parentFeedbackFormUrl: cleanLink(fetchedPlan.parentFeedbackFormUrl, defaultPlanData.parentFeedbackFormUrl || ""),
+            alumniFeedbackFormUrl: cleanLink(fetchedPlan.alumniFeedbackFormUrl, defaultPlanData.alumniFeedbackFormUrl || ""),
+            communityFeedbackFormUrl: cleanLink(fetchedPlan.communityFeedbackFormUrl, defaultPlanData.communityFeedbackFormUrl || ""),
+            employerFeedbackFormUrl: cleanLink(fetchedPlan.employerFeedbackFormUrl, defaultPlanData.employerFeedbackFormUrl || ""),
+            documents: Array.isArray(fetchedPlan.documents) ? fetchedPlan.documents : [],
             frameworkData: mergeFrameworkData(fetchedPlan.frameworkData),
             vision2047Data: mergeVision2047Data(fetchedPlan.vision2047Data),
           });
@@ -252,7 +246,17 @@ export function StrategicDevelopmentPlan() {
   const framework = data.frameworkData || DEFAULT_FRAMEWORK_DATA;
   const vision2047 = data.vision2047Data || DEFAULT_VISION_2047_DATA;
 
-  const documentsList = data.documents || defaultPlanData.documents || [];
+  const sidebarCategories: SidebarCategory[] = React.useMemo(
+    () =>
+      STRATEGIC_PLAN_CATEGORIES.map((cat) =>
+        cat.catSlug === "strategic-priorities"
+          ? { ...cat, title: framework.prioritiesHeading || "2. Strategic Priorities – 2026–2031" }
+          : cat
+      ),
+    [framework.prioritiesHeading]
+  );
+
+  const documentsList = Array.isArray(data.documents) ? data.documents : [];
   const displayedDocs = documentsList.slice(0, 3);
   const filteredAllDocs = documentsList.filter((doc) =>
     doc.title.toLowerCase().includes(docSearchQuery.toLowerCase())
@@ -266,7 +270,7 @@ export function StrategicDevelopmentPlan() {
         {/* Left: About Navigation Sidebar */}
         <aside className="lg:col-span-3">
           <AboutSidebar
-            categories={STRATEGIC_PLAN_CATEGORIES}
+            categories={sidebarCategories}
             bannerTitle={data.title || "Strategic Plans & Future Directions"}
             bannerSubtitle="Sections on this Page"
             activeId={activeSectionId}
@@ -278,8 +282,9 @@ export function StrategicDevelopmentPlan() {
         <main className="lg:col-span-9 flex flex-col gap-10 mb-16">
           <div className="flex flex-col gap-4">
             {/* Sub-text Box */}
+            {data.executiveSummary && data.executiveSummary.trim() !== "" && (
             <SubtextBox variant="tricolor" icon="ashoka-chakra">
-              {data.executiveSummary && data.executiveSummary.trim() !== DEFAULT_EXECUTIVE_SUMMARY.trim() ? (
+              {data.executiveSummary.trim() !== DEFAULT_EXECUTIVE_SUMMARY.trim() ? (
                 <div style={{ color: "var(--sidebar-bg, #1e40af)" }} className="font-medium">
                   {data.executiveSummary}
                 </div>
@@ -298,6 +303,7 @@ export function StrategicDevelopmentPlan() {
                 </p>
               )}
             </SubtextBox>
+            )}
 
             {/* Section 1: Institutional Performance Indicators (Unchanged) */}
             <section
@@ -573,6 +579,15 @@ export function StrategicDevelopmentPlan() {
                   </div>
                 </div>
 
+                {displayedDocs.length === 0 ? (
+                  <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-white/90 p-10 text-center text-slate-500">
+                    <FileText className="h-8 w-8 mx-auto mb-2 text-blue-600/70" />
+                    <p className="font-outfit font-bold text-base text-slate-800">Will be updated soon</p>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Official strategic plan &amp; annual deployment reports will be published here shortly.
+                    </p>
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {displayedDocs.map((doc, idx) => {
                     const cardId = idx === 0 ? "sec-plan-years" : idx === 1 ? "sec-plan-2025-26" : "sec-plan-2024-25";
@@ -635,6 +650,7 @@ export function StrategicDevelopmentPlan() {
                     );
                   })}
                 </div>
+                )}
               </div>
             </div>
           </section>
@@ -692,16 +708,18 @@ export function StrategicDevelopmentPlan() {
                       Feedback is obtained from students on curriculum, teaching-learning, faculty effectiveness, infrastructure, mentoring, student support, and overall academic experience.
                     </p>
                   </div>
-                  <a
-                    href={data.studentFeedbackFormUrl || "https://forms.gle/n6QfA4roPrqtPWjM8"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Student Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.studentFeedbackFormUrl && (
+                    <a
+                      href={data.studentFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Student Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
 
                 {/* b. Faculty Feedback */}
@@ -721,16 +739,18 @@ export function StrategicDevelopmentPlan() {
                       Faculty feedback is collected on curriculum, academic planning, teaching-learning resources, infrastructure, professional development, research, and institutional support.
                     </p>
                   </div>
-                  <a
-                    href={data.facultyFeedbackFormUrl || "https://www.google.com"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Faculty Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.facultyFeedbackFormUrl && (
+                    <a
+                      href={data.facultyFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Faculty Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
 
                 {/* c. Parent / Guardian Feedback */}
@@ -750,16 +770,18 @@ export function StrategicDevelopmentPlan() {
                       Parents/Guardians provide feedback on academic support, student development, communication, facilities, mentoring, career guidance, and overall institutional experience.
                     </p>
                   </div>
-                  <a
-                    href={data.parentFeedbackFormUrl || "https://www.google.com"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Parent Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.parentFeedbackFormUrl && (
+                    <a
+                      href={data.parentFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Parent Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
 
                 {/* d. Alumni Feedback */}
@@ -779,16 +801,18 @@ export function StrategicDevelopmentPlan() {
                       Alumni feedback focuses on curriculum relevance, skill development, employability, career preparedness, institutional facilities, and suggestions for improvement.
                     </p>
                   </div>
-                  <a
-                    href={data.alumniFeedbackFormUrl || "https://www.google.com"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Alumni Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.alumniFeedbackFormUrl && (
+                    <a
+                      href={data.alumniFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Alumni Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
 
                 {/* e. Stakeholder / Community Feedback */}
@@ -808,16 +832,18 @@ export function StrategicDevelopmentPlan() {
                       Feedback from community members and other stakeholders helps the Institution improve its extension activities, social initiatives, women empowerment programmes, sustainability practices, and community engagement.
                     </p>
                   </div>
-                  <a
-                    href={data.communityFeedbackFormUrl || "https://www.google.com"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Stakeholder / Community Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.communityFeedbackFormUrl && (
+                    <a
+                      href={data.communityFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-3 rounded-xl transition-all shadow-xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Stakeholder / Community Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
 
                 {/* f. Employer Feedback */}
@@ -837,16 +863,18 @@ export function StrategicDevelopmentPlan() {
                       Employer feedback helps assess students' technical knowledge, communication, teamwork, problem-solving, professional skills, employability, and workplace readiness.
                     </p>
                   </div>
-                  <a
-                    href={data.employerFeedbackFormUrl || "https://www.google.com"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
-                  >
-                    <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
-                    <span>Links: Employer Feedback Form</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
-                  </a>
+                  {data.employerFeedbackFormUrl && (
+                    <a
+                      href={data.employerFeedbackFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-black text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/80 px-4 py-3 rounded-xl transition-all shadow-2xs cursor-pointer select-none group/btn"
+                    >
+                      <MessageSquare className="h-4 w-4 text-rose-600 group-hover/btn:scale-110 transition-transform" />
+                      <span>Links: Employer Feedback Form</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-rose-500 opacity-80" />
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -951,12 +979,12 @@ export function StrategicDevelopmentPlan() {
                 </div>
               </div>
 
+              {vision2047.visionBannerText && vision2047.visionBannerText.trim() !== "" && (
               <p
                 className="text-sm md:text-base font-semibold leading-relaxed mt-4 text-justify pl-0 sm:pl-15.5 transition-colors duration-200 text-slate-800 relative z-10"
                 style={{ color: "var(--sec5-subtitle, #1e293b)" }}
               >
-                {vision2047.visionBannerText &&
-                vision2047.visionBannerText.trim() !== DEFAULT_VISION_2047_DATA.visionBannerText.trim() ? (
+                {vision2047.visionBannerText.trim() !== DEFAULT_VISION_2047_DATA.visionBannerText.trim() ? (
                   vision2047.visionBannerText
                 ) : (
                   <>
@@ -964,6 +992,7 @@ export function StrategicDevelopmentPlan() {
                   </>
                 )}
               </p>
+              )}
             </div>
 
             {/* Decorative Ashoka Chakra Watermark */}
@@ -1313,7 +1342,9 @@ export function StrategicDevelopmentPlan() {
             <div className="p-6 sm:p-8 overflow-y-auto max-h-[58vh] bg-slate-50/50">
               {filteredAllDocs.length === 0 ? (
                 <div className="text-center py-12 text-slate-400 font-semibold text-sm">
-                  No documents found matching &ldquo;{docSearchQuery}&rdquo;
+                  {documentsList.length === 0
+                    ? "Will be updated soon"
+                    : <>No documents found matching &ldquo;{docSearchQuery}&rdquo;</>}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -153,10 +153,14 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
 
   const staticDept = academicsData.departments.find((d: any) => d.id === normalizedSlug || d.id === itemSlug);
 
-  const deptName = staticDept?.name || "Academic Department";
+  const deptName = dynamicDept?.name?.replace(/^\d+\.\s*/, "") || staticDept?.name || "Academic Department";
   const deptSubtext = departmentSubtextMap[normalizedSlug] || staticDept?.subtext || null;
-  const introParagraph = dynamicDept?.description || staticDept?.description || `The ${deptName} is committed to academic excellence, state-of-the-art experiential learning, and preparing women students for impactful leadership and distinguished careers.`;
-  const overviewPdf = dynamicDept?.overviewDocUrl || staticDept?.overviewDocUrl || "/documents/DefaultFile_1.pdf";
+  const introParagraph = dynamicDept?.description !== undefined
+    ? (dynamicDept.description || "")
+    : (staticDept?.description || `The ${deptName} is committed to academic excellence, state-of-the-art experiential learning, and preparing women students for impactful leadership and distinguished careers.`);
+  const overviewPdf = dynamicDept
+    ? (dynamicDept.overviewDocUrl || "")
+    : (staticDept?.overviewDocUrl || "");
 
   useEffect(() => {
     getDepartment(normalizedSlug).then((data) => {
@@ -168,9 +172,7 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
     { sNo: 1, name: `${deptName} Honours Programme`, type: "UG Honours", intake: "-", counseling: "-", management: "-" }
   ];
 
-  const hasValidDynamicProgrammes = Array.isArray(dynamicDept?.programmes) &&
-    dynamicDept.programmes.length > 0 &&
-    dynamicDept.programmes.every((p: any) => p.counseling !== undefined && p.management !== undefined && p.intake !== "TBD");
+  const hasValidDynamicProgrammes = Array.isArray(dynamicDept?.programmes);
 
   const programmes: ProgrammeItem[] = hasValidDynamicProgrammes ? dynamicDept.programmes : defaultProgrammes;
 
@@ -179,7 +181,8 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
   const [previewTitle, setPreviewTitle] = useState<string>("");
 
   const handleOpenPdf = (url?: string, title?: string) => {
-    setPreviewUrl(url || "/documents/DefaultFile_1.pdf");
+    if (!url) return;
+    setPreviewUrl(url);
     setPreviewTitle(title || "Document Preview");
   };
 
@@ -247,8 +250,18 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxData, handleNextPhoto, handlePrevPhoto]);
 
-  // Gallery items fallback
+  // Gallery items (Dynamic Sanity gallery first, fallback to static galleryImages)
   const uploadedPhotos: PhotoItem[] = useMemo(() => {
+    if (Array.isArray(dynamicDept?.gallery)) {
+      return dynamicDept.gallery
+        .filter((img: any) => img?.url)
+        .map((img: any, idx: number) => ({
+          url: img.url,
+          year: img.year || "2025–2026",
+          title: img.title || `${deptName} Event ${idx + 1}`,
+          date: img.date || img.year || "2025–2026",
+        }));
+    }
     if (staticDept?.galleryImages && Array.isArray(staticDept.galleryImages) && staticDept.galleryImages.length > 0) {
       return staticDept.galleryImages.map((img: any, idx: number) => {
         if (typeof img === "string") {
@@ -270,7 +283,7 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
         date: "Academic Year 2025–2026"
       }
     ];
-  }, [staticDept, deptName]);
+  }, [dynamicDept, staticDept, deptName]);
 
   const galleryYears = useMemo(() => {
     return Array.from(new Set(uploadedPhotos.map(p => p.year).filter(Boolean))) as string[];
@@ -346,14 +359,7 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
     if (Array.isArray(activeCurriculumDocs)) {
       return activeCurriculumDocs;
     }
-    return [
-      { sNo: 1, particular: "Programme Structure & Curriculum", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, particular: "Programme Outcomes (POs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, particular: "Programme Specific Outcomes (PSOs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, particular: "Course Structure & Syllabus", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 5, particular: "Course Outcomes (COs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 6, particular: "CO–PO–PSO Mapping", documentUrl: "/documents/DefaultFile_1.pdf" }
-    ];
+    return [];
   }, [activeCurriculumDocs]);
 
   // Standard Baseline Data for Table 3 (Student Strength & Pass %)
@@ -660,22 +666,26 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
         title={deptName}
         subtitle={deptSubtext || undefined}
         rightSlot={
-          <button
-            onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
-            className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
-          >
-            <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
-          </button>
+          overviewPdf ? (
+            <button
+              onClick={() => handleOpenPdf(overviewPdf, `${deptName} - Departmental Profile`)}
+              className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
+            </button>
+          ) : undefined
         }
       />
 
       {/* ============================================================== */}
       {/* 2. AUTHENTIC INTRO PARAGRAPH                                   */}
       {/* ============================================================== */}
-      <SubtextBox
-        className="!p-4 sm:!p-5 !rounded-2xl"
-        subtext={introParagraph}
-      />
+      {introParagraph && (
+        <SubtextBox
+          className="!p-4 sm:!p-5 !rounded-2xl"
+          subtext={introParagraph}
+        />
+      )}
 
       {/* ============================================================== */}
       {/* SECTION 1: PROGRAMMES OFFERED (6 COLUMNS)                       */}
@@ -819,18 +829,22 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
                   </tr>
                 ) : (
                   renderedCurriculumDocs.map((row: any, idx: number) => {
-                    const docUrl = row.documentUrl || row.docUrl || row.url || "/documents/DefaultFile_1.pdf";
+                    const docUrl = row.documentUrl || row.docUrl || row.url || "";
                     return (
                       <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
                         <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{row.sNo || idx + 1}</td>
                         <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{row.particular}</td>
                         <td className="py-3 px-4 text-center">
-                          <button
-                            onClick={() => handleOpenPdf(docUrl, `${row.particular} (${table2Year}) - ${deptName}`)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                          >
-                            <FileText className="h-3.5 w-3.5" /> View PDF
-                          </button>
+                          {docUrl ? (
+                            <button
+                              onClick={() => handleOpenPdf(docUrl, `${row.particular} (${table2Year}) - ${deptName}`)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
+                            >
+                              <FileText className="h-3.5 w-3.5" /> View PDF
+                            </button>
+                          ) : (
+                            <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                          )}
                         </td>
                       </tr>
                     );
@@ -1670,6 +1684,124 @@ export function DepartmentDetail({ itemSlug }: DepartmentDetailProps) {
           </div>
         </div>
       </SectionCard>
+      )}
+
+      {/* ============================================================== */}
+      {/* CUSTOM DEPARTMENT TABLES                                       */}
+      {/* ============================================================== */}
+      {Array.isArray(dynamicDept?.customTables) && dynamicDept.customTables.length > 0 && (
+        dynamicDept.customTables.map((tbl: any, tblIdx: number) => {
+          const columns: string[] = Array.isArray(tbl.columns) ? tbl.columns : [];
+          const rows: any[] = Array.isArray(tbl.rows) ? tbl.rows : [];
+          if (columns.length === 0 && rows.length === 0) return null;
+
+          return (
+            <SectionCard
+              key={tbl.id || tbl._key || tblIdx}
+              flush
+              title={tbl.title || `Additional Table ${tblIdx + 1}`}
+              subtitle={tbl.description || undefined}
+            >
+              <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                    <thead>
+                      <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                        {columns.map((colName, cIdx) => (
+                          <th
+                            key={cIdx}
+                            className={`py-3 px-4 ${
+                              cIdx === 0 && (colName.toLowerCase().includes("s. no") || colName.toLowerCase().includes("sno"))
+                                ? "w-14 text-center border-r border-[#003366] text-blue-100"
+                                : cIdx === columns.length - 1
+                                ? "text-center text-blue-100"
+                                : "border-r border-[#003366] text-blue-100"
+                            }`}
+                          >
+                            {colName}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {rows.length === 0 ? (
+                        <tr>
+                          <td colSpan={columns.length || 1} className="py-6 text-center text-xs text-slate-400 italic">
+                            No records published in this table yet.
+                          </td>
+                        </tr>
+                      ) : (
+                        rows.map((rowItem: any, rIdx: number) => {
+                          const cells: string[] = Array.isArray(rowItem)
+                            ? rowItem
+                            : Array.isArray(rowItem?.cells)
+                            ? rowItem.cells
+                            : [];
+                          const isEven = rIdx % 2 === 1;
+
+                          return (
+                            <tr
+                              key={rowItem._key || rIdx}
+                              className={`${isEven ? "bg-slate-50/60" : "bg-white"} hover:bg-blue-50/40 transition-colors`}
+                            >
+                              {columns.map((colName, cIdx) => {
+                                const rawVal = cells[cIdx] || "";
+                                const trimmed = typeof rawVal === "string" ? rawVal.trim() : String(rawVal || "");
+                                const isDoc =
+                                  trimmed.endsWith(".pdf") ||
+                                  trimmed.startsWith("/documents/") ||
+                                  trimmed.startsWith("/uploads/") ||
+                                  trimmed.includes(".pdf?") ||
+                                  trimmed.includes("drive.google.com");
+                                const isWebUrl = !isDoc && (trimmed.startsWith("http://") || trimmed.startsWith("https://"));
+                                const isSno = cIdx === 0 && (colName.toLowerCase().includes("s. no") || colName.toLowerCase().includes("sno"));
+
+                                return (
+                                  <td
+                                    key={cIdx}
+                                    className={`py-3 px-4 ${
+                                      cIdx < columns.length - 1 ? "border-r border-slate-100" : ""
+                                    } ${isSno ? "text-center font-bold text-slate-500" : ""}`}
+                                  >
+                                    {isDoc ? (
+                                      <div className="flex justify-center">
+                                        <button
+                                          onClick={() => handleOpenPdf(trimmed, `${colName} - ${tbl.title || "Document"}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
+                                        >
+                                          <FileText className="h-3.5 w-3.5" /> View Document
+                                        </button>
+                                      </div>
+                                    ) : isWebUrl ? (
+                                      <div className="flex justify-center">
+                                        <a
+                                          href={trimmed}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800 underline transition-colors"
+                                        >
+                                          Visit Link <ExternalLink className="h-3.5 w-3.5" />
+                                        </a>
+                                      </div>
+                                    ) : (
+                                      <span className={isSno ? "text-slate-500 font-bold" : "text-slate-800 font-medium"}>
+                                        {trimmed || "-"}
+                                      </span>
+                                    )}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          );
+                        })
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </SectionCard>
+          );
+        })
       )}
 
       {/* ============================================================== */}

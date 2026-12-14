@@ -1066,6 +1066,112 @@ export function AlumniManager({
 
         <div className="flex flex-col gap-4">
 
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 flex flex-col gap-4">
+
+            <div className="border-b border-slate-100 pb-3">
+
+              <h3 className="font-outfit font-black text-slate-900 text-base">
+
+                3.a Registered Association Registration Details
+
+              </h3>
+
+              <p className="text-slate-500 text-xs mt-0.5">
+
+                Official society registration particulars displayed on the public Alumni Association section
+
+              </p>
+
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              <div>
+
+                <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Society Name</label>
+
+                <input
+
+                  type="text"
+
+                  value={data.registrationDetails?.societyName || ""}
+
+                  onChange={(e) => setData({ ...data, registrationDetails: { ...(data.registrationDetails || {}), societyName: e.target.value } })}
+
+                  placeholder="St. Ann’s College for Women Alumni Association"
+
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#002147]"
+
+                />
+
+              </div>
+
+              <div>
+
+                <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Registration Act</label>
+
+                <input
+
+                  type="text"
+
+                  value={data.registrationDetails?.actName || ""}
+
+                  onChange={(e) => setData({ ...data, registrationDetails: { ...(data.registrationDetails || {}), actName: e.target.value } })}
+
+                  placeholder="Andhra Pradesh Societies Registration Act, 2001"
+
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#002147]"
+
+                />
+
+              </div>
+
+              <div>
+
+                <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Registration Number</label>
+
+                <input
+
+                  type="text"
+
+                  value={data.registrationDetails?.registrationNo || ""}
+
+                  onChange={(e) => setData({ ...data, registrationDetails: { ...(data.registrationDetails || {}), registrationNo: e.target.value } })}
+
+                  placeholder="307 of 2022"
+
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono font-bold focus:outline-none focus:border-[#002147]"
+
+                />
+
+              </div>
+
+              <div>
+
+                <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Date of Registration</label>
+
+                <input
+
+                  type="text"
+
+                  value={data.registrationDetails?.registrationDate || ""}
+
+                  onChange={(e) => setData({ ...data, registrationDetails: { ...(data.registrationDetails || {}), registrationDate: e.target.value } })}
+
+                  placeholder="18 September 2022"
+
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#002147]"
+
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
           <TableSectionCard
 
             title="3.b Registered Association Office Bearers (Governing Body)"
@@ -1720,7 +1826,7 @@ export function AlumniManager({
 
               description: "Grand annual gathering of all alumni batches celebrating institutional milestones.",
 
-              redirectUrl: data.registrationFormUrl || "https://forms.gle/7QMzJvrAsYVT3YZd7",
+              redirectUrl: data.registrationFormUrl || "",
 
               buttonText: "Register",
 
@@ -3270,15 +3376,33 @@ export function AlumniManager({
 
                         type="text"
 
+                        readOnly
+
                         value={editingItem.photoUrl || ""}
 
-                        onChange={(e) => setEditingItem({ ...editingItem, photoUrl: e.target.value })}
+                        placeholder="Upload photo using the Upload button"
 
-                        placeholder="Paste image URL or upload above..."
-
-                        className="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl focus:outline-none focus:border-[#002147] text-xs font-mono"
+                        className="w-full px-3 py-2 bg-slate-100 border border-amber-200 rounded-xl text-slate-600 text-xs font-mono cursor-not-allowed"
 
                       />
+
+                      {editingItem.photoUrl && (
+
+                        <button
+
+                          type="button"
+
+                          onClick={() => setEditingItem({ ...editingItem, photoUrl: "", photoAssetId: undefined })}
+
+                          className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer shrink-0"
+
+                        >
+
+                          Clear
+
+                        </button>
+
+                      )}
 
                     </div>
 
@@ -3446,15 +3570,33 @@ export function AlumniManager({
 
                           type="text"
 
+                          readOnly
+
                           value={editingItem.videoFileUrl || ""}
 
-                          onChange={(e) => setEditingItem({ ...editingItem, videoFileUrl: e.target.value })}
+                          placeholder="Upload video using the Upload button"
 
-                          placeholder="https://cdn.sanity.io/... or video URL"
-
-                          className="w-full px-3 py-2 bg-white border border-blue-200 rounded-xl focus:outline-none focus:border-[#002147] text-xs font-mono"
+                          className="w-full px-3 py-2 bg-slate-100 border border-blue-200 rounded-xl text-slate-600 text-xs font-mono cursor-not-allowed"
 
                         />
+
+                        {editingItem.videoFileUrl && (
+
+                          <button
+
+                            type="button"
+
+                            onClick={() => setEditingItem({ ...editingItem, videoFileUrl: "", assetId: undefined })}
+
+                            className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer shrink-0"
+
+                          >
+
+                            Clear
+
+                          </button>
+
+                        )}
 
                       </div>
 
@@ -3552,15 +3694,33 @@ export function AlumniManager({
 
                       type="text"
 
+                      readOnly
+
                       value={editingItem.fileUrl || ""}
 
-                      onChange={(e) => setEditingItem({ ...editingItem, fileUrl: e.target.value })}
+                      placeholder="Upload PDF using the Upload button"
 
-                      placeholder="/documents/alumni/... or https://cdn.sanity.io/..."
-
-                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#002147] text-xs font-mono"
+                      className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-600 text-xs font-mono cursor-not-allowed"
 
                     />
+
+                    {editingItem.fileUrl && (
+
+                      <button
+
+                        type="button"
+
+                        onClick={() => setEditingItem({ ...editingItem, fileUrl: "", assetId: undefined })}
+
+                        className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer shrink-0"
+
+                      >
+
+                        Clear
+
+                      </button>
+
+                    )}
 
                   </div>
 

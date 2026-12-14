@@ -89,26 +89,34 @@ export function PostgraduateProgrammes({ data }: PostgraduateProgrammesProps = {
                   <td className="py-3.5 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{item.managementQuota}</td>
                   <td className="py-3.5 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{item.ewsQuota}</td>
                   <td className="py-3.5 px-4 text-center font-semibold border-r border-slate-100">
-                    <button
-                      onClick={() => {
-                        setPreviewUrl(item.aboutDocumentUrl || "/documents/DefaultFile_1.pdf");
-                        setPreviewTitle(`${item.name} - About Document`);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View
-                    </button>
+                    {item.aboutDocumentUrl ? (
+                      <button
+                        onClick={() => {
+                          setPreviewUrl(item.aboutDocumentUrl);
+                          setPreviewTitle(`${item.name} - About Document`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                      >
+                        <FileText className="h-3.5 w-3.5" /> View
+                      </button>
+                    ) : (
+                      <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                    )}
                   </td>
                   <td className="py-3.5 px-4 text-center font-semibold">
-                    <button
-                      onClick={() => {
-                        setPreviewUrl(item.brochureUrl || "/documents/DefaultFile_1.pdf");
-                        setPreviewTitle(`${item.name} - Brochure`);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer"
-                    >
-                      <Download className="h-3.5 w-3.5" /> View
-                    </button>
+                    {item.brochureUrl ? (
+                      <button
+                        onClick={() => {
+                          setPreviewUrl(item.brochureUrl);
+                          setPreviewTitle(`${item.name} - Brochure`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5" /> View
+                      </button>
+                    ) : (
+                      <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                    )}
                   </td>
                 </tr>
               ))}

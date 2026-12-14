@@ -34,45 +34,45 @@ export function AcademicQualityOutcomesRenderer({ subSlug, data: incomingData }:
   const topicsList = [
     {
       slug: "programme-outcomes",
-      title: aqo?.pos?.title || fallback.pos.title,
-      desc: aqo?.pos?.desc || fallback.pos.desc,
-      docUrl: aqo?.pos?.docUrl || fallback.pos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.pos?.title ?? fallback.pos.title,
+      desc: aqo?.pos?.desc ?? fallback.pos.desc,
+      docUrl: aqo?.pos?.docUrl !== undefined ? aqo.pos.docUrl : (fallback.pos.docUrl || ""),
       docLabel: "View POs: Programme Outcomes (POs)",
       icon: Target
     },
     {
       slug: "programme-specific-outcomes",
-      title: aqo?.psos?.title || fallback.psos.title,
-      desc: aqo?.psos?.desc || fallback.psos.desc,
-      docUrl: aqo?.psos?.docUrl || fallback.psos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.psos?.title ?? fallback.psos.title,
+      desc: aqo?.psos?.desc ?? fallback.psos.desc,
+      docUrl: aqo?.psos?.docUrl !== undefined ? aqo.psos.docUrl : (fallback.psos.docUrl || ""),
       docLabel: "View PSOs: Programme Specific Outcomes (PSOs)",
       icon: Award
     },
     {
       slug: "course-outcomes",
-      title: aqo?.cos?.title || fallback.cos.title,
-      desc: aqo?.cos?.desc || fallback.cos.desc,
-      docUrl: aqo?.cos?.docUrl || fallback.cos.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.cos?.title ?? fallback.cos.title,
+      desc: aqo?.cos?.desc ?? fallback.cos.desc,
+      docUrl: aqo?.cos?.docUrl !== undefined ? aqo.cos.docUrl : (fallback.cos.docUrl || ""),
       docLabel: "View COs: Course Outcomes (COs)",
       icon: Layers
     },
     {
       slug: "co-po-pso-mapping",
-      title: aqo?.mapping?.title || fallback.mapping.title,
-      desc: aqo?.mapping?.desc || fallback.mapping.desc,
+      title: aqo?.mapping?.title ?? fallback.mapping.title,
+      desc: aqo?.mapping?.desc ?? fallback.mapping.desc,
       icon: BarChart3
     },
     {
       slug: "attainment-of-outcomes",
-      title: aqo?.attainment?.title || fallback.attainment.title,
-      desc: aqo?.attainment?.desc || fallback.attainment.desc,
+      title: aqo?.attainment?.title ?? fallback.attainment.title,
+      desc: aqo?.attainment?.desc ?? fallback.attainment.desc,
       icon: CheckCircle2
     },
     {
       slug: "academic-audit",
-      title: aqo?.audit?.title || fallback.audit.title,
-      desc: aqo?.audit?.desc || fallback.audit.desc,
-      docUrl: aqo?.audit?.docUrl || fallback.audit.docUrl || "/documents/DefaultFile_1.pdf",
+      title: aqo?.audit?.title ?? fallback.audit.title,
+      desc: aqo?.audit?.desc ?? fallback.audit.desc,
+      docUrl: aqo?.audit?.docUrl !== undefined ? aqo.audit.docUrl : (fallback.audit.docUrl || ""),
       docLabel: "View Document",
       icon: ShieldCheck
     }
@@ -144,7 +144,7 @@ export function AcademicQualityOutcomesRenderer({ subSlug, data: incomingData }:
                 {item.docUrl && (
                   <button
                     onClick={() => {
-                      setPreviewUrl(item.docUrl || "/documents/DefaultFile_1.pdf");
+                      setPreviewUrl(item.docUrl!);
                       setPreviewTitle(`${item.title} - Official Record`);
                     }}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#002147] bg-[#002147]/5 hover:bg-[#002147] hover:text-white border border-[#002147]/20 transition-all cursor-pointer shadow-xs active:scale-95"

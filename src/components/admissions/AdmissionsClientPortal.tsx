@@ -276,14 +276,10 @@ export default function AdmissionsClientPortal({
     }
   }, []);
 
-  // Default Fallbacks
-  const DEFAULT_PDF = "/documents/DefaultFile_1.pdf";
-  const DEFAULT_IMAGE = "/images/cbnew2.webp";
-
   // PDF opening helper matching Mandatory Disclosures
   const openPdf = (url?: string, title?: string) => {
-    const targetUrl = url || DEFAULT_PDF;
-    openPdfViewer(targetUrl, title || "Admissions Document");
+    if (!url) return;
+    openPdfViewer(url, title || "Admissions Document");
   };
 
   // Filtered UG Eligibility List
@@ -485,7 +481,7 @@ export default function AdmissionsClientPortal({
                                   <h4 className="font-outfit text-blue-600 font-extrabold text-base md:text-lg uppercase tracking-wider">
                                     Undergraduate Programmes (UG) Intake Matrix
                                   </h4>
-                                  <p className="text-xs text-slate-500 font-medium">11 Honours Degree Programmes sanctioned by AP State Govt &amp; ANU</p>
+                                  <p className="text-xs text-slate-500 font-medium">{ugProgrammes.length} Honours Degree Programmes sanctioned by AP State Govt &amp; ANU</p>
                                 </div>
                               </div>
 
@@ -495,7 +491,7 @@ export default function AdmissionsClientPortal({
                             </div>
 
                             <p className="text-slate-600 text-sm font-medium leading-relaxed text-justify">
-                              The institution offers 11 Undergraduate Honours Degree programmes in Arts, Commerce, Computer Applications, and Sciences. Admissions are conducted through the Online Admissions Module for Degree Colleges (OAMDC / AP-CAP) under the Andhra Pradesh State Council of Higher Education (APSCHE).
+                              The institution offers {ugProgrammes.length} Undergraduate Honours Degree programmes in Arts, Commerce, Computer Applications, and Sciences. Admissions are conducted through the Online Admissions Module for Degree Colleges (OAMDC / AP-CAP) under the Andhra Pradesh State Council of Higher Education (APSCHE).
                             </p>
 
                             {/* UG Table */}
@@ -513,7 +509,16 @@ export default function AdmissionsClientPortal({
                                   </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                                  {ugProgrammes.map((p, idx) => (
+                                  {ugProgrammes.length === 0 ? (
+                                    <tr>
+                                      <td colSpan={7} className="py-8 text-center text-xs text-slate-500 italic">
+                                        Will be updated soon
+                                      </td>
+                                    </tr>
+                                  ) : ugProgrammes.map((p, idx) => {
+                                    const rowDocUrl = p.aboutDocumentUrl || admissionDocuments.ugRequiredDocsPdf || "";
+                                    const rowFormUrl = p.brochureUrl || admissionDocuments.ugApplicationFormPdf || "";
+                                    return (
                                     <tr key={p.sNo || idx} className="hover:bg-blue-50/50 transition-colors">
                                       <td className="py-3.5 px-4 text-center font-bold text-slate-900">{p.sNo || idx + 1}</td>
                                       <td className="py-3.5 px-6">
@@ -528,26 +533,34 @@ export default function AdmissionsClientPortal({
                                       <td className="py-3.5 px-4 text-center font-bold text-amber-700">{p.ewsQuota}</td>
                                       <td className="py-3.5 px-4 text-center">
                                         <div className="inline-flex items-center gap-1.5">
-                                          <button
-                                            type="button"
-                                            onClick={() => openPdf(admissionDocuments.ugRequiredDocsPdf, "UG Required Documents Checklist")}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-[#002147] hover:text-white rounded-lg border border-blue-100 transition-all cursor-pointer"
-                                            title="View Required Documents Checklist"
-                                          >
-                                            <FileText className="h-3 w-3" /> Docs
-                                          </button>
-                                          <button
-                                            type="button"
-                                            onClick={() => openPdf(admissionDocuments.ugApplicationFormPdf, "UG Application Form")}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white rounded-lg border border-emerald-100 transition-all cursor-pointer"
-                                            title="View UG Application Form"
-                                          >
-                                            <Download className="h-3 w-3" /> Form
-                                          </button>
+                                          {rowDocUrl && (
+                                            <button
+                                              type="button"
+                                              onClick={() => openPdf(rowDocUrl, p.aboutDocumentUrl ? `${p.name} - Programme Document` : "UG Required Documents Checklist")}
+                                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-[#002147] hover:text-white rounded-lg border border-blue-100 transition-all cursor-pointer"
+                                              title={p.aboutDocumentUrl ? "View Programme Document" : "View Required Documents Checklist"}
+                                            >
+                                              <FileText className="h-3 w-3" /> Docs
+                                            </button>
+                                          )}
+                                          {rowFormUrl && (
+                                            <button
+                                              type="button"
+                                              onClick={() => openPdf(rowFormUrl, p.brochureUrl ? `${p.name} - Brochure` : "UG Application Form")}
+                                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white rounded-lg border border-emerald-100 transition-all cursor-pointer"
+                                              title={p.brochureUrl ? "View Programme Brochure" : "View UG Application Form"}
+                                            >
+                                              <Download className="h-3 w-3" /> {p.brochureUrl ? "Brochure" : "Form"}
+                                            </button>
+                                          )}
+                                          {!rowDocUrl && !rowFormUrl && (
+                                            <span className="text-[11px] text-slate-400 italic">—</span>
+                                          )}
                                         </div>
                                       </td>
                                     </tr>
-                                  ))}
+                                    );
+                                  })}
                                   {/* Summary Totals Row */}
                                   <tr className="bg-slate-100/90 font-black text-slate-900 border-t-2 border-slate-300">
                                     <td colSpan={2} className="py-3.5 px-6 text-right uppercase text-xs tracking-wider">
@@ -565,7 +578,7 @@ export default function AdmissionsClientPortal({
                                     <td className="py-3.5 px-4 text-center text-sm font-bold text-amber-800">
                                       {totalUgEws}
                                     </td>
-                                    <td className="py-3.5 px-4 text-center text-[11px] text-slate-500 font-bold">11 Programmes</td>
+                                    <td className="py-3.5 px-4 text-center text-[11px] text-slate-500 font-bold">{ugProgrammes.length} Programmes</td>
                                   </tr>
                                 </tbody>
                               </table>
@@ -687,7 +700,16 @@ export default function AdmissionsClientPortal({
                                   </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                                  {pgProgrammes.map((p, idx) => (
+                                  {pgProgrammes.length === 0 ? (
+                                    <tr>
+                                      <td colSpan={7} className="py-8 text-center text-xs text-slate-500 italic">
+                                        Will be updated soon
+                                      </td>
+                                    </tr>
+                                  ) : pgProgrammes.map((p, idx) => {
+                                    const rowDocUrl = p.aboutDocumentUrl || admissionDocuments.pgRequiredDocsPdf || "";
+                                    const rowFormUrl = p.brochureUrl || admissionDocuments.pgApplicationFormPdf || "";
+                                    return (
                                     <tr key={p.sNo || idx} className="hover:bg-blue-50/50 transition-colors">
                                       <td className="py-3.5 px-4 text-center font-bold text-slate-900">{p.sNo || idx + 1}</td>
                                       <td className="py-3.5 px-6">
@@ -702,26 +724,34 @@ export default function AdmissionsClientPortal({
                                       <td className="py-3.5 px-4 text-center font-bold text-amber-700">{p.ewsQuota}</td>
                                       <td className="py-3.5 px-4 text-center">
                                         <div className="inline-flex items-center gap-1.5">
-                                          <button
-                                            type="button"
-                                            onClick={() => openPdf(admissionDocuments.pgRequiredDocsPdf, "PG Required Documents Checklist")}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-[#002147] hover:text-white rounded-lg border border-blue-100 transition-all cursor-pointer"
-                                            title="View Required Documents Checklist"
-                                          >
-                                            <FileText className="h-3 w-3" /> Docs
-                                          </button>
-                                          <button
-                                            type="button"
-                                            onClick={() => openPdf(admissionDocuments.pgApplicationFormPdf, "PG Application Form")}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white rounded-lg border border-emerald-100 transition-all cursor-pointer"
-                                            title="View PG Application Form"
-                                          >
-                                            <Download className="h-3 w-3" /> Form
-                                          </button>
+                                          {rowDocUrl && (
+                                            <button
+                                              type="button"
+                                              onClick={() => openPdf(rowDocUrl, p.aboutDocumentUrl ? `${p.name} - Programme Document` : "PG Required Documents Checklist")}
+                                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-[#002147] hover:text-white rounded-lg border border-blue-100 transition-all cursor-pointer"
+                                              title={p.aboutDocumentUrl ? "View Programme Document" : "View Required Documents Checklist"}
+                                            >
+                                              <FileText className="h-3 w-3" /> Docs
+                                            </button>
+                                          )}
+                                          {rowFormUrl && (
+                                            <button
+                                              type="button"
+                                              onClick={() => openPdf(rowFormUrl, p.brochureUrl ? `${p.name} - Brochure` : "PG Application Form")}
+                                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white rounded-lg border border-emerald-100 transition-all cursor-pointer"
+                                              title={p.brochureUrl ? "View Programme Brochure" : "View PG Application Form"}
+                                            >
+                                              <Download className="h-3 w-3" /> {p.brochureUrl ? "Brochure" : "Form"}
+                                            </button>
+                                          )}
+                                          {!rowDocUrl && !rowFormUrl && (
+                                            <span className="text-[11px] text-slate-400 italic">—</span>
+                                          )}
                                         </div>
                                       </td>
                                     </tr>
-                                  ))}
+                                    );
+                                  })}
                                   {/* Summary Totals Row */}
                                   <tr className="bg-slate-100/90 font-black text-slate-900 border-t-2 border-slate-300">
                                     <td colSpan={2} className="py-3.5 px-6 text-right uppercase text-xs tracking-wider">
@@ -739,7 +769,7 @@ export default function AdmissionsClientPortal({
                                     <td className="py-3.5 px-4 text-center text-sm font-bold text-amber-800">
                                       {totalPgEws}
                                     </td>
-                                    <td className="py-3.5 px-4 text-center text-[11px] text-slate-500 font-bold">2 Programmes</td>
+                                    <td className="py-3.5 px-4 text-center text-[11px] text-slate-500 font-bold">{pgProgrammes.length} Programmes</td>
                                   </tr>
                                 </tbody>
                               </table>
@@ -1237,28 +1267,31 @@ export default function AdmissionsClientPortal({
                           </div>
                         </div>
 
+                        {(!admissionDocuments.pamphlet1 && !admissionDocuments.pamphlet2) ? (
+                          <div className="p-6 bg-white rounded-2xl border border-dashed border-slate-200 text-center text-xs font-bold text-slate-500">
+                            Will be updated soon
+                          </div>
+                        ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           {/* Pamphlet 1 */}
+                          {admissionDocuments.pamphlet1 && (
                           <div className="border-2 border-slate-200 rounded-2xl p-4 bg-white shadow-xs flex flex-col gap-3 group">
                             <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
-                                src={admissionDocuments.pamphlet1 || DEFAULT_IMAGE}
-                                alt="Admissions Pamphlet Overview"
+                                src={admissionDocuments.pamphlet1}
+                                alt={admissionDocuments.pamphlet1Title || "Admissions Pamphlet Overview"}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer"
-                                onError={(e) => {
-                                  (e.currentTarget as HTMLImageElement).src = DEFAULT_IMAGE;
-                                }}
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet1 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 1");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet1);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet1Title || "Admissions Pamphlet 1");
                                 }}
                               />
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet1 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 1");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet1);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet1Title || "Admissions Pamphlet 1");
                                 }}
                                 className="absolute right-2 bottom-2 p-2 bg-slate-900/80 hover:bg-slate-900 text-white rounded-lg text-xs backdrop-blur-xs transition-colors cursor-pointer"
                                 title="Enlarge Image"
@@ -1266,42 +1299,41 @@ export default function AdmissionsClientPortal({
                                 <Maximize2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span className="font-bold text-xs text-slate-800">Admissions Information Brochure 1</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-xs text-slate-800">{admissionDocuments.pamphlet1Title || "Admissions Information Brochure 1"}</span>
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet1 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 1");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet1);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet1Title || "Admissions Pamphlet 1");
                                 }}
-                                className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer shrink-0"
                               >
                                 <Eye className="h-3.5 w-3.5" /> Enlarge
                               </button>
                             </div>
                           </div>
+                          )}
 
                           {/* Pamphlet 2 */}
+                          {admissionDocuments.pamphlet2 && (
                           <div className="border-2 border-slate-200 rounded-2xl p-4 bg-white shadow-xs flex flex-col gap-3 group">
                             <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
-                                src={admissionDocuments.pamphlet2 || DEFAULT_IMAGE}
-                                alt="Admissions Pamphlet Details"
+                                src={admissionDocuments.pamphlet2}
+                                alt={admissionDocuments.pamphlet2Title || "Admissions Pamphlet Details"}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer"
-                                onError={(e) => {
-                                  (e.currentTarget as HTMLImageElement).src = DEFAULT_IMAGE;
-                                }}
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet2 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 2");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet2);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet2Title || "Admissions Pamphlet 2");
                                 }}
                               />
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet2 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 2");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet2);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet2Title || "Admissions Pamphlet 2");
                                 }}
                                 className="absolute right-2 bottom-2 p-2 bg-slate-900/80 hover:bg-slate-900 text-white rounded-lg text-xs backdrop-blur-xs transition-colors cursor-pointer"
                                 title="Enlarge Image"
@@ -1309,21 +1341,23 @@ export default function AdmissionsClientPortal({
                                 <Maximize2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span className="font-bold text-xs text-slate-800">Admissions Highlights Brochure 2</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold text-xs text-slate-800">{admissionDocuments.pamphlet2Title || "Admissions Highlights Brochure 2"}</span>
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setImageLightboxUrl(admissionDocuments.pamphlet2 || DEFAULT_IMAGE);
-                                  setImageLightboxTitle("Admissions Pamphlet 2");
+                                  setImageLightboxUrl(admissionDocuments.pamphlet2);
+                                  setImageLightboxTitle(admissionDocuments.pamphlet2Title || "Admissions Pamphlet 2");
                                 }}
-                                className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer"
+                                className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer shrink-0"
                               >
                                 <Eye className="h-3.5 w-3.5" /> Enlarge
                               </button>
                             </div>
                           </div>
+                          )}
                         </div>
+                        )}
                       </div>
 
                     </div>

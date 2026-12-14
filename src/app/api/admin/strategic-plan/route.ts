@@ -60,7 +60,7 @@ export async function GET() {
       }`
     );
 
-    const cleanUrl = (url?: string, fallback: string = "https://www.google.com") => {
+    const cleanUrl = (url?: string, fallback: string = "") => {
       if (!url || url === "https://www.google.com/search?q=%23" || url.trim() === "") {
         return fallback;
       }
@@ -68,20 +68,20 @@ export async function GET() {
     };
 
     const links = {
-      studentFeedbackFormUrl: cleanUrl(doc?.studentFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.studentFeedbackFormUrl),
-      facultyFeedbackFormUrl: cleanUrl(doc?.facultyFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.facultyFeedbackFormUrl),
-      parentFeedbackFormUrl: cleanUrl(doc?.parentFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.parentFeedbackFormUrl),
-      alumniFeedbackFormUrl: cleanUrl(doc?.alumniFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.alumniFeedbackFormUrl),
-      communityFeedbackFormUrl: cleanUrl(doc?.communityFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.communityFeedbackFormUrl),
-      employerFeedbackFormUrl: cleanUrl(doc?.employerFeedbackFormUrl, DEFAULT_FEEDBACK_LINKS.employerFeedbackFormUrl),
+      studentFeedbackFormUrl: cleanUrl(doc?.studentFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.studentFeedbackFormUrl),
+      facultyFeedbackFormUrl: cleanUrl(doc?.facultyFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.facultyFeedbackFormUrl),
+      parentFeedbackFormUrl: cleanUrl(doc?.parentFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.parentFeedbackFormUrl),
+      alumniFeedbackFormUrl: cleanUrl(doc?.alumniFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.alumniFeedbackFormUrl),
+      communityFeedbackFormUrl: cleanUrl(doc?.communityFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.communityFeedbackFormUrl),
+      employerFeedbackFormUrl: cleanUrl(doc?.employerFeedbackFormUrl, doc ? "" : DEFAULT_FEEDBACK_LINKS.employerFeedbackFormUrl),
     };
 
     return NextResponse.json(
       {
         success: true,
         docId: doc?._id || STRATEGIC_PLAN_DOC_ID,
-        title: doc?.title || "Strategic Plans & Future Directions",
-        executiveSummary: doc?.executiveSummary || "",
+        title: doc?.title ?? "Strategic Plans & Future Directions",
+        executiveSummary: doc?.executiveSummary ?? "",
         links,
         frameworkData: mergeFrameworkData(doc?.frameworkData),
         vision2047Data: mergeVision2047Data(doc?.vision2047Data),
@@ -144,22 +144,22 @@ export async function POST(req: NextRequest) {
     const patchPayload: Record<string, any> = {};
 
     if (studentFeedbackFormUrl !== undefined) {
-      patchPayload.studentFeedbackFormUrl = (studentFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.studentFeedbackFormUrl;
+      patchPayload.studentFeedbackFormUrl = (studentFeedbackFormUrl || "").trim();
     }
     if (facultyFeedbackFormUrl !== undefined) {
-      patchPayload.facultyFeedbackFormUrl = (facultyFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.facultyFeedbackFormUrl;
+      patchPayload.facultyFeedbackFormUrl = (facultyFeedbackFormUrl || "").trim();
     }
     if (parentFeedbackFormUrl !== undefined) {
-      patchPayload.parentFeedbackFormUrl = (parentFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.parentFeedbackFormUrl;
+      patchPayload.parentFeedbackFormUrl = (parentFeedbackFormUrl || "").trim();
     }
     if (alumniFeedbackFormUrl !== undefined) {
-      patchPayload.alumniFeedbackFormUrl = (alumniFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.alumniFeedbackFormUrl;
+      patchPayload.alumniFeedbackFormUrl = (alumniFeedbackFormUrl || "").trim();
     }
     if (communityFeedbackFormUrl !== undefined) {
-      patchPayload.communityFeedbackFormUrl = (communityFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.communityFeedbackFormUrl;
+      patchPayload.communityFeedbackFormUrl = (communityFeedbackFormUrl || "").trim();
     }
     if (employerFeedbackFormUrl !== undefined) {
-      patchPayload.employerFeedbackFormUrl = (employerFeedbackFormUrl || "").trim() || DEFAULT_FEEDBACK_LINKS.employerFeedbackFormUrl;
+      patchPayload.employerFeedbackFormUrl = (employerFeedbackFormUrl || "").trim();
     }
     if (executiveSummary !== undefined) {
       patchPayload.executiveSummary = executiveSummary.trim();

@@ -257,6 +257,39 @@ export function AcademicsManager({
   const [timetableType, setTimetableType] = useState<"ug" | "pg">("ug");
   const [timetableSemester, setTimetableSemester] = useState<"odd" | "even">("odd");
   const [syllabusType, setSyllabusType] = useState<"ug" | "pg">("ug");
+  const [syllabusGroup, setSyllabusGroup] = useState<string>("ugSingleMajor");
+  const SYLLABUS_GROUPS: { key: string; label: string; group: "ug" | "pg"; hasApplicableFrom?: boolean; hasTiming?: boolean }[] = [
+    { key: "ugSingleMajor", label: "UG Single Major Programmes", group: "ug" },
+    { key: "ugFrameworkCurrent", label: "UG Curriculum Framework – Current", group: "ug", hasApplicableFrom: true },
+    { key: "ugFrameworkPrevious", label: "Previous UG Regulations / Framework", group: "ug", hasApplicableFrom: true },
+    { key: "minorCourses", label: "Minor Courses", group: "ug" },
+    { key: "aeccCourses", label: "Ability Enhancement Compulsory (AECC)", group: "ug" },
+    { key: "multidisciplinaryCourses.sem2", label: "Multidisciplinary – Semester II", group: "ug" },
+    { key: "multidisciplinaryCourses.sem3", label: "Multidisciplinary – Semester III", group: "ug" },
+    { key: "multidisciplinaryCourses.sem4", label: "Multidisciplinary – Semester IV", group: "ug" },
+    { key: "skillCourses.sem1", label: "Skill Enhancement – Semester I", group: "ug" },
+    { key: "skillCourses.sem2", label: "Skill Enhancement – Semester II", group: "ug" },
+    { key: "skillCourses.sem3and4", label: "Skill Enhancement – Sem III & IV Electives", group: "ug" },
+    { key: "vacCourses", label: "Value Added Course (V Semester)", group: "ug" },
+    { key: "cspAndInternship", label: "CSP & Semester Internship / OJT", group: "ug", hasTiming: true },
+    { key: "pgSyllabus", label: "PG Programme-wise Syllabus", group: "pg" },
+  ];
+  const getSyllabusList = (sylObj: any, key: string): any[] => {
+    if (!sylObj) return [];
+    if (key.includes(".")) {
+      const [parent, child] = key.split(".");
+      return Array.isArray(sylObj?.[parent]?.[child]) ? sylObj[parent][child] : [];
+    }
+    return Array.isArray(sylObj?.[key]) ? sylObj[key] : [];
+  };
+  const setSyllabusList = (sylObj: any, key: string, updatedList: any[]) => {
+    const base = sylObj || {};
+    if (key.includes(".")) {
+      const [parent, child] = key.split(".");
+      return { ...base, [parent]: { ...(base[parent] || {}), [child]: updatedList } };
+    }
+    return { ...base, [key]: updatedList };
+  };
   const [ilmsYear, setIlmsYear] = useState<string>("2025–2026");
   // Filter search
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -527,16 +560,20 @@ export function AcademicsManager({
       });
     } else if (type === "timetable") {
       setEditingItem({
-        sNo: (data?.timetables?.[timetableSemester]?.length || 0) + 1,
+        sNo: (data?.timetables?.[timetableType]?.length || 0) + 1,
         year: "2026–2027",
         oddSemUrl: "",
         evenSemUrl: "",
       });
     } else if (type === "syllabus") {
-      const targetGroup = syllabusType === "ug" ? "ugSingleMajor" : "pgSyllabus";
+      const activeGroup = syllabusType === "pg" ? "pgSyllabus" : syllabusGroup;
+      const groupCfg = SYLLABUS_GROUPS.find((g) => g.key === activeGroup);
+      const list = getSyllabusList(data?.curriculumSyllabus, activeGroup);
       setEditingItem({
-        sNo: (data?.curriculumSyllabus?.[targetGroup]?.length || 0) + 1,
+        sNo: list.length + 1,
         title: "",
+        ...(groupCfg?.hasApplicableFrom ? { applicableFrom: "w.e.f. 2025–2026" } : {}),
+        ...(groupCfg?.hasTiming ? { timing: "" } : {}),
         docUrl: "",
       });
     } else if (type === "regulation") {
@@ -550,7 +587,7 @@ export function AcademicsManager({
         sNo: (data?.ilms?.reports?.filter((r: any) => r.year === ilmsYear).length || 0) + 1,
         title: "",
         year: ilmsYear,
-        docUrl: "/documents/DefaultFile_1.pdf",
+        docUrl: "",
       });
     }
     setModalOpen(true);
@@ -599,7 +636,7 @@ export function AcademicsManager({
         },
       });
     } else if (modalType === "timetable") {
-      const targetGroup = timetableSemester;
+      const targetGroup = timetableType;
       const updated = [...(data?.timetables?.[targetGroup] || [])];
       if (editIndex !== null) {
         updated[editIndex] = editingItem;
@@ -614,8 +651,8 @@ export function AcademicsManager({
         },
       });
     } else if (modalType === "syllabus") {
-      const targetGroup = syllabusType === "ug" ? "ugSingleMajor" : "pgSyllabus";
-      const updated = [...(data?.curriculumSyllabus?.[targetGroup] || [])];
+      const targetGroup = syllabusType === "pg" ? "pgSyllabus" : syllabusGroup;
+      const updated = [...getSyllabusList(data?.curriculumSyllabus, targetGroup)];
       if (editIndex !== null) {
         updated[editIndex] = editingItem;
       } else {
@@ -623,10 +660,7 @@ export function AcademicsManager({
       }
       setData({
         ...data,
-        curriculumSyllabus: {
-          ...data.curriculumSyllabus,
-          [targetGroup]: updated,
-        },
+        curriculumSyllabus: setSyllabusList(data?.curriculumSyllabus, targetGroup, updated),
       });
     } else if (modalType === "regulation") {
       const updated = [...(data?.academicRegulations || [])];
@@ -669,17 +703,17 @@ export function AcademicsManager({
         academicCalendar: { ...data.academicCalendar, [calendarType]: updated },
       });
     } else if (type === "timetable") {
-      const updated = data.timetables[timetableSemester].filter((_: any, i: number) => i !== index);
+      const updated = (data?.timetables?.[timetableType] || []).filter((_: any, i: number) => i !== index);
       setData({
         ...data,
-        timetables: { ...data.timetables, [timetableSemester]: updated },
+        timetables: { ...data.timetables, [timetableType]: updated },
       });
     } else if (type === "syllabus") {
-      const targetGroup = syllabusType === "ug" ? "ugSingleMajor" : "pgSyllabus";
-      const updated = data.curriculumSyllabus[targetGroup].filter((_: any, i: number) => i !== index);
+      const targetGroup = syllabusType === "pg" ? "pgSyllabus" : syllabusGroup;
+      const updated = getSyllabusList(data?.curriculumSyllabus, targetGroup).filter((_: any, i: number) => i !== index);
       setData({
         ...data,
-        curriculumSyllabus: { ...data.curriculumSyllabus, [targetGroup]: updated },
+        curriculumSyllabus: setSyllabusList(data?.curriculumSyllabus, targetGroup, updated),
       });
     } else if (type === "regulation") {
       const updated = data.academicRegulations.filter((_: any, i: number) => i !== index);
@@ -855,8 +889,11 @@ export function AcademicsManager({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredProgrammes.map((prog, idx) => (
-                    <tr key={prog.sNo || idx} className="hover:bg-slate-50/80 transition group">
+                  {filteredProgrammes.map((prog, idx) => {
+                    const realIdx = activeProgrammes.indexOf(prog);
+                    const targetIdx = realIdx >= 0 ? realIdx : idx;
+                    return (
+                    <tr key={`${prog.sNo || idx}-${prog.name}`} className="hover:bg-slate-50/80 transition group">
                       <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{prog.sNo || idx + 1}</td>
                       <td className="py-3.5 px-5 font-bold text-slate-800 border-r border-slate-100">
                         {prog.name}
@@ -908,7 +945,7 @@ export function AcademicsManager({
                               openEditModal(
                                 programTab === "UG" ? "ugProgramme" : "pgProgramme",
                                 prog,
-                                idx
+                                targetIdx
                               )
                             }
                             className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition"
@@ -920,7 +957,7 @@ export function AcademicsManager({
                             onClick={() =>
                               deleteItem(
                                 programTab === "UG" ? "ugProgramme" : "pgProgramme",
-                                idx
+                                targetIdx
                               )
                             }
                             className="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition"
@@ -931,7 +968,8 @@ export function AcademicsManager({
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                   {filteredProgrammes.length === 0 && (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-400">
@@ -1170,26 +1208,51 @@ export function AcademicsManager({
             </div>
           )}
           {/* Sub-view: Syllabus */}
-          {resourceSubTab === "syllabus" && (
+          {resourceSubTab === "syllabus" && (() => {
+            const activeGroup = syllabusType === "pg" ? "pgSyllabus" : syllabusGroup;
+            const groupCfg = SYLLABUS_GROUPS.find((g) => g.key === activeGroup);
+            const activeRows = getSyllabusList(data?.curriculumSyllabus, activeGroup);
+            return (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
-                  <button
-                    onClick={() => setSyllabusType("ug")}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
-                      syllabusType === "ug" ? "bg-white text-[#002147] shadow-xs" : "text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    UG Single Major (126 Credits)
-                  </button>
-                  <button
-                    onClick={() => setSyllabusType("pg")}
-                    className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
-                      syllabusType === "pg" ? "bg-white text-[#002147] shadow-xs" : "text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    PG Professional Syllabus
-                  </button>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                    <button
+                      onClick={() => {
+                        setSyllabusType("ug");
+                        if (syllabusGroup === "pgSyllabus") setSyllabusGroup("ugSingleMajor");
+                      }}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
+                        syllabusType === "ug" ? "bg-white text-[#002147] shadow-xs" : "text-slate-500 hover:text-slate-900"
+                      }`}
+                    >
+                      UG Curriculum Sections
+                    </button>
+                    <button
+                      onClick={() => {
+                        setSyllabusType("pg");
+                        setSyllabusGroup("pgSyllabus");
+                      }}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
+                        syllabusType === "pg" ? "bg-white text-[#002147] shadow-xs" : "text-slate-500 hover:text-slate-900"
+                      }`}
+                    >
+                      PG Professional Syllabus
+                    </button>
+                  </div>
+                  {syllabusType === "ug" && (
+                    <select
+                      value={syllabusGroup}
+                      onChange={(e) => setSyllabusGroup(e.target.value)}
+                      className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#002147] focus:outline-none focus:ring-2 focus:ring-[#002147]/20"
+                    >
+                      {SYLLABUS_GROUPS.filter((g) => g.group === "ug").map((g) => (
+                        <option key={g.key} value={g.key}>
+                          {g.label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </div>
                 <button
                   onClick={() => openAddModal("syllabus")}
@@ -1203,17 +1266,24 @@ export function AcademicsManager({
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold uppercase text-[11px]">
                       <th className="py-3 px-4 w-12 text-center">S.No</th>
-                      <th className="py-3 px-6">Major Discipline / Programme Title</th>
+                      <th className="py-3 px-6">Title / Discipline</th>
+                      {(groupCfg?.hasApplicableFrom || groupCfg?.hasTiming) && (
+                        <th className="py-3 px-4">{groupCfg?.hasApplicableFrom ? "Applicable From" : "Duration & Credits"}</th>
+                      )}
                       <th className="py-3 px-4 text-center">Syllabus PDF Document</th>
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {(data?.curriculumSyllabus?.[syllabusType === "ug" ? "ugSingleMajor" : "pgSyllabus"] || []).map(
-                      (syl: SyllabusEntry, idx: number) => (
+                    {activeRows.map((syl: SyllabusEntry, idx: number) => (
                         <tr key={idx} className="hover:bg-slate-50/80">
                           <td className="py-3 px-4 text-center text-slate-400 font-bold">{syl.sNo || idx + 1}</td>
                           <td className="py-3 px-6 font-bold text-slate-800">{syl.title || syl.programme}</td>
+                          {(groupCfg?.hasApplicableFrom || groupCfg?.hasTiming) && (
+                            <td className="py-3 px-4 text-slate-600 font-medium">
+                              {(syl as any).applicableFrom || (syl as any).timing || "—"}
+                            </td>
+                          )}
                           <td className="py-3 px-4 text-center">
                             {syl.docUrl ? (
                               <button
@@ -1245,13 +1315,20 @@ export function AcademicsManager({
                             </div>
                           </td>
                         </tr>
-                      )
+                      ))}
+                    {activeRows.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="py-8 text-center text-slate-400 italic">
+                          No records in this section. Click &ldquo;Add Syllabus Record&rdquo; to add one.
+                        </td>
+                      </tr>
                     )}
                   </tbody>
                 </table>
               </div>
             </div>
-          )}
+            );
+          })()}
           {/* Sub-view: Regulations */}
           {resourceSubTab === "regulations" && (
             <div className="space-y-4">
@@ -2271,11 +2348,14 @@ export function AcademicsManager({
                 </div>
               </div>
             )}
-            {modalType === "syllabus" && (
+            {modalType === "syllabus" && (() => {
+              const activeGroup = syllabusType === "pg" ? "pgSyllabus" : syllabusGroup;
+              const groupCfg = SYLLABUS_GROUPS.find((g) => g.key === activeGroup);
+              return (
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Major Discipline / Programme Title <span className="text-red-500">*</span>
+                    Major Discipline / Course Title <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -2285,6 +2365,34 @@ export function AcademicsManager({
                     placeholder="e.g. B.Com. Honours - General"
                   />
                 </div>
+                {groupCfg?.hasApplicableFrom && (
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Applicable From
+                    </label>
+                    <input
+                      type="text"
+                      value={editingItem?.applicableFrom || ""}
+                      onChange={(e) => setEditingItem({ ...editingItem, applicableFrom: e.target.value })}
+                      className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:bg-white focus:outline-none focus:border-[#002147]"
+                      placeholder="e.g. w.e.f. 2025–2026"
+                    />
+                  </div>
+                )}
+                {groupCfg?.hasTiming && (
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Duration &amp; Credits
+                    </label>
+                    <input
+                      type="text"
+                      value={editingItem?.timing || ""}
+                      onChange={(e) => setEditingItem({ ...editingItem, timing: e.target.value })}
+                      className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:bg-white focus:outline-none focus:border-[#002147]"
+                      placeholder="e.g. After II Semester | 4 Credits"
+                    />
+                  </div>
+                )}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Syllabus PDF Document URL
@@ -2310,7 +2418,8 @@ export function AcademicsManager({
                   </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
             {/* REGULATION EDIT FIELDS */}
             {modalType === "regulation" && (
               <div className="space-y-4">

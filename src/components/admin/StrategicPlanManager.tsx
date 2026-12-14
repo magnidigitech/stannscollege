@@ -327,14 +327,11 @@ export function StrategicPlanManager({
           setFeedbackLinks(json.links);
           setInitialFeedbackLinks(json.links);
         }
-        if (json.executiveSummary) {
+        if (json.executiveSummary !== undefined) {
           setExecutiveSummary(json.executiveSummary);
           setInitialExecutiveSummary(json.executiveSummary);
-        } else {
-          setExecutiveSummary(DEFAULT_EXECUTIVE_SUMMARY);
-          setInitialExecutiveSummary(DEFAULT_EXECUTIVE_SUMMARY);
         }
-        if (json.title) {
+        if (json.title !== undefined) {
           setPlanTitle(json.title);
           setInitialPlanTitle(json.title);
         }
@@ -410,7 +407,14 @@ export function StrategicPlanManager({
           executiveSummary,
           ...feedbackLinks,
           frameworkData,
-          vision2047Data,
+          vision2047Data: {
+            ...vision2047Data,
+            focusAreas: (vision2047Data.focusAreas || []).map((area: VisionFocusArea) => ({
+              ...area,
+              bullets: (area.bullets || []).map((b) => String(b || "").trim()).filter(Boolean),
+              links: (area.links || []).filter((l) => l && (l.text?.trim() || l.url?.trim())),
+            })),
+          },
         }),
       });
 
@@ -1112,6 +1116,7 @@ export function StrategicPlanManager({
               <button
                 type="button"
                 onClick={() => {
+                  setPlanTitle("Strategic Plans & Future Directions");
                   setExecutiveSummary(DEFAULT_EXECUTIVE_SUMMARY);
                   setVision2047Data(DEFAULT_VISION_2047_DATA);
                 }}
@@ -1371,6 +1376,73 @@ export function StrategicPlanManager({
                     placeholder="One bullet point per line..."
                     className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 leading-relaxed"
                   />
+
+                  {/* Focus Area Reference Links */}
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        Reference Links
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const copy = [...vision2047Data.focusAreas];
+                          const currentLinks = Array.isArray(copy[idx].links) ? copy[idx].links : [];
+                          copy[idx] = {
+                            ...copy[idx],
+                            links: [...currentLinks, { text: "", url: "" }],
+                          };
+                          setVision2047Data({ ...vision2047Data, focusAreas: copy });
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-[#002147] cursor-pointer"
+                      >
+                        <Plus className="h-3 w-3" /> Add Link
+                      </button>
+                    </div>
+                    {(area.links || []).map((linkItem: { text: string; url: string }, lIdx: number) => (
+                      <div key={lIdx} className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={linkItem.text || ""}
+                          onChange={(e) => {
+                            const copy = [...vision2047Data.focusAreas];
+                            const nextLinks = [...(copy[idx].links || [])];
+                            nextLinks[lIdx] = { ...nextLinks[lIdx], text: e.target.value };
+                            copy[idx] = { ...copy[idx], links: nextLinks };
+                            setVision2047Data({ ...vision2047Data, focusAreas: copy });
+                          }}
+                          placeholder="Label (e.g. NITI Aayog)"
+                          className="w-1/3 px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-semibold"
+                        />
+                        <input
+                          type="url"
+                          value={linkItem.url || ""}
+                          onChange={(e) => {
+                            const copy = [...vision2047Data.focusAreas];
+                            const nextLinks = [...(copy[idx].links || [])];
+                            nextLinks[lIdx] = { ...nextLinks[lIdx], url: e.target.value };
+                            copy[idx] = { ...copy[idx], links: nextLinks };
+                            setVision2047Data({ ...vision2047Data, focusAreas: copy });
+                          }}
+                          placeholder="https://..."
+                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const copy = [...vision2047Data.focusAreas];
+                            const nextLinks = (copy[idx].links || []).filter((_, i) => i !== lIdx);
+                            copy[idx] = { ...copy[idx], links: nextLinks };
+                            setVision2047Data({ ...vision2047Data, focusAreas: copy });
+                          }}
+                          className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
+                          title="Remove link"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1631,17 +1703,29 @@ export function StrategicPlanManager({
                   </label>
                 </div>
 
-                {/* Or Manual URL */}
+                {/* Attached File URL (Read-only, Clear option) */}
                 <div className="pt-2">
-                  <span className="text-[11px] font-bold text-slate-500 block mb-1">
-                    Or specify a custom PDF file URL / local document path:
-                  </span>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-bold text-slate-500">
+                      Attached PDF URL (Use Upload above):
+                    </span>
+                    {editingDoc.fileUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setEditingDoc({ ...editingDoc, fileUrl: "", assetId: undefined })}
+                        className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer"
+                      >
+                        Clear / Remove PDF
+                      </button>
+                    )}
+                  </div>
                   <input
                     type="text"
-                    placeholder="/documents/... or https://..."
-                    value={editingDoc.fileUrl}
-                    onChange={(e) => setEditingDoc({ ...editingDoc, fileUrl: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#002147]/20 focus:border-[#002147]"
+                    readOnly
+                    placeholder="Use the PDF uploader above to attach a file"
+                    value={editingDoc.fileUrl || ""}
+                    className="w-full px-3.5 py-2 text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200 rounded-xl cursor-not-allowed focus:outline-none"
+                    title="Use the PDF upload box above to attach a document"
                   />
                 </div>
               </div>

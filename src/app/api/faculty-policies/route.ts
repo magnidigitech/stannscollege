@@ -22,33 +22,36 @@ export const revalidate = 0;
 export async function GET() {
   try {
     const client = getSanityClient();
-    const query = `*[_type == "facultyPolicyDocument" && !(_id in path("drafts.**"))] | order(displayOrder asc, _createdAt asc)`;
+    const query = `*[_type in ["facultyPolicyDocument", "facultyPdfDocument"] && !(_id in path("drafts.**"))] | order(displayOrder asc, _createdAt asc) {
+      _id,
+      _type,
+      documentId,
+      title,
+      subtitle,
+      category,
+      year,
+      "fileUrl": coalesce(fileUrl, pdfFile.asset->url),
+      certificatesUrl,
+      displayOrder
+    }`;
     const docs = await client.fetch(query);
 
-    if (Array.isArray(docs) && docs.length > 0) {
-      const formatted = docs.map((d: any) => ({
-        id: d.documentId || d._id,
-        _id: d._id,
-        title: d.title,
-        subtitle: d.subtitle || "",
-        category: d.category || "recruitment",
-        year: d.year || "2025–2026",
-        fileUrl: d.fileUrl || "/documents/DefaultFile_1.pdf",
-        certificatesUrl: d.certificatesUrl || "",
-        displayOrder: d.displayOrder || 0,
-      }));
-      return NextResponse.json(
-        { success: true, documents: formatted },
-        {
-          headers: {
-            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
-          },
-        }
-      );
-    }
-
+    const formatted = Array.isArray(docs)
+      ? docs.map((d: any) => ({
+          id: d.documentId || d._id,
+          _id: d._id,
+          _type: d._type,
+          title: d.title,
+          subtitle: d.subtitle || "",
+          category: d.category || "recruitment",
+          year: d.year || "2025–2026",
+          fileUrl: d.fileUrl || "",
+          certificatesUrl: d.certificatesUrl || "",
+          displayOrder: d.displayOrder || 0,
+        }))
+      : [];
     return NextResponse.json(
-      { success: true, documents: DEFAULT_FACULTY_POLICY_DOCS },
+      { success: true, documents: formatted },
       {
         headers: {
           "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",

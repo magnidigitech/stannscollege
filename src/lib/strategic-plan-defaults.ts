@@ -342,7 +342,7 @@ export const DEFAULT_VISION_2047_DATA: Vision2047Data = {
 
 export function mergeFrameworkData(raw?: Partial<StrategicFrameworkData> | null): StrategicFrameworkData {
   return {
-    prioritiesHeading: raw?.prioritiesHeading || DEFAULT_FRAMEWORK_DATA.prioritiesHeading,
+    prioritiesHeading: raw?.prioritiesHeading !== undefined ? raw.prioritiesHeading : DEFAULT_FRAMEWORK_DATA.prioritiesHeading,
     academicIndicators: Array.isArray(raw?.academicIndicators) ? raw.academicIndicators : DEFAULT_FRAMEWORK_DATA.academicIndicators,
     researchIndicators: Array.isArray(raw?.researchIndicators) ? raw.researchIndicators : DEFAULT_FRAMEWORK_DATA.researchIndicators,
     societalIndicators: Array.isArray(raw?.societalIndicators) ? raw.societalIndicators : DEFAULT_FRAMEWORK_DATA.societalIndicators,
@@ -356,9 +356,19 @@ export function mergeFrameworkData(raw?: Partial<StrategicFrameworkData> | null)
 
 export function mergeVision2047Data(raw?: Partial<Vision2047Data> | null): Vision2047Data {
   return {
-    visionBannerText: raw?.visionBannerText || DEFAULT_VISION_2047_DATA.visionBannerText,
+    visionBannerText: raw?.visionBannerText !== undefined ? raw.visionBannerText : DEFAULT_VISION_2047_DATA.visionBannerText,
     visionCommitments: Array.isArray(raw?.visionCommitments) ? raw.visionCommitments : DEFAULT_VISION_2047_DATA.visionCommitments,
-    focusAreas: Array.isArray(raw?.focusAreas) ? raw.focusAreas : DEFAULT_VISION_2047_DATA.focusAreas,
+    focusAreas: Array.isArray(raw?.focusAreas)
+      ? raw.focusAreas.map((area) => ({
+          ...area,
+          bullets: Array.isArray(area?.bullets)
+            ? area.bullets.map((b) => String(b || "").trim()).filter(Boolean)
+            : [],
+          links: Array.isArray(area?.links)
+            ? area.links.filter((l) => l && (String(l.text || "").trim() || String(l.url || "").trim()))
+            : [],
+        }))
+      : DEFAULT_VISION_2047_DATA.focusAreas,
     signatureInitiatives: Array.isArray(raw?.signatureInitiatives) ? raw.signatureInitiatives : DEFAULT_VISION_2047_DATA.signatureInitiatives,
     futureVisions: Array.isArray(raw?.futureVisions) ? raw.futureVisions : DEFAULT_VISION_2047_DATA.futureVisions,
     externalResources: {

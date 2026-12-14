@@ -1210,7 +1210,7 @@ export function StudentSupportManager({
 
   // Helper to update text fields in active welfare cell
 
-  const handleUpdateWelfareCellField = (field: string, value: string) => {
+  const handleUpdateWelfareCellField = (field: string, value: any) => {
 
     const updated = JSON.parse(JSON.stringify(data));
 
@@ -1927,6 +1927,70 @@ export function StudentSupportManager({
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 focus:outline-none"
                   />
                 </div>
+                {(currentWelfareCell.slug === "scholarships-welfare" ||
+                  currentWelfareCell.slug === "divyangjan-support" ||
+                  currentWelfareCell.slug === "student-feedback" ||
+                  Array.isArray(currentWelfareCell.keyAreas)) && (
+                  <div className="space-y-2 pt-2 border-t border-slate-200/70">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                        Key Support Areas / Service Highlights
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const existing = Array.isArray(currentWelfareCell.keyAreas)
+                            ? [...currentWelfareCell.keyAreas]
+                            : currentWelfareCell.slug === "scholarships-welfare"
+                            ? ["Government & Institutional Scholarships", "SC/ST & Minority Scholarships", "Merit Scholarships & Distinctions", "Financial Assistance / Fee Concessions", "Scholarship Guidance Helpdesk", "Student Welfare & Hardship Relief"]
+                            : currentWelfareCell.slug === "divyangjan-support"
+                            ? ["Accessible Campus Infrastructure (Ramps, Handrails)", "Mobility & Assistive Device Support", "Academic & Scribe Support for Exams", "Equal Educational Opportunities & Extra Time", "Campus Sensitisation & Inclusion Programmes"]
+                            : ["Student Feedback on Teaching", "Student Satisfaction Survey (SSS)", "Feedback Analysis Reports", "Action Taken / Improvement"];
+                          existing.push("");
+                          handleUpdateWelfareCellField("keyAreas", existing);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#002147] text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        <Plus className="h-3 w-3" /> Add Highlight
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {(Array.isArray(currentWelfareCell.keyAreas)
+                        ? currentWelfareCell.keyAreas
+                        : currentWelfareCell.slug === "scholarships-welfare"
+                        ? ["Government & Institutional Scholarships", "SC/ST & Minority Scholarships", "Merit Scholarships & Distinctions", "Financial Assistance / Fee Concessions", "Scholarship Guidance Helpdesk", "Student Welfare & Hardship Relief"]
+                        : currentWelfareCell.slug === "divyangjan-support"
+                        ? ["Accessible Campus Infrastructure (Ramps, Handrails)", "Mobility & Assistive Device Support", "Academic & Scribe Support for Exams", "Equal Educational Opportunities & Extra Time", "Campus Sensitisation & Inclusion Programmes"]
+                        : ["Student Feedback on Teaching", "Student Satisfaction Survey (SSS)", "Feedback Analysis Reports", "Action Taken / Improvement"]
+                      ).map((area: string, kIdx: number, arr: string[]) => (
+                        <div key={kIdx} className="flex items-center gap-1.5">
+                          <input
+                            type="text"
+                            value={area}
+                            onChange={(e) => {
+                              const updated = [...arr];
+                              updated[kIdx] = e.target.value;
+                              handleUpdateWelfareCellField("keyAreas", updated);
+                            }}
+                            placeholder="Key highlight title..."
+                            className="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = arr.filter((_, i) => i !== kIdx);
+                              handleUpdateWelfareCellField("keyAreas", updated);
+                            }}
+                            className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer shrink-0"
+                            title="Remove Highlight"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* 1. Core Institutional Documents Box */}
@@ -1953,6 +2017,7 @@ export function StudentSupportManager({
 
                   {/* Guidelines / Schemes / Access Audit */}
                   {(currentWelfareCell.guidelinesPdf !== undefined ||
+                    currentWelfareCell.slug === "mentor-mentee" ||
                     currentWelfareCell.slug === "scholarships-welfare" ||
                     currentWelfareCell.slug === "divyangjan-support") &&
                     renderCoreDocField(

@@ -414,7 +414,8 @@ export default function StudentSupportClientPortal({
   }, []);
 
   const openPdf = (url?: string, title?: string) => {
-    openPdfViewer(url || DEFAULT_PDF, title);
+    if (!url || !url.trim() || url.includes("DefaultFile_1.pdf")) return;
+    openPdfViewer(url, title);
   };
 
   /**
@@ -425,7 +426,7 @@ export default function StudentSupportClientPortal({
     idx: number,
     type: "core" | "yearly" = "core"
   ) => {
-    const fileUrl = doc.fileUrl && doc.fileUrl.trim() !== "" ? doc.fileUrl : DEFAULT_PDF;
+    const fileUrl = doc.fileUrl && doc.fileUrl.trim() !== "" && !doc.fileUrl.includes("DefaultFile_1.pdf") ? doc.fileUrl.trim() : "";
     const isYearly = type === "yearly";
     // Alternate background: even index = white, odd index = soft blue
     const isAltBg = idx % 2 === 1;
@@ -478,6 +479,7 @@ export default function StudentSupportClientPortal({
           </div>
         </div>
 
+        {fileUrl ? (
         <div className={`grid grid-cols-2 gap-2 pt-3 border-t ${isAltBg ? "border-blue-200/70" : "border-slate-100"} mt-1`}>
           <button
             type="button"
@@ -504,6 +506,11 @@ export default function StudentSupportClientPortal({
             <span>Download</span>
           </a>
         </div>
+        ) : (
+          <div className={`pt-3 border-t ${isAltBg ? "border-blue-200/70" : "border-slate-100"} mt-1 text-center text-xs font-bold text-slate-400 italic`}>
+            Will be updated soon
+          </div>
+        )}
       </div>
     );
   };
@@ -641,8 +648,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("anti-ragging");
                       const coreDocs = [
-                        { title: "Anti-Ragging Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/1.Anti Ragging COmmittee.pdf" },
-                        { title: "Anti-Ragging Policy & Framework", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/1.Anti Ragging Policy.pdf" },
+                        { title: "Anti-Ragging Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/1.Anti Ragging COmmittee.pdf" },
+                        { title: "Anti-Ragging Policy & Framework", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/1.Anti Ragging Policy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -695,8 +702,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("grievance-redressal");
                       const coreDocs = [
-                        { title: "Grievance Redressal Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/3.Grievance Reddressal Committee.pdf" },
-                        { title: "Grievance Redressal Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/3.Greaivance Reddrassal Policy.pdf" },
+                        { title: "Grievance Redressal Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/3.Grievance Reddressal Committee.pdf" },
+                        { title: "Grievance Redressal Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/3.Greaivance Reddrassal Policy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -749,8 +756,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("internal-complaints");
                       const coreDocs = [
-                        { title: "ICC Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/4.ICC Committee.pdf" },
-                        { title: "ICC & POSH Policy Guidelines", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/2.Internal Complaints Committee (ICC) & POSH Policy.pdf" },
+                        { title: "ICC Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/4.ICC Committee.pdf" },
+                        { title: "ICC & POSH Policy Guidelines", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/2.Internal Complaints Committee (ICC) & POSH Policy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -803,8 +810,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("women-empowerment");
                       const coreDocs = [
-                        { title: "Women Empowerment Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/Woment Empowerment COmmittee.pdf" },
-                        { title: "Women Empowerment Cell Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/Woment Empowerment Cell Policy 2026.pdf" },
+                        { title: "Women Empowerment Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Woment Empowerment COmmittee.pdf" },
+                        { title: "Women Empowerment Cell Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Woment Empowerment Cell Policy 2026.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -857,8 +864,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("equal-opportunity");
                       const coreDocs = [
-                        { title: "EOC SC/ST Minority Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/6.EOC SC ST Minority COmmittee.pdf" },
-                        { title: "EOC SC/ST Minority Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/6.EOC SC ST Minority Policy.pdf" },
+                        { title: "EOC SC/ST Minority Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/6.EOC SC ST Minority COmmittee.pdf" },
+                        { title: "EOC SC/ST Minority Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/6.EOC SC ST Minority Policy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -911,8 +918,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("student-counselling");
                       const coreDocs = [
-                        { title: "Student Counselling Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/9.Student Counselling COmmittee.pdf" },
-                        { title: "Student Welfare & Wellness Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/9.Student Welfare,Counselling & Welness Polciy.pdf" },
+                        { title: "Student Counselling Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/9.Student Counselling COmmittee.pdf" },
+                        { title: "Student Welfare & Wellness Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/9.Student Welfare,Counselling & Welness Polciy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -965,8 +972,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("mentor-mentee");
                       const coreDocs = [
-                        { title: "Mentor & Mentee Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/Mentor & Mentee Committee.pdf" },
-                        { title: "Mentor & Mentee Guidelines", subtitle: "Institutional Guidelines", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/Mentor & Mentee Committee Guidelines.pdf" },
+                        { title: "Mentor & Mentee Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Mentor & Mentee Committee.pdf" },
+                        { title: "Mentor & Mentee Guidelines", subtitle: "Institutional Guidelines", year: "Policy", fileUrl: cell.guidelinesPdf ? cell.guidelinesPdf : (cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Mentor & Mentee Committee Guidelines.pdf") },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -1019,8 +1026,8 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("parent-association");
                       const coreDocs = [
-                        { title: "Parent Association Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf || "/documents/student-support/Parents Association COmmittee.pdf" },
-                        { title: "Parent Association Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/Parents Association Policy.pdf" },
+                        { title: "Parent Association Committee Order", subtitle: "Official Committee Order", year: "Order", fileUrl: cell.committeePdf !== undefined ? cell.committeePdf : "/documents/student-support/Parents Association COmmittee.pdf" },
+                        { title: "Parent Association Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Parents Association Policy.pdf" },
                       ];
                       const reports = cell.annualReports || [];
                       return (
@@ -1073,9 +1080,9 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("scholarships-welfare");
                       const coreDocs = [
-                        { title: "Scholarships, Freeships & Financial Assistance Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "/documents/student-support/Scholarships,Freeships & Financial Assistance Polciy.pdf" },
-                        { title: "Institutional Freeships & Fee Concessions Scheme", subtitle: "Scheme Guidelines", year: "Scheme", fileUrl: cell.guidelinesPdf || DEFAULT_PDF },
-                      ];
+                        { title: "Scholarships, Freeships & Financial Assistance Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf !== undefined ? cell.policyPdf : "/documents/student-support/Scholarships,Freeships & Financial Assistance Polciy.pdf" },
+                        { title: "Institutional Freeships & Fee Concessions Scheme", subtitle: "Scheme Guidelines", year: "Scheme", fileUrl: cell.guidelinesPdf || "" },
+                      ].filter((d) => d.fileUrl && !d.fileUrl.includes("DefaultFile_1.pdf"));
                       const reports = cell.annualReports || [];
                       return (
                         <div
@@ -1103,14 +1110,17 @@ export default function StudentSupportClientPortal({
                           </p>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                            {[
-                              "Government & Institutional Scholarships",
-                              "SC/ST & Minority Scholarships",
-                              "Merit Scholarships & Distinctions",
-                              "Financial Assistance / Fee Concessions",
-                              "Scholarship Guidance Helpdesk",
-                              "Student Welfare & Hardship Relief"
-                            ].map((title: string, idx: number) => (
+                            {(Array.isArray(cell.keyAreas)
+                              ? cell.keyAreas
+                              : [
+                                  "Government & Institutional Scholarships",
+                                  "SC/ST & Minority Scholarships",
+                                  "Merit Scholarships & Distinctions",
+                                  "Financial Assistance / Fee Concessions",
+                                  "Scholarship Guidance Helpdesk",
+                                  "Student Welfare & Hardship Relief"
+                                ]
+                            ).map((title: string, idx: number) => (
                               <div
                                 key={idx}
                                 className="flex items-center gap-2.5 bg-slate-50/90 px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs select-none"
@@ -1150,9 +1160,9 @@ export default function StudentSupportClientPortal({
                     {(() => {
                       const cell = getCellData("divyangjan-support");
                       const coreDocs = [
-                        { title: "Divyangjan Facilities & Support Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || DEFAULT_PDF },
-                        { title: "Barrier-Free Access Audit & Report", subtitle: "Compliance Audit", year: "Audit", fileUrl: cell.guidelinesPdf || cell.sopPdf || DEFAULT_PDF },
-                      ];
+                        { title: "Divyangjan Facilities & Support Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf || "" },
+                        { title: "Barrier-Free Access Audit & Report", subtitle: "Compliance Audit", year: "Audit", fileUrl: cell.guidelinesPdf || cell.sopPdf || "" },
+                      ].filter((d) => d.fileUrl && !d.fileUrl.includes("DefaultFile_1.pdf"));
                       const reports = cell.annualReports || [];
                       return (
                         <div
@@ -1180,13 +1190,16 @@ export default function StudentSupportClientPortal({
                           </p>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                            {[
-                              "Accessible Campus Infrastructure (Ramps, Handrails)",
-                              "Mobility & Assistive Device Support",
-                              "Academic & Scribe Support for Exams",
-                              "Equal Educational Opportunities & Extra Time",
-                              "Campus Sensitisation & Inclusion Programmes"
-                            ].map((title: string, idx: number) => (
+                            {(Array.isArray(cell.keyAreas)
+                              ? cell.keyAreas
+                              : [
+                                  "Accessible Campus Infrastructure (Ramps, Handrails)",
+                                  "Mobility & Assistive Device Support",
+                                  "Academic & Scribe Support for Exams",
+                                  "Equal Educational Opportunities & Extra Time",
+                                  "Campus Sensitisation & Inclusion Programmes"
+                                ]
+                            ).map((title: string, idx: number) => (
                               <div
                                 key={idx}
                                 className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-blue-200/80 shadow-2xs select-none"
@@ -1228,12 +1241,7 @@ export default function StudentSupportClientPortal({
                       const coreDocs = cell.policyPdf
                         ? [{ title: "Student Feedback & SSS Policy", subtitle: "Institutional Policy", year: "Policy", fileUrl: cell.policyPdf }]
                         : [];
-                      const reports = Array.isArray(cell.annualReports)
-                        ? cell.annualReports
-                        : [
-                            { title: "Student Satisfaction Survey (SSS) Report 2025–2026", subtitle: "Official SSS Analysis", year: "2025–2026", fileUrl: DEFAULT_PDF },
-                            { title: "Student Satisfaction Survey (SSS) Report 2024–2025", subtitle: "Official SSS Analysis", year: "2024–2025", fileUrl: DEFAULT_PDF },
-                          ];
+                      const reports = Array.isArray(cell.annualReports) ? cell.annualReports : [];
                       return (
                         <div
                           id="sec-student-feedback"
@@ -1260,12 +1268,15 @@ export default function StudentSupportClientPortal({
                           </p>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-                            {[
-                              "Student Feedback on Teaching",
-                              "Student Satisfaction Survey (SSS)",
-                              "Feedback Analysis Reports",
-                              "Action Taken / Improvement"
-                            ].map((title: string, idx: number) => (
+                            {(Array.isArray(cell.keyAreas)
+                              ? cell.keyAreas
+                              : [
+                                  "Student Feedback on Teaching",
+                                  "Student Satisfaction Survey (SSS)",
+                                  "Feedback Analysis Reports",
+                                  "Action Taken / Improvement"
+                                ]
+                            ).map((title: string, idx: number) => (
                               <div
                                 key={idx}
                                 className="flex items-center gap-2.5 bg-slate-50/90 px-3.5 py-2.5 rounded-xl border border-slate-200/80 shadow-2xs select-none"
@@ -1723,7 +1734,7 @@ export default function StudentSupportClientPortal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {filteredModalDocs.map((doc, idx) => {
                     const isAlt = idx % 2 === 1;
-                    const fileUrl = doc.fileUrl && doc.fileUrl.trim() !== "" ? doc.fileUrl : DEFAULT_PDF;
+                    const fileUrl = doc.fileUrl && doc.fileUrl.trim() !== "" && !doc.fileUrl.includes("DefaultFile_1.pdf") ? doc.fileUrl : "";
                     return (
                       <div
                         key={idx}
@@ -1766,109 +1777,42 @@ export default function StudentSupportClientPortal({
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200/80 mt-1">
-                          <button
-                            type="button"
-                            onClick={() => openPdf(fileUrl, doc.title)}
-                            className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#002147] bg-white hover:bg-[#002147] hover:text-white border border-slate-200/90 py-2 rounded-xl transition-all shadow-2xs cursor-pointer"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span>View PDF</span>
-                          </button>
-                          <a
-                            href={getCleanPdfUrl(fileUrl, doc.title, true)}
-                            download
-                            className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 py-2 rounded-xl transition-all shadow-2xs cursor-pointer"
-                          >
-                            <Download className="h-3.5 w-3.5" />
-                            <span>Download</span>
-                          </a>
+                          {fileUrl ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => openPdf(fileUrl, doc.title)}
+                                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#002147] bg-white hover:bg-[#002147] hover:text-white border border-slate-200/90 py-2 rounded-xl transition-all shadow-2xs cursor-pointer"
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                                <span>View PDF</span>
+                              </button>
+                              <a
+                                href={getCleanPdfUrl(fileUrl, doc.title, true)}
+                                download
+                                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200/80 py-2 rounded-xl transition-all shadow-2xs cursor-pointer"
+                              >
+                                <Download className="h-3.5 w-3.5" />
+                                <span>Download</span>
+                              </a>
+                            </>
+                          ) : (
+                            <span className="col-span-2 text-center text-xs font-bold text-slate-400 italic py-1.5">
+                              Will be updated soon
+                            </span>
+                          )}
                         </div>
                       </div>
                     );
                   })}
                 </div>
               )}
-
-              <span className="text-xs font-bold text-slate-500 whitespace-nowrap hidden sm:inline-block">
-                Total Documents:{" "}
-                <span className="text-[#002147] font-extrabold">{archiveModalData.docs.length}</span>
-              </span>
-            </div>
-
-            {/* Modal Body / Table */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1 custom-scrollbar">
-              {(() => {
-                const query = archiveSearchQuery.toLowerCase().trim();
-                const filtered = archiveModalData.docs.filter(
-                  (d) =>
-                    !query ||
-                    d.title.toLowerCase().includes(query) ||
-                    (d.year && d.year.toLowerCase().includes(query)) ||
-                    (d.subtitle && d.subtitle.toLowerCase().includes(query))
-                );
-
-                if (filtered.length === 0) {
-                  return (
-                    <div className="py-16 text-center text-slate-500 flex flex-col items-center justify-center gap-3">
-                      <FileText className="h-12 w-12 text-slate-300" />
-                      <p className="text-sm font-bold text-slate-700">
-                        No documents matched your search term.
-                      </p>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-xs font-extrabold">
-                          <th className="py-3 px-4">Academic Year</th>
-                          <th className="py-3 px-4">Document / Report Title</th>
-                          <th className="py-3 px-4 text-right">View / Download</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                        {filtered.map((doc, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                            <td className="py-3.5 px-4 whitespace-nowrap">
-                              <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-900 border border-blue-200 font-extrabold">
-                                {doc.year || "Annual"}
-                              </span>
-                            </td>
-                            <td className="py-3.5 px-4">
-                              <p className="font-bold text-slate-900 text-xs sm:text-sm">
-                                {doc.title}
-                              </p>
-                              {doc.subtitle && (
-                                <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                                  {doc.subtitle}
-                                </p>
-                              )}
-                            </td>
-                            <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                              <button
-                                type="button"
-                                onClick={() => openPdf(doc.fileUrl || DEFAULT_PDF, doc.title)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#002147] hover:bg-[#003366] text-white rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer"
-                              >
-                                <Eye className="h-3.5 w-3.5" />
-                                <span>Open PDF</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                );
-              })()}
             </div>
 
             {/* Modal Footer */}
             <div className="bg-white px-6 py-4 border-t border-slate-200 flex items-center justify-between shrink-0">
               <span className="text-xs font-bold text-slate-500">
-                St. Ann’s College for Women • Official Documentation
+                St. Ann’s College for Women • Total Documents: <strong className="text-[#002147]">{archiveModalData.docs.length}</strong>
               </span>
               <button
                 type="button"

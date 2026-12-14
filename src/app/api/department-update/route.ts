@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
     for (let i = 0; i < gallery.length; i++) {
       const fileKey = `galleryImage_${i}`;
       const imageFile = formData.get(fileKey) as File | null;
-      
+
       if (imageFile && imageFile.size > 0) {
         // Upload the new image file to Sanity
         const uploaded = await uploadAsset(client, imageFile);
@@ -141,6 +141,16 @@ export async function POST(req: NextRequest) {
           asset: {
             _type: "reference",
             _ref: uploaded.id,
+          },
+        };
+        gallery[i].url = uploaded.url;
+        gallery[i].assetId = uploaded.id;
+      } else if (gallery[i]?.assetId && !gallery[i]?.image?.asset?._ref) {
+        gallery[i].image = {
+          _type: "image",
+          asset: {
+            _type: "reference",
+            _ref: gallery[i].assetId,
           },
         };
       }
@@ -286,6 +296,35 @@ export async function POST(req: NextRequest) {
       try {
         parsedCurriculumByYear = JSON.parse(departmentData.curriculumByYearJson);
       } catch {}
+    }
+
+    // Preserve existing non-language fields if Language Wing skips editing them
+    if (departmentData.preserveOtherFields) {
+      delete departmentData.preserveOtherFields;
+      const existingDoc = await client.fetch(
+        `*[_id == $id][0]{ programmes, universityRanks, placements, higherEducation, competitiveExams, customTables }`,
+        { id: departmentData._id || selectedDeptId }
+      );
+      if (existingDoc) {
+        if (!Array.isArray(departmentData.programmes) || departmentData.programmes.length === 0) {
+          departmentData.programmes = existingDoc.programmes || [];
+        }
+        if (!Array.isArray(departmentData.universityRanks) || departmentData.universityRanks.length === 0) {
+          departmentData.universityRanks = existingDoc.universityRanks || [];
+        }
+        if (!Array.isArray(departmentData.placements) || departmentData.placements.length === 0) {
+          departmentData.placements = existingDoc.placements || [];
+        }
+        if (!Array.isArray(departmentData.higherEducation) || departmentData.higherEducation.length === 0) {
+          departmentData.higherEducation = existingDoc.higherEducation || [];
+        }
+        if (!Array.isArray(departmentData.competitiveExams) || departmentData.competitiveExams.length === 0) {
+          departmentData.competitiveExams = existingDoc.competitiveExams || [];
+        }
+        if (!Array.isArray(departmentData.customTables) || departmentData.customTables.length === 0) {
+          departmentData.customTables = existingDoc.customTables || [];
+        }
+      }
     }
 
     // Ensure all array items have unique keys before submitting

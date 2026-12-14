@@ -134,7 +134,9 @@ export async function POST(req: NextRequest) {
       docToSave._id = body._id;
     }
 
-    const result = await client.createOrReplace(docToSave);
+    const result = docToSave._id
+      ? await client.createOrReplace(docToSave)
+      : await client.create(docToSave);
 
     return NextResponse.json({
       success: true,

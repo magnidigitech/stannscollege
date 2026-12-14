@@ -249,26 +249,26 @@ export async function POST(req: NextRequest) {
       _type: "research-singleton",
       title: "Research & Innovation",
       lastUpdated: new Date().toISOString(),
-      aboutOverview: body.aboutOverview || DEFAULT_RESEARCH_DATA.aboutOverview,
+      aboutOverview: body.aboutOverview ?? DEFAULT_RESEARCH_DATA.aboutOverview,
       
       researchPolicy: {
-        title: body.researchPolicy?.title || DEFAULT_RESEARCH_DATA.researchPolicy.title,
-        tagline: body.researchPolicy?.tagline || DEFAULT_RESEARCH_DATA.researchPolicy.tagline,
-        description: body.researchPolicy?.description || DEFAULT_RESEARCH_DATA.researchPolicy.description,
-        policyFileUrl: body.researchPolicy?.policyFileUrl || "/documents/DefaultFile_1.pdf",
-        redirectUrl: body.researchPolicy?.redirectUrl || "",
+        title: body.researchPolicy?.title ?? DEFAULT_RESEARCH_DATA.researchPolicy.title,
+        tagline: body.researchPolicy?.tagline ?? DEFAULT_RESEARCH_DATA.researchPolicy.tagline,
+        description: body.researchPolicy?.description ?? DEFAULT_RESEARCH_DATA.researchPolicy.description,
+        policyFileUrl: body.researchPolicy?.policyFileUrl ?? "",
+        redirectUrl: body.researchPolicy?.redirectUrl ?? "",
         ...(body.researchPolicy?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.researchPolicy.policyAssetId } } } : {})
       },
 
       rdc: {
-        title: body.rdc?.title || DEFAULT_RESEARCH_DATA.rdc.title,
-        description: body.rdc?.description || DEFAULT_RESEARCH_DATA.rdc.description,
-        vision: body.rdc?.vision || DEFAULT_RESEARCH_DATA.rdc.vision,
-        mission: body.rdc?.mission || DEFAULT_RESEARCH_DATA.rdc.mission,
-        objectives: body.rdc?.objectives || DEFAULT_RESEARCH_DATA.rdc.objectives,
-        initiatives: body.rdc?.initiatives || DEFAULT_RESEARCH_DATA.rdc.initiatives,
-        commitment: body.rdc?.commitment || DEFAULT_RESEARCH_DATA.rdc.commitment,
-        rdcPolicyFileUrl: body.rdc?.rdcPolicyFileUrl || "/documents/DefaultFile_1.pdf",
+        title: body.rdc?.title ?? DEFAULT_RESEARCH_DATA.rdc.title,
+        description: body.rdc?.description ?? DEFAULT_RESEARCH_DATA.rdc.description,
+        vision: body.rdc?.vision ?? DEFAULT_RESEARCH_DATA.rdc.vision,
+        mission: body.rdc?.mission ?? DEFAULT_RESEARCH_DATA.rdc.mission,
+        objectives: body.rdc?.objectives ?? DEFAULT_RESEARCH_DATA.rdc.objectives,
+        initiatives: body.rdc?.initiatives ?? DEFAULT_RESEARCH_DATA.rdc.initiatives,
+        commitment: body.rdc?.commitment ?? DEFAULT_RESEARCH_DATA.rdc.commitment,
+        rdcPolicyFileUrl: body.rdc?.rdcPolicyFileUrl ?? "",
         ...(body.rdc?.rdcPolicyAssetId ? { rdcPolicyFile: { _type: "file", asset: { _type: "reference", _ref: body.rdc.rdcPolicyAssetId } } } : {}),
         activityReports: (body.rdc?.activityReports || []).map((rep: any, idx: number) => {
           const refId = rep.assetId || rep.fileAssetId;
@@ -276,7 +276,7 @@ export async function POST(req: NextRequest) {
             _key: rep._key || `rdc_ar_${idx}_${Date.now()}`,
             year: rep.year || "",
             title: rep.title || "",
-            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            fileUrl: rep.fileUrl ?? "",
             redirectUrl: rep.redirectUrl || "",
             ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
           };
@@ -284,7 +284,7 @@ export async function POST(req: NextRequest) {
       },
 
       infrastructure: {
-        description: body.infrastructure?.description || DEFAULT_RESEARCH_DATA.infrastructure.description,
+        description: body.infrastructure?.description ?? DEFAULT_RESEARCH_DATA.infrastructure.description,
         facilities: (body.infrastructure?.facilities || []).map((fac: any, idx: number) => ({
           _key: fac._key || `inf_${idx}_${Date.now()}`,
           title: fac.title || "",
@@ -293,15 +293,15 @@ export async function POST(req: NextRequest) {
       },
 
       scholarlyContributions: {
-        description: body.scholarlyContributions?.description || DEFAULT_RESEARCH_DATA.scholarlyContributions.description,
+        description: body.scholarlyContributions?.description ?? DEFAULT_RESEARCH_DATA.scholarlyContributions.description,
         publications: (body.scholarlyContributions?.publications || []).map((pub: any, idx: number) => {
           const facRef = pub.facultyAssetId || pub.facultyFileAssetId;
           const stuRef = pub.studentAssetId || pub.studentFileAssetId;
           return {
             _key: pub._key || `pub_${idx}_${Date.now()}`,
             year: pub.year || "",
-            facultyFileUrl: pub.facultyFileUrl || "/documents/DefaultFile_1.pdf",
-            studentFileUrl: pub.studentFileUrl || "/documents/DefaultFile_1.pdf",
+            facultyFileUrl: pub.facultyFileUrl ?? "",
+            studentFileUrl: pub.studentFileUrl ?? "",
             redirectUrl: pub.redirectUrl || "",
             ...(facRef ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: facRef } } } : {}),
             ...(stuRef ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: stuRef } } } : {})
@@ -313,8 +313,8 @@ export async function POST(req: NextRequest) {
           return {
             _key: pres._key || `pres_${idx}_${Date.now()}`,
             year: pres.year || "",
-            facultyFileUrl: pres.facultyFileUrl || "/documents/DefaultFile_1.pdf",
-            studentFileUrl: pres.studentFileUrl || "/documents/DefaultFile_1.pdf",
+            facultyFileUrl: pres.facultyFileUrl ?? "",
+            studentFileUrl: pres.studentFileUrl ?? "",
             redirectUrl: pres.redirectUrl || "",
             ...(facRef ? { facultyFile: { _type: "file", asset: { _type: "reference", _ref: facRef } } } : {}),
             ...(stuRef ? { studentFile: { _type: "file", asset: { _type: "reference", _ref: stuRef } } } : {})
@@ -326,7 +326,7 @@ export async function POST(req: NextRequest) {
             _key: book._key || `book_${idx}_${Date.now()}`,
             year: book.year || "",
             title: book.title || "",
-            fileUrl: book.fileUrl || "/documents/DefaultFile_1.pdf",
+            fileUrl: book.fileUrl ?? "",
             redirectUrl: book.redirectUrl || "",
             ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
           };
@@ -334,8 +334,8 @@ export async function POST(req: NextRequest) {
       },
 
       patentsAndInnovations: {
-        description: body.patentsAndInnovations?.description || DEFAULT_RESEARCH_DATA.patentsAndInnovations.description,
-        initiatives: body.patentsAndInnovations?.initiatives || DEFAULT_RESEARCH_DATA.patentsAndInnovations.initiatives,
+        description: body.patentsAndInnovations?.description ?? DEFAULT_RESEARCH_DATA.patentsAndInnovations.description,
+        initiatives: body.patentsAndInnovations?.initiatives ?? DEFAULT_RESEARCH_DATA.patentsAndInnovations.initiatives,
         activitiesMatrix: (body.patentsAndInnovations?.activitiesMatrix || []).map((act: any, idx: number) => {
           const innRef = act.innovationAssetId || act.innovationFileAssetId;
           const stRef = act.startupAssetId || act.startupFileAssetId;
@@ -343,9 +343,9 @@ export async function POST(req: NextRequest) {
           return {
             _key: act._key || `act_${idx}_${Date.now()}`,
             year: act.year || "",
-            innovationFileUrl: act.innovationFileUrl || "/documents/DefaultFile_1.pdf",
-            startupFileUrl: act.startupFileUrl || "/documents/DefaultFile_1.pdf",
-            patentIprFileUrl: act.patentIprFileUrl || "/documents/DefaultFile_1.pdf",
+            innovationFileUrl: act.innovationFileUrl ?? "",
+            startupFileUrl: act.startupFileUrl ?? "",
+            patentIprFileUrl: act.patentIprFileUrl ?? "",
             ...(innRef ? { innovationFile: { _type: "file", asset: { _type: "reference", _ref: innRef } } } : {}),
             ...(stRef ? { startupFile: { _type: "file", asset: { _type: "reference", _ref: stRef } } } : {}),
             ...(patRef ? { patentIprFile: { _type: "file", asset: { _type: "reference", _ref: patRef } } } : {})
@@ -354,14 +354,14 @@ export async function POST(req: NextRequest) {
       },
 
       iprCell: {
-        title: body.iprCell?.title || DEFAULT_RESEARCH_DATA.iprCell.title,
-        constitutedDate: body.iprCell?.constitutedDate || DEFAULT_RESEARCH_DATA.iprCell.constitutedDate,
-        description: body.iprCell?.description || DEFAULT_RESEARCH_DATA.iprCell.description,
-        objectives: body.iprCell?.objectives || DEFAULT_RESEARCH_DATA.iprCell.objectives,
-        majorActivities: body.iprCell?.majorActivities || DEFAULT_RESEARCH_DATA.iprCell.majorActivities,
-        expectedOutcomes: body.iprCell?.expectedOutcomes || DEFAULT_RESEARCH_DATA.iprCell.expectedOutcomes,
-        policyDescription: body.iprCell?.policyDescription || DEFAULT_RESEARCH_DATA.iprCell.policyDescription,
-        policyFileUrl: body.iprCell?.policyFileUrl || "/documents/DefaultFile_1.pdf",
+        title: body.iprCell?.title ?? DEFAULT_RESEARCH_DATA.iprCell.title,
+        constitutedDate: body.iprCell?.constitutedDate ?? DEFAULT_RESEARCH_DATA.iprCell.constitutedDate,
+        description: body.iprCell?.description ?? DEFAULT_RESEARCH_DATA.iprCell.description,
+        objectives: body.iprCell?.objectives ?? DEFAULT_RESEARCH_DATA.iprCell.objectives,
+        majorActivities: body.iprCell?.majorActivities ?? DEFAULT_RESEARCH_DATA.iprCell.majorActivities,
+        expectedOutcomes: body.iprCell?.expectedOutcomes ?? DEFAULT_RESEARCH_DATA.iprCell.expectedOutcomes,
+        policyDescription: body.iprCell?.policyDescription ?? DEFAULT_RESEARCH_DATA.iprCell.policyDescription,
+        policyFileUrl: body.iprCell?.policyFileUrl ?? "",
         ...(body.iprCell?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.iprCell.policyAssetId } } } : {}),
         activityReports: (body.iprCell?.activityReports || []).map((rep: any, idx: number) => {
           const refId = rep.assetId || rep.fileAssetId;
@@ -369,7 +369,7 @@ export async function POST(req: NextRequest) {
             _key: rep._key || `ipr_ar_${idx}_${Date.now()}`,
             year: rep.year || "",
             title: rep.title || "",
-            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            fileUrl: rep.fileUrl ?? "",
             redirectUrl: rep.redirectUrl || "",
             ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
           };
@@ -377,16 +377,16 @@ export async function POST(req: NextRequest) {
       },
 
       entrepreneurshipCentre: {
-        title: body.entrepreneurshipCentre?.title || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.title,
-        description: body.entrepreneurshipCentre?.description || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.description,
-        vision: body.entrepreneurshipCentre?.vision || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.vision,
-        objectives: body.entrepreneurshipCentre?.objectives || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.objectives,
-        majorActivities: body.entrepreneurshipCentre?.majorActivities || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.majorActivities,
-        industryEngagement: body.entrepreneurshipCentre?.industryEngagement || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.industryEngagement,
-        womenEntrepreneurship: body.entrepreneurshipCentre?.womenEntrepreneurship || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.womenEntrepreneurship,
-        expectedOutcomes: body.entrepreneurshipCentre?.expectedOutcomes || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.expectedOutcomes,
-        policyDescription: body.entrepreneurshipCentre?.policyDescription || DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.policyDescription,
-        policyFileUrl: body.entrepreneurshipCentre?.policyFileUrl || "/documents/DefaultFile_1.pdf",
+        title: body.entrepreneurshipCentre?.title ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.title,
+        description: body.entrepreneurshipCentre?.description ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.description,
+        vision: body.entrepreneurshipCentre?.vision ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.vision,
+        objectives: body.entrepreneurshipCentre?.objectives ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.objectives,
+        majorActivities: body.entrepreneurshipCentre?.majorActivities ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.majorActivities,
+        industryEngagement: body.entrepreneurshipCentre?.industryEngagement ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.industryEngagement,
+        womenEntrepreneurship: body.entrepreneurshipCentre?.womenEntrepreneurship ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.womenEntrepreneurship,
+        expectedOutcomes: body.entrepreneurshipCentre?.expectedOutcomes ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.expectedOutcomes,
+        policyDescription: body.entrepreneurshipCentre?.policyDescription ?? DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.policyDescription,
+        policyFileUrl: body.entrepreneurshipCentre?.policyFileUrl ?? "",
         ...(body.entrepreneurshipCentre?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.entrepreneurshipCentre.policyAssetId } } } : {}),
         activityReports: (body.entrepreneurshipCentre?.activityReports || []).map((rep: any, idx: number) => {
           const refId = rep.assetId || rep.fileAssetId;
@@ -394,7 +394,7 @@ export async function POST(req: NextRequest) {
             _key: rep._key || `ed_ar_${idx}_${Date.now()}`,
             year: rep.year || "",
             title: rep.title || "",
-            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            fileUrl: rep.fileUrl ?? "",
             redirectUrl: rep.redirectUrl || "",
             ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
           };
@@ -402,14 +402,14 @@ export async function POST(req: NextRequest) {
       },
 
       iicCell: {
-        title: body.iicCell?.title || DEFAULT_RESEARCH_DATA.iicCell.title,
-        description: body.iicCell?.description || DEFAULT_RESEARCH_DATA.iicCell.description,
-        objectives: body.iicCell?.objectives || DEFAULT_RESEARCH_DATA.iicCell.objectives,
-        keyActivities: body.iicCell?.keyActivities || DEFAULT_RESEARCH_DATA.iicCell.keyActivities,
-        expectedOutcomes: body.iicCell?.expectedOutcomes || DEFAULT_RESEARCH_DATA.iicCell.expectedOutcomes,
-        micLink: body.iicCell?.micLink || DEFAULT_RESEARCH_DATA.iicCell.micLink,
-        policyDescription: body.iicCell?.policyDescription || DEFAULT_RESEARCH_DATA.iicCell.policyDescription,
-        policyFileUrl: body.iicCell?.policyFileUrl || "/documents/DefaultFile_1.pdf",
+        title: body.iicCell?.title ?? DEFAULT_RESEARCH_DATA.iicCell.title,
+        description: body.iicCell?.description ?? DEFAULT_RESEARCH_DATA.iicCell.description,
+        objectives: body.iicCell?.objectives ?? DEFAULT_RESEARCH_DATA.iicCell.objectives,
+        keyActivities: body.iicCell?.keyActivities ?? DEFAULT_RESEARCH_DATA.iicCell.keyActivities,
+        expectedOutcomes: body.iicCell?.expectedOutcomes ?? DEFAULT_RESEARCH_DATA.iicCell.expectedOutcomes,
+        micLink: body.iicCell?.micLink ?? DEFAULT_RESEARCH_DATA.iicCell.micLink,
+        policyDescription: body.iicCell?.policyDescription ?? DEFAULT_RESEARCH_DATA.iicCell.policyDescription,
+        policyFileUrl: body.iicCell?.policyFileUrl ?? "",
         ...(body.iicCell?.policyAssetId ? { policyFile: { _type: "file", asset: { _type: "reference", _ref: body.iicCell.policyAssetId } } } : {}),
         activityReports: (body.iicCell?.activityReports || []).map((rep: any, idx: number) => {
           const refId = rep.assetId || rep.fileAssetId;
@@ -417,7 +417,7 @@ export async function POST(req: NextRequest) {
             _key: rep._key || `iic_ar_${idx}_${Date.now()}`,
             year: rep.year || "",
             title: rep.title || "",
-            fileUrl: rep.fileUrl || "/documents/DefaultFile_1.pdf",
+            fileUrl: rep.fileUrl ?? "",
             redirectUrl: rep.redirectUrl || "",
             ...(refId ? { file: { _type: "file", asset: { _type: "reference", _ref: refId } } } : {})
           };

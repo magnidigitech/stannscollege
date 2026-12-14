@@ -417,6 +417,7 @@ export function DepartmentUpdateForm() {
     image?: any;
     file?: File | null;
     url?: string;
+    assetId?: string;
     year?: string;
     title?: string;
     date?: string;
@@ -614,17 +615,26 @@ export function DepartmentUpdateForm() {
       const staticDept = (academicsData.departments as any[]).find((d: any) => d.id === selectedDeptId);
       const effective = data || staticDept;
       if (effective) {
+        const useFallback = !data;
         setEstablished(effective.established || "1997-98");
-        setTagline(effective.tagline || staticDept?.tagline || "");
-        setDescription(effective.description || staticDept?.description || "");
-        setVision(effective.vision || staticDept?.vision || "");
-        setMission(Array.isArray(effective.mission) && effective.mission.length > 0 ? effective.mission : (Array.isArray(staticDept?.mission) ? staticDept.mission : []));
-        setOverviewDocUrl(effective.overviewDocUrl || staticDept?.overviewDocUrl || "");
+        setTagline(effective.tagline ?? (useFallback ? staticDept?.tagline || "" : ""));
+        setDescription(effective.description ?? (useFallback ? staticDept?.description || "" : ""));
+        setVision(effective.vision ?? (useFallback ? staticDept?.vision || "" : ""));
+        setMission(
+          Array.isArray(effective.mission)
+            ? effective.mission
+            : useFallback && Array.isArray(staticDept?.mission)
+              ? staticDept.mission
+              : []
+        );
+        setOverviewDocUrl(effective.overviewDocUrl ?? (useFallback ? staticDept?.overviewDocUrl || "" : ""));
 
         // 1. Programmes
-        const rawProgrammes = (Array.isArray(effective.programmes) && effective.programmes.length > 0)
+        const rawProgrammes = Array.isArray(effective.programmes)
           ? effective.programmes
-          : (Array.isArray(staticDept?.programmes) && staticDept.programmes.length > 0 ? staticDept.programmes : []);
+          : useFallback && Array.isArray(staticDept?.programmes)
+            ? staticDept.programmes
+            : [];
         if (rawProgrammes.length > 0) {
           setProgrammes(rawProgrammes.map((p: any, i: number) => ({
             sNo: i + 1,
@@ -732,13 +742,15 @@ export function DepartmentUpdateForm() {
             setPassPercentage([]);
           }
         } else {
-          const rawPass = (Array.isArray(effective.passPercentage) && effective.passPercentage.length > 0)
-            ? effective.passPercentage
-            : (Array.isArray(effective.results) && effective.results.length > 0)
-              ? effective.results
-              : (Array.isArray(staticDept?.passPercentage) && staticDept.passPercentage.length > 0)
-                ? staticDept.passPercentage
-                : (Array.isArray(staticDept?.results) ? staticDept.results : []);
+        const rawPass = Array.isArray(effective.passPercentage)
+          ? effective.passPercentage
+          : Array.isArray(effective.results)
+            ? effective.results
+            : useFallback && Array.isArray(staticDept?.passPercentage)
+              ? staticDept.passPercentage
+              : useFallback && Array.isArray(staticDept?.results)
+                ? staticDept.results
+                : [];
 
           if (rawPass.length > 0) {
             setPassPercentage(rawPass.map((p: any, i: number) => ({
@@ -757,13 +769,15 @@ export function DepartmentUpdateForm() {
         }
 
         // 4. University Ranks - 9 cols
-        const ranks = (Array.isArray(effective.universityRanks) && effective.universityRanks.length > 0)
+        const ranks = Array.isArray(effective.universityRanks)
           ? effective.universityRanks
-          : (Array.isArray(effective.academicAchievements) && effective.academicAchievements.length > 0)
+          : Array.isArray(effective.academicAchievements)
             ? effective.academicAchievements
-            : (Array.isArray(staticDept?.universityRanks) && staticDept.universityRanks.length > 0)
+            : useFallback && Array.isArray(staticDept?.universityRanks)
               ? staticDept.universityRanks
-              : (Array.isArray(staticDept?.academicAchievements) ? staticDept.academicAchievements : []);
+              : useFallback && Array.isArray(staticDept?.academicAchievements)
+                ? staticDept.academicAchievements
+                : [];
 
         if (Array.isArray(ranks) && ranks.length > 0) {
           setUniversityRanks(ranks.map((r: any, i: number) => ({
@@ -782,9 +796,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 5. Placements - 6 cols
-        const rawPlacements = (Array.isArray(effective.placements) && effective.placements.length > 0)
+        const rawPlacements = Array.isArray(effective.placements)
           ? effective.placements
-          : (Array.isArray(staticDept?.placements) ? staticDept.placements : []);
+          : useFallback && Array.isArray(staticDept?.placements)
+            ? staticDept.placements
+            : [];
 
         if (rawPlacements.length > 0) {
           setPlacements(rawPlacements.map((p: any, i: number) => ({
@@ -800,9 +816,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 6. Higher Education - 7 cols
-        const rawHigherEd = (Array.isArray(effective.higherEducation) && effective.higherEducation.length > 0)
+        const rawHigherEd = Array.isArray(effective.higherEducation)
           ? effective.higherEducation
-          : (Array.isArray(staticDept?.higherEducation) ? staticDept.higherEducation : []);
+          : useFallback && Array.isArray(staticDept?.higherEducation)
+            ? staticDept.higherEducation
+            : [];
 
         if (rawHigherEd.length > 0) {
           setHigherEducation(rawHigherEd.map((h: any, i: number) => ({
@@ -819,9 +837,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 7. Competitive Exams - 6 cols
-        const rawCompExams = (Array.isArray(effective.competitiveExams) && effective.competitiveExams.length > 0)
+        const rawCompExams = Array.isArray(effective.competitiveExams)
           ? effective.competitiveExams
-          : (Array.isArray(staticDept?.competitiveExams) ? staticDept.competitiveExams : []);
+          : useFallback && Array.isArray(staticDept?.competitiveExams)
+            ? staticDept.competitiveExams
+            : [];
 
         if (rawCompExams.length > 0) {
           setCompetitiveExams(rawCompExams.map((c: any, i: number) => ({
@@ -837,9 +857,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 8. MOUs - 5 cols
-        const rawMous = (Array.isArray(effective.mous) && effective.mous.length > 0)
+        const rawMous = Array.isArray(effective.mous)
           ? effective.mous
-          : (Array.isArray(staticDept?.mous) ? staticDept.mous : []);
+          : useFallback && Array.isArray(staticDept?.mous)
+            ? staticDept.mous
+            : [];
 
         if (rawMous.length > 0) {
           setMous(rawMous.map((m: any, i: number) => ({
@@ -854,9 +876,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 9. Best Practices - 7 cols
-        const rawBestPractices = (Array.isArray(effective.bestPractices) && effective.bestPractices.length > 0)
+        const rawBestPractices = Array.isArray(effective.bestPractices)
           ? effective.bestPractices
-          : (Array.isArray(staticDept?.bestPractices) ? staticDept.bestPractices : []);
+          : useFallback && Array.isArray(staticDept?.bestPractices)
+            ? staticDept.bestPractices
+            : [];
 
         if (rawBestPractices.length > 0) {
           setBestPractices(rawBestPractices.map((b: any, i: number) => ({
@@ -873,9 +897,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 10. Certificate Courses - 9 cols
-        const rawCertCourses = (Array.isArray(effective.certificateCourses) && effective.certificateCourses.length > 0)
+        const rawCertCourses = Array.isArray(effective.certificateCourses)
           ? effective.certificateCourses
-          : (Array.isArray(staticDept?.certificateCourses) ? staticDept.certificateCourses : []);
+          : useFallback && Array.isArray(staticDept?.certificateCourses)
+            ? staticDept.certificateCourses
+            : [];
 
         if (rawCertCourses.length > 0) {
           setCertificateCourses(rawCertCourses.map((c: any, i: number) => ({
@@ -894,13 +920,15 @@ export function DepartmentUpdateForm() {
         }
 
         // 11. Activities - 6 cols
-        const acts = (Array.isArray(effective.activities) && effective.activities.length > 0)
+        const acts = Array.isArray(effective.activities)
           ? effective.activities
-          : (Array.isArray(effective.activitiesList) && effective.activitiesList.length > 0)
+          : Array.isArray(effective.activitiesList)
             ? effective.activitiesList
-            : (Array.isArray(staticDept?.activities) && staticDept.activities.length > 0)
+            : useFallback && Array.isArray(staticDept?.activities)
               ? staticDept.activities
-              : (Array.isArray(staticDept?.activitiesList) ? staticDept.activitiesList : []);
+              : useFallback && Array.isArray(staticDept?.activitiesList)
+                ? staticDept.activitiesList
+                : [];
 
         if (Array.isArray(acts) && acts.length > 0) {
           setActivities(acts.map((a: any, i: number) => ({
@@ -918,9 +946,11 @@ export function DepartmentUpdateForm() {
         // 12. Student External Achievements - 10 cols
         if (isLanguageWing) {
           const staticAchievements = staticDept?.achievements || staticDept?.studentAchievements || [];
-          const sourceAchievements = (Array.isArray(effective.studentAchievements) && effective.studentAchievements.length > 0)
+          const sourceAchievements = Array.isArray(effective.studentAchievements)
             ? effective.studentAchievements
-            : staticAchievements;
+            : useFallback
+              ? staticAchievements
+              : [];
 
           if (Array.isArray(sourceAchievements) && sourceAchievements.length > 0) {
             setStudentAchievements(sourceAchievements.map((s: any, i: number) => ({
@@ -940,11 +970,13 @@ export function DepartmentUpdateForm() {
             setStudentAchievements([]);
           }
         } else {
-          const rawAchievements = (Array.isArray(effective.studentAchievements) && effective.studentAchievements.length > 0)
+          const rawAchievements = Array.isArray(effective.studentAchievements)
             ? effective.studentAchievements
-            : (Array.isArray(staticDept?.studentAchievements) && staticDept.studentAchievements.length > 0)
+            : useFallback && Array.isArray(staticDept?.studentAchievements)
               ? staticDept.studentAchievements
-              : (Array.isArray(staticDept?.achievements) ? staticDept.achievements : []);
+              : useFallback && Array.isArray(staticDept?.achievements)
+                ? staticDept.achievements
+                : [];
 
           if (rawAchievements.length > 0) {
             setStudentAchievements(rawAchievements.map((s: any, i: number) => ({
@@ -965,13 +997,15 @@ export function DepartmentUpdateForm() {
         }
 
         // 13. Annual Reports - 5 cols
-        const reports = (Array.isArray(effective.annualReports) && effective.annualReports.length > 0)
+        const reports = Array.isArray(effective.annualReports)
           ? effective.annualReports
-          : (Array.isArray(effective.activitiesSummary) && effective.activitiesSummary.length > 0)
+          : Array.isArray(effective.activitiesSummary)
             ? effective.activitiesSummary
-            : (Array.isArray(staticDept?.annualReports) && staticDept.annualReports.length > 0)
+            : useFallback && Array.isArray(staticDept?.annualReports)
               ? staticDept.annualReports
-              : (Array.isArray(staticDept?.activitiesSummary) ? staticDept.activitiesSummary : []);
+              : useFallback && Array.isArray(staticDept?.activitiesSummary)
+                ? staticDept.activitiesSummary
+                : [];
 
         if (Array.isArray(reports) && reports.length > 0) {
           setAnnualReports(reports.map((r: any, i: number) => ({
@@ -986,9 +1020,11 @@ export function DepartmentUpdateForm() {
         }
 
         // 14. Custom Tables
-        const rawCustom = (Array.isArray(effective.customTables) && effective.customTables.length > 0)
+        const rawCustom = Array.isArray(effective.customTables)
           ? effective.customTables
-          : (Array.isArray(staticDept?.customTables) ? staticDept.customTables : []);
+          : useFallback && Array.isArray(staticDept?.customTables)
+            ? staticDept.customTables
+            : [];
 
         if (rawCustom.length > 0) {
           setCustomTables(rawCustom.map((t: any, idx: number) => ({
@@ -1007,13 +1043,16 @@ export function DepartmentUpdateForm() {
         }
 
         // 15. Gallery
-        const rawGallery = (Array.isArray(effective.gallery) && effective.gallery.length > 0)
+        const rawGallery = Array.isArray(effective.gallery)
           ? effective.gallery
-          : (Array.isArray(staticDept?.gallery) ? staticDept.gallery : []);
+          : useFallback && Array.isArray(staticDept?.gallery)
+            ? staticDept.gallery
+            : [];
 
         setGallery(rawGallery.map((g: any) => ({
           ...g,
           url: g.image?.asset?.url || g.url || "",
+          assetId: g.assetId || g.image?.asset?._ref || undefined,
           year: g.year || "2025–2026",
           title: g.title || "",
           date: g.date || "",
@@ -1080,7 +1119,8 @@ export function DepartmentUpdateForm() {
       year: g.year || "2025–2026",
       title: g.title || "",
       date: g.date || "",
-      url: g.url || ""
+      url: g.url || "",
+      ...(g.assetId ? { assetId: g.assetId } : {})
     }));
 
     const sanitizedCustomTables = customTables.map(t => ({
@@ -1098,6 +1138,7 @@ export function DepartmentUpdateForm() {
     const documentData = {
       _id: selectedDeptId,
       _type: "department",
+      preserveOtherFields: isLanguageWing,
       name: activeDept?.name || "Department",
       slug: { _type: "slug", current: selectedDeptId },
       established,

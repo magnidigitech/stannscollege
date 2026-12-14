@@ -140,6 +140,10 @@ const DEFAULT_PLACEMENTS_DATA = {
   skillTrainingPdfUrl: "/documents/DefaultFile_1.pdf",
   apssdcSupportAreas: [...apssdcSupportAreas],
   apssdcPdfUrl: "/documents/DefaultFile_1.pdf",
+  apssdcReports: [
+    { year: "2025-2026", title: "APSSDC Activity Report 2025–2026", fileUrl: "/documents/placements/Placement Cell Annual Report 2025-2026.pdf" },
+    { year: "2024-2025", title: "APSSDC Activity Report 2024–2025", fileUrl: "/documents/placements/Placement Cell Annual Report 2024-2025.pdf" }
+  ],
   internshipReports: [
     { year: "2025-2026", title: "Internships & Industry Exposure 2025–2026 Report", fileUrl: "/documents/DefaultFile_1.pdf" },
     { year: "2024-2025", title: "Internships & Industry Exposure 2024–2025 Report", fileUrl: "/documents/DefaultFile_1.pdf" }
@@ -190,6 +194,7 @@ export async function GET(req: NextRequest) {
       skillTrainingPdfUrl,
       apssdcSupportAreas,
       apssdcPdfUrl,
+      apssdcReports,
       internshipReports,
       internshipGalleries,
       internshipAlbums,
@@ -272,6 +277,7 @@ export async function POST(req: NextRequest) {
       skillTrainingPdfUrl: body.skillTrainingPdfUrl ?? DEFAULT_PLACEMENTS_DATA.skillTrainingPdfUrl,
       apssdcSupportAreas: body.apssdcSupportAreas ?? DEFAULT_PLACEMENTS_DATA.apssdcSupportAreas,
       apssdcPdfUrl: body.apssdcPdfUrl ?? DEFAULT_PLACEMENTS_DATA.apssdcPdfUrl,
+      apssdcReports: body.apssdcReports ?? DEFAULT_PLACEMENTS_DATA.apssdcReports,
       internshipReports: body.internshipReports ?? DEFAULT_PLACEMENTS_DATA.internshipReports,
       internshipGalleries: body.internshipGalleries ?? DEFAULT_PLACEMENTS_DATA.internshipGalleries,
       internshipAlbums: Array.isArray(body.internshipAlbums) ? body.internshipAlbums : DEFAULT_PLACEMENTS_DATA.internshipAlbums,

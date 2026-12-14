@@ -785,10 +785,7 @@ export function AdmissionsManager({
                   programme: "",
 
                   eligibilityCriteria: "",
-
                   streamBadge: "",
-
-                  preferredStream: "",
 
                 });
 
@@ -853,16 +850,6 @@ export function AdmissionsManager({
                         <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold border border-slate-200">
 
                           {item.streamBadge}
-
-                        </span>
-
-                      )}
-
-                      {item.preferredStream && (
-
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">
-
-                          ✓ {item.preferredStream}
 
                         </span>
 
@@ -1379,22 +1366,33 @@ export function AdmissionsManager({
               </div>
 
             </div>
-
             {/* Pamphlet 1 */}
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
 
                 <span className="text-xs font-black uppercase text-amber-700">Flyer 1</span>
 
-                <h4 className="font-outfit font-black text-base text-slate-800">
+                <input
 
-                  Overview Pamphlet Image
+                  type="text"
 
-                </h4>
+                  value={data.documents?.pamphlet1Title ?? "Overview Pamphlet Image"}
 
-                <p className="text-slate-600 text-xs truncate">{data.documents?.pamphlet1 || "None"}</p>
+                  onChange={(e) =>
+
+                    setData({ ...data, documents: { ...(data.documents || {}), pamphlet1Title: e.target.value } })
+
+                  }
+
+                  placeholder="Flyer 1 Title"
+
+                  className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-800"
+
+                />
+
+                <p className="text-slate-600 text-xs truncate">{data.documents?.pamphlet1 || "Will be updated soon (none uploaded)"}</p>
 
               </div>
 
@@ -1402,19 +1400,25 @@ export function AdmissionsManager({
 
                 <button
 
+                  type="button"
+
+                  disabled={!data.documents?.pamphlet1}
+
                   onClick={() =>
+
+                    data.documents?.pamphlet1 &&
 
                     setPreviewFile({
 
                       url: data.documents.pamphlet1,
 
-                      title: "Pamphlet 1 Preview",
+                      title: data.documents.pamphlet1Title || "Pamphlet 1 Preview",
 
                     })
 
                   }
 
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
 
                 >
 
@@ -1444,6 +1448,32 @@ export function AdmissionsManager({
 
                 </label>
 
+                {data.documents?.pamphlet1 && (
+
+                  <button
+
+                    type="button"
+
+                    onClick={() =>
+
+                      setData({ ...data, documents: { ...(data.documents || {}), pamphlet1: "" } })
+
+                    }
+
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer"
+
+                    title="Clear Flyer 1"
+
+                  >
+
+                    <Trash2 className="h-3.5 w-3.5" />
+
+                    <span>Clear</span>
+
+                  </button>
+
+                )}
+
               </div>
 
             </div>
@@ -1452,17 +1482,29 @@ export function AdmissionsManager({
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
 
                 <span className="text-xs font-black uppercase text-emerald-700">Flyer 2</span>
 
-                <h4 className="font-outfit font-black text-base text-slate-800">
+                <input
 
-                  Highlights &amp; Placements Flyer
+                  type="text"
 
-                </h4>
+                  value={data.documents?.pamphlet2Title ?? "Highlights & Placements Flyer"}
 
-                <p className="text-slate-600 text-xs truncate">{data.documents?.pamphlet2 || "None"}</p>
+                  onChange={(e) =>
+
+                    setData({ ...data, documents: { ...(data.documents || {}), pamphlet2Title: e.target.value } })
+
+                  }
+
+                  placeholder="Flyer 2 Title"
+
+                  className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-800"
+
+                />
+
+                <p className="text-slate-600 text-xs truncate">{data.documents?.pamphlet2 || "Will be updated soon (none uploaded)"}</p>
 
               </div>
 
@@ -1470,19 +1512,25 @@ export function AdmissionsManager({
 
                 <button
 
+                  type="button"
+
+                  disabled={!data.documents?.pamphlet2}
+
                   onClick={() =>
+
+                    data.documents?.pamphlet2 &&
 
                     setPreviewFile({
 
                       url: data.documents.pamphlet2,
 
-                      title: "Pamphlet 2 Preview",
+                      title: data.documents.pamphlet2Title || "Pamphlet 2 Preview",
 
                     })
 
                   }
 
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
 
                 >
 
@@ -1511,6 +1559,32 @@ export function AdmissionsManager({
                   />
 
                 </label>
+
+                {data.documents?.pamphlet2 && (
+
+                  <button
+
+                    type="button"
+
+                    onClick={() =>
+
+                      setData({ ...data, documents: { ...(data.documents || {}), pamphlet2: "" } })
+
+                    }
+
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer"
+
+                    title="Clear Flyer 2"
+
+                  >
+
+                    <Trash2 className="h-3.5 w-3.5" />
+
+                    <span>Clear</span>
+
+                  </button>
+
+                )}
 
               </div>
 
@@ -1549,14 +1623,37 @@ export function AdmissionsManager({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
             <div className="flex flex-col gap-4">
 
-              <h4 className="font-outfit font-bold text-sm text-slate-800">Phone Numbers &amp; Helplines</h4>
+              <div className="flex items-center justify-between">
+
+                <h4 className="font-outfit font-bold text-sm text-slate-800">Phone Numbers &amp; Helplines</h4>
+
+                <button
+
+                  type="button"
+
+                  onClick={() => {
+
+                    const updated = [...(data.deskInfo?.phoneNumbers || []), { label: "Helpline", number: "", tel: "" }];
+
+                    setData({ ...data, deskInfo: { ...(data.deskInfo || {}), phoneNumbers: updated } });
+
+                  }}
+
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#002147] text-white text-xs font-bold cursor-pointer"
+
+                >
+
+                  <Plus className="h-3.5 w-3.5" /> Add Phone
+
+                </button>
+
+              </div>
 
               {data.deskInfo?.phoneNumbers?.map((p: any, idx: number) => (
 
-                <div key={idx} className="flex items-center gap-3">
+                <div key={idx} className="flex items-center gap-2">
 
                   <input
 
@@ -1568,7 +1665,7 @@ export function AdmissionsManager({
 
                       const updated = [...data.deskInfo.phoneNumbers];
 
-                      updated[idx].label = e.target.value;
+                      updated[idx] = { ...updated[idx], label: e.target.value };
 
                       setData({ ...data, deskInfo: { ...data.deskInfo, phoneNumbers: updated } });
 
@@ -1590,9 +1687,15 @@ export function AdmissionsManager({
 
                       const updated = [...data.deskInfo.phoneNumbers];
 
-                      updated[idx].number = e.target.value;
+                      updated[idx] = {
 
-                      updated[idx].tel = "+91" + e.target.value.replace(/[^0-9]/g, "");
+                        ...updated[idx],
+
+                        number: e.target.value,
+
+                        tel: "+91" + e.target.value.replace(/[^0-9]/g, ""),
+
+                      };
 
                       setData({ ...data, deskInfo: { ...data.deskInfo, phoneNumbers: updated } });
 
@@ -1600,9 +1703,31 @@ export function AdmissionsManager({
 
                     placeholder="Phone number"
 
-                    className="w-2/3 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"
+                    className="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"
 
                   />
+
+                  <button
+
+                    type="button"
+
+                    onClick={() => {
+
+                      const updated = data.deskInfo.phoneNumbers.filter((_: any, i: number) => i !== idx);
+
+                      setData({ ...data, deskInfo: { ...data.deskInfo, phoneNumbers: updated } });
+
+                    }}
+
+                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer shrink-0"
+
+                    title="Remove Phone"
+
+                  >
+
+                    <Trash2 className="h-3.5 w-3.5" />
+
+                  </button>
 
                 </div>
 
@@ -1612,11 +1737,35 @@ export function AdmissionsManager({
 
             <div className="flex flex-col gap-4">
 
-              <h4 className="font-outfit font-bold text-sm text-slate-800">Email Channels</h4>
+              <div className="flex items-center justify-between">
+
+                <h4 className="font-outfit font-bold text-sm text-slate-800">Email Channels</h4>
+
+                <button
+
+                  type="button"
+
+                  onClick={() => {
+
+                    const updated = [...(data.deskInfo?.emails || []), { label: "Admissions", email: "" }];
+
+                    setData({ ...data, deskInfo: { ...(data.deskInfo || {}), emails: updated } });
+
+                  }}
+
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#002147] text-white text-xs font-bold cursor-pointer"
+
+                >
+
+                  <Plus className="h-3.5 w-3.5" /> Add Email
+
+                </button>
+
+              </div>
 
               {data.deskInfo?.emails?.map((e: any, idx: number) => (
 
-                <div key={idx} className="flex items-center gap-3">
+                <div key={idx} className="flex items-center gap-2">
 
                   <input
 
@@ -1628,7 +1777,7 @@ export function AdmissionsManager({
 
                       const updated = [...data.deskInfo.emails];
 
-                      updated[idx].label = ev.target.value;
+                      updated[idx] = { ...updated[idx], label: ev.target.value };
 
                       setData({ ...data, deskInfo: { ...data.deskInfo, emails: updated } });
 
@@ -1650,7 +1799,7 @@ export function AdmissionsManager({
 
                       const updated = [...data.deskInfo.emails];
 
-                      updated[idx].email = ev.target.value;
+                      updated[idx] = { ...updated[idx], email: ev.target.value };
 
                       setData({ ...data, deskInfo: { ...data.deskInfo, emails: updated } });
 
@@ -1658,9 +1807,31 @@ export function AdmissionsManager({
 
                     placeholder="Email address"
 
-                    className="w-2/3 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"
+                    className="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"
 
                   />
+
+                  <button
+
+                    type="button"
+
+                    onClick={() => {
+
+                      const updated = data.deskInfo.emails.filter((_: any, i: number) => i !== idx);
+
+                      setData({ ...data, deskInfo: { ...data.deskInfo, emails: updated } });
+
+                    }}
+
+                    className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer shrink-0"
+
+                    title="Remove Email"
+
+                  >
+
+                    <Trash2 className="h-3.5 w-3.5" />
+
+                  </button>
 
                 </div>
 
@@ -2149,26 +2320,6 @@ export function AdmissionsManager({
                       onChange={(e) => setEditingItem({ ...editingItem, streamBadge: e.target.value })}
 
                       placeholder="e.g. CEC / MEC / MPC / BiPC / Vocational"
-
-                      className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
-
-                    />
-
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-
-                    <label className="font-bold text-slate-700">Preferred Stream Tag</label>
-
-                    <input
-
-                      type="text"
-
-                      value={editingItem.preferredStream || ""}
-
-                      onChange={(e) => setEditingItem({ ...editingItem, preferredStream: e.target.value })}
-
-                      placeholder="e.g. Commerce background is preferred but not mandatory"
 
                       className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
 

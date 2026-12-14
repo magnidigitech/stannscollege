@@ -31,32 +31,32 @@ export function ExaminationEvaluationRenderer({ subSlug, data: incomingData }: E
   const topicsList = [
     {
       slug: "examination-system",
-      title: ee?.examinationSystem?.title || fallback.examinationSystem.title,
-      summary: ee?.examinationSystem?.summary || fallback.examinationSystem.summary,
+      title: ee?.examinationSystem?.title ?? fallback.examinationSystem.title,
+      summary: ee?.examinationSystem?.summary ?? fallback.examinationSystem.summary,
       icon: Layers
     },
     {
       slug: "continuous-internal-assessment",
-      title: ee?.continuousInternalAssessment?.title || fallback.continuousInternalAssessment.title,
-      summary: ee?.continuousInternalAssessment?.summary || fallback.continuousInternalAssessment.summary,
+      title: ee?.continuousInternalAssessment?.title ?? fallback.continuousInternalAssessment.title,
+      summary: ee?.continuousInternalAssessment?.summary ?? fallback.continuousInternalAssessment.summary,
       icon: Award
     },
     {
       slug: "university-examinations",
-      title: ee?.universityExaminations?.title || fallback.universityExaminations.title,
-      summary: ee?.universityExaminations?.summary || fallback.universityExaminations.summary,
+      title: ee?.universityExaminations?.title ?? fallback.universityExaminations.title,
+      summary: ee?.universityExaminations?.summary ?? fallback.universityExaminations.summary,
       icon: ShieldCheck
     },
     {
       slug: "results-performance",
-      title: ee?.resultsPerformance?.title || fallback.resultsPerformance.title,
-      summary: ee?.resultsPerformance?.summary || fallback.resultsPerformance.summary,
+      title: ee?.resultsPerformance?.title ?? fallback.resultsPerformance.title,
+      summary: ee?.resultsPerformance?.summary ?? fallback.resultsPerformance.summary,
       icon: BarChart3
     },
     {
       slug: "examination-regulations",
-      title: ee?.examinationRegulations?.title || fallback.examinationRegulations.title,
-      summary: ee?.examinationRegulations?.summary || fallback.examinationRegulations.summary,
+      title: ee?.examinationRegulations?.title ?? fallback.examinationRegulations.title,
+      summary: ee?.examinationRegulations?.summary ?? fallback.examinationRegulations.summary,
       icon: Scale
     }
   ];

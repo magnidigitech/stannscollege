@@ -140,14 +140,55 @@ const ALUMNI_SIDEBAR_CATEGORIES: SidebarCategory[] = [
   }
 ];
 
-export default function AlumniPage() {
-  const [data, setData] = useState<any>(DEFAULT_ALUMNI_DATA);
-  const [galleryFolders, setGalleryFolders] = useState<any[]>([]);
+const ALUMNI_SLUG_MAP: Record<string, string> = {
+  "about": "sec-about",
+  "about-alumni": "sec-about",
+  "committee": "sec-committee",
+  "association": "sec-association",
+  "registered-association": "sec-association",
+  "contributions": "sec-contributions",
+  "network": "sec-network",
+  "register": "sec-network-join",
+  "pride": "sec-network-pride",
+  "voices": "sec-network-voices",
+  "feedback": "sec-feedback",
+  "events": "sec-events",
+  "alumni-day": "sec-events",
+  "reunion": "sec-events",
+  "gallery": "sec-gallery",
+  "media": "sec-gallery",
+  "contact": "sec-contact",
+};
+
+export default function AlumniPage({
+  initialData,
+  initialGallery,
+  targetSlug = "",
+}: {
+  initialData?: any;
+  initialGallery?: any[];
+  targetSlug?: string;
+}) {
+  const [data, setData] = useState<any>(initialData || DEFAULT_ALUMNI_DATA);
+  const [galleryFolders, setGalleryFolders] = useState<any[]>(initialGallery || []);
   const [selectedFolderSlug, setSelectedFolderSlug] = useState<string>("all");
   const [photoDisplayLimit, setPhotoDisplayLimit] = useState<number>(24);
   const [lightboxPhoto, setLightboxPhoto] = useState<{ url: string; caption?: string; folderName?: string; index: number; total: number } | null>(null);
-  const [activeSectionId, setActiveSectionId] = useState<string>("sec-about");
+  const [activeSectionId, setActiveSectionId] = useState<string>(
+    ALUMNI_SLUG_MAP[targetSlug] || "sec-about"
+  );
   const [previewPdf, setPreviewPdf] = useState<{ url: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!targetSlug) return;
+    const targetId = ALUMNI_SLUG_MAP[targetSlug] || targetSlug;
+    setActiveSectionId(targetId);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [targetSlug]);
 
   useEffect(() => {
     async function loadData() {
@@ -166,8 +207,10 @@ export default function AlumniPage() {
         console.error("Error loading alumni data from Sanity:", err);
       }
     }
-    loadData();
-  }, []);
+    if (!initialData) {
+      loadData();
+    }
+  }, [initialData]);
 
   // Compute all photos flattened and filtered photos
   const allPhotos = React.useMemo(() => {
@@ -221,9 +264,13 @@ export default function AlumniPage() {
     openPdfViewer(url, title || "Alumni Document");
   };
 
-  const registrationLink = data.registrationFormUrl || "https://forms.gle/7QMzJvrAsYVT3YZd7";
-  const feedbackLink = data.feedbackFormUrl || data.googleFormUrl || "https://docs.google.com/forms/d/e/1FAIpQLSe52erMvj2dXnaAFjDBYV8k024E-y5fQASyPubzMn_WzFNwzw/viewform";
-  const googleFormLink = feedbackLink;
+  const isLiveSanity = Boolean(data?._isLiveSanity);
+  const registrationLink = isLiveSanity
+    ? (data.registrationFormUrl ?? "")
+    : (data.registrationFormUrl || "https://forms.gle/7QMzJvrAsYVT3YZd7");
+  const feedbackLink = isLiveSanity
+    ? (data.feedbackFormUrl || data.googleFormUrl || "")
+    : (data.feedbackFormUrl || data.googleFormUrl || "https://docs.google.com/forms/d/e/1FAIpQLSe52erMvj2dXnaAFjDBYV8k024E-y5fQASyPubzMn_WzFNwzw/viewform");
 
   // Modals for Section 5 (Pride Alumni & Voices), Section 7 (Events & Meets), and Section 8 (Videos)
   const [eventsModalOpen, setEventsModalOpen] = useState(false);
@@ -546,7 +593,7 @@ export default function AlumniPage() {
                           <p className="text-xs text-blue-900/70 font-medium">Institutional leadership, faculty representatives, alumni leaders &amp; student delegates</p>
                         </div>
                         <span className="px-3 py-1 bg-white text-blue-900 border border-blue-200 rounded-xl text-xs font-bold w-fit shadow-2xs">
-                          {data.committeeMembers?.length || 11} Members
+                          {data.committeeMembers?.length ?? 0} Members
                         </span>
                       </div>
 
@@ -561,23 +608,29 @@ export default function AlumniPage() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {(data.committeeMembers || []).map((mem: any, idx: number) => (
-                              <tr key={mem._key || idx} className="hover:bg-blue-50/40 transition-colors">
-                                <td className="py-3 px-4 font-bold text-slate-900 text-center">{mem.sNo || idx + 1}</td>
-                                <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{mem.name || "—"}</td>
-                                <td className="py-3 px-4 text-slate-700">{mem.designation}</td>
-                                <td className="py-3 px-4 text-right whitespace-nowrap">
-                                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
-                                    mem.role === "Chairperson" ? "bg-amber-50 text-amber-900 border-amber-200" :
-                                    mem.role === "Convener" ? "bg-blue-50 text-blue-900 border-blue-200" :
-                                    mem.role === "Co-Convener" ? "bg-indigo-50 text-indigo-900 border-indigo-200" :
-                                    "bg-slate-100 text-slate-700 border-slate-200"
-                                  }`}>
-                                    {mem.role}
-                                  </span>
-                                </td>
+                            {(data.committeeMembers || []).length === 0 ? (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">Will be updated soon</td>
                               </tr>
-                            ))}
+                            ) : (
+                              (data.committeeMembers || []).map((mem: any, idx: number) => (
+                                <tr key={mem._key || idx} className="hover:bg-blue-50/40 transition-colors">
+                                  <td className="py-3 px-4 font-bold text-slate-900 text-center">{mem.sNo || idx + 1}</td>
+                                  <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{mem.name || "—"}</td>
+                                  <td className="py-3 px-4 text-slate-700">{mem.designation}</td>
+                                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                                      mem.role === "Chairperson" ? "bg-amber-50 text-amber-900 border-amber-200" :
+                                      mem.role === "Convener" ? "bg-blue-50 text-blue-900 border-blue-200" :
+                                      mem.role === "Co-Convener" ? "bg-indigo-50 text-indigo-900 border-indigo-200" :
+                                      "bg-slate-100 text-slate-700 border-slate-200"
+                                    }`}>
+                                      {mem.role}
+                                    </span>
+                                  </td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -667,21 +720,41 @@ export default function AlumniPage() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {(data.committeeReports || []).map((rep: any, idx: number) => (
-                              <tr key={rep._key || idx} className="hover:bg-blue-50/40 transition-colors">
-                                <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{rep.year}</td>
-                                <td className="py-3 px-4 font-medium text-slate-800">{rep.title}</td>
-                                <td className="py-3 px-4 text-right whitespace-nowrap">
-                                  <button
-                                    onClick={() => openPdf(rep.fileUrl, rep.title)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                                  >
-                                    <Eye className="h-3.5 w-3.5" />
-                                    <span>View PDF</span>
-                                  </button>
-                                </td>
+                            {(data.committeeReports || []).length === 0 ? (
+                              <tr>
+                                <td colSpan={3} className="py-6 px-4 text-center text-slate-400 italic">Will be updated soon</td>
                               </tr>
-                            ))}
+                            ) : (
+                              (data.committeeReports || []).map((rep: any, idx: number) => (
+                                <tr key={rep._key || idx} className="hover:bg-blue-50/40 transition-colors">
+                                  <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{rep.year}</td>
+                                  <td className="py-3 px-4 font-medium text-slate-800">{rep.title}</td>
+                                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                                    {rep.fileUrl ? (
+                                      <button
+                                        onClick={() => openPdf(rep.fileUrl, rep.title)}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                      >
+                                        <Eye className="h-3.5 w-3.5" />
+                                        <span>View PDF</span>
+                                      </button>
+                                    ) : rep.redirectUrl ? (
+                                      <a
+                                        href={rep.redirectUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+                                      >
+                                        <ExternalLink className="h-3.5 w-3.5" />
+                                        <span>Open Link</span>
+                                      </a>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -781,7 +854,7 @@ export default function AlumniPage() {
                           <p className="text-xs text-blue-900/70 font-medium">Elected office bearers and governing body members</p>
                         </div>
                         <span className="px-3 py-1 bg-white text-indigo-900 border border-indigo-200 rounded-xl text-xs font-bold shadow-2xs">
-                          {data.associationOfficeBearers?.length || 7} Bearers
+                          {data.associationOfficeBearers?.length ?? 0} Bearers
                         </span>
                       </div>
 
@@ -796,18 +869,24 @@ export default function AlumniPage() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {(data.associationOfficeBearers || []).map((ob: any, idx: number) => (
-                              <tr key={ob._key || idx} className="hover:bg-blue-50/40 transition-colors">
-                                <td className="py-3 px-4 font-bold text-slate-900 text-center">{ob.sNo || idx + 1}</td>
-                                <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{ob.name}</td>
-                                <td className="py-3 px-4">
-                                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200">
-                                    {ob.designation}
-                                  </span>
-                                </td>
-                                <td className="py-3 px-4 text-right text-slate-700">{ob.occupation}</td>
+                            {(data.associationOfficeBearers || []).length === 0 ? (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">Will be updated soon</td>
                               </tr>
-                            ))}
+                            ) : (
+                              (data.associationOfficeBearers || []).map((ob: any, idx: number) => (
+                                <tr key={ob._key || idx} className="hover:bg-blue-50/40 transition-colors">
+                                  <td className="py-3 px-4 font-bold text-slate-900 text-center">{ob.sNo || idx + 1}</td>
+                                  <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{ob.name}</td>
+                                  <td className="py-3 px-4">
+                                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200">
+                                      {ob.designation}
+                                    </span>
+                                  </td>
+                                  <td className="py-3 px-4 text-right text-slate-700">{ob.occupation}</td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -838,21 +917,41 @@ export default function AlumniPage() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {(data.statutoryDocuments || []).map((doc: any, idx: number) => (
-                              <tr key={doc._key || idx} className="hover:bg-blue-50/40 transition-colors">
-                                <td className="py-3 px-4 font-bold text-slate-900 text-center">{doc.sNo || idx + 1}</td>
-                                <td className="py-3 px-4 font-bold text-slate-900">{doc.documentTitle}</td>
-                                <td className="py-3 px-4 text-right whitespace-nowrap">
-                                  <button
-                                    onClick={() => openPdf(doc.fileUrl, doc.documentTitle)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                                  >
-                                    <Eye className="h-3.5 w-3.5" />
-                                    <span>View PDF</span>
-                                  </button>
-                                </td>
+                            {(data.statutoryDocuments || []).length === 0 ? (
+                              <tr>
+                                <td colSpan={3} className="py-6 px-4 text-center text-slate-400 italic">Will be updated soon</td>
                               </tr>
-                            ))}
+                            ) : (
+                              (data.statutoryDocuments || []).map((doc: any, idx: number) => (
+                                <tr key={doc._key || idx} className="hover:bg-blue-50/40 transition-colors">
+                                  <td className="py-3 px-4 font-bold text-slate-900 text-center">{doc.sNo || idx + 1}</td>
+                                  <td className="py-3 px-4 font-bold text-slate-900">{doc.documentTitle}</td>
+                                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                                    {doc.fileUrl ? (
+                                      <button
+                                        onClick={() => openPdf(doc.fileUrl, doc.documentTitle)}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                      >
+                                        <Eye className="h-3.5 w-3.5" />
+                                        <span>View PDF</span>
+                                      </button>
+                                    ) : doc.redirectUrl ? (
+                                      <a
+                                        href={doc.redirectUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+                                      >
+                                        <ExternalLink className="h-3.5 w-3.5" />
+                                        <span>Open Link</span>
+                                      </a>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -920,7 +1019,7 @@ export default function AlumniPage() {
                           <p className="text-xs text-blue-900/70 font-medium">Record of alumni workshops, guest lectures, and student mentoring sessions</p>
                         </div>
                         <span className="px-3 py-1 bg-white text-emerald-900 border border-emerald-200 rounded-xl text-xs font-bold w-fit shadow-2xs">
-                          {data.contributionsRegister?.length || 3} Events Documented
+                          {data.contributionsRegister?.length ?? 0} Events Documented
                         </span>
                       </div>
 
@@ -939,30 +1038,50 @@ export default function AlumniPage() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 font-medium">
-                            {(data.contributionsRegister || []).map((row: any, idx: number) => (
-                              <tr key={row._key || idx} className="hover:bg-blue-50/40 transition-colors">
-                                <td className="py-3 px-4 font-bold text-slate-900 text-center">{row.sNo || idx + 1}</td>
-                                <td className="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
-                                <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{row.alumniName}</td>
-                                <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{row.programmeBatch}</td>
-                                <td className="py-3 px-4 text-slate-800 min-w-[220px]">{row.activity}</td>
-                                <td className="py-3 px-4 whitespace-nowrap">
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                    {row.natureOfSupport}
-                                  </span>
-                                </td>
-                                <td className="py-3 px-4 font-bold text-center font-mono text-slate-900">{row.beneficiaries}</td>
-                                <td className="py-3 px-4 text-right whitespace-nowrap">
-                                  <button
-                                    onClick={() => openPdf(row.fileUrl, `${row.alumniName} - ${row.activity}`)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
-                                  >
-                                    <Eye className="h-3.5 w-3.5" />
-                                    <span>View Evidence</span>
-                                  </button>
-                                </td>
+                            {(data.contributionsRegister || []).length === 0 ? (
+                              <tr>
+                                <td colSpan={8} className="py-6 px-4 text-center text-slate-400 italic">Will be updated soon</td>
                               </tr>
-                            ))}
+                            ) : (
+                              (data.contributionsRegister || []).map((row: any, idx: number) => (
+                                <tr key={row._key || idx} className="hover:bg-blue-50/40 transition-colors">
+                                  <td className="py-3 px-4 font-bold text-slate-900 text-center">{row.sNo || idx + 1}</td>
+                                  <td className="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">{row.date}</td>
+                                  <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{row.alumniName}</td>
+                                  <td className="py-3 px-4 text-slate-600 whitespace-nowrap">{row.programmeBatch}</td>
+                                  <td className="py-3 px-4 text-slate-800 min-w-[220px]">{row.activity}</td>
+                                  <td className="py-3 px-4 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                      {row.natureOfSupport}
+                                    </span>
+                                  </td>
+                                  <td className="py-3 px-4 font-bold text-center font-mono text-slate-900">{row.beneficiaries}</td>
+                                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                                    {row.fileUrl ? (
+                                      <button
+                                        onClick={() => openPdf(row.fileUrl, `${row.alumniName} - ${row.activity}`)}
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+                                      >
+                                        <Eye className="h-3.5 w-3.5" />
+                                        <span>View Evidence</span>
+                                      </button>
+                                    ) : row.redirectUrl ? (
+                                      <a
+                                        href={row.redirectUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#002147] hover:bg-blue-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+                                      >
+                                        <ExternalLink className="h-3.5 w-3.5" />
+                                        <span>Open Link</span>
+                                      </a>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -1021,15 +1140,21 @@ export default function AlumniPage() {
                           All former students of St. Ann’s College for Women who are interested in staying connected with the College and the Alumni Association are invited to register themselves. Your participation helps strengthen the network and creates opportunities for interaction, mentoring, career guidance and institutional engagement.
                         </p>
                       </div>
-                      <a
-                        href={registrationLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#002147] hover:bg-blue-900 text-white rounded-2xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all shrink-0 cursor-pointer"
-                      >
-                        <span>Register as Alumni</span>
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
+                      {registrationLink ? (
+                        <a
+                          href={registrationLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#002147] hover:bg-blue-900 text-white rounded-2xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all shrink-0 cursor-pointer"
+                        >
+                          <span>Register as Alumni</span>
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <span className="px-5 py-3 rounded-2xl bg-slate-100 text-slate-500 text-xs font-bold italic shrink-0">
+                          Registration link will be updated soon
+                        </span>
+                      )}
                     </div>
 
                     {/* 5.b Our Alumni – Our Pride (Max 3 Displayed Outside + View All Button) */}
@@ -1114,6 +1239,17 @@ export default function AlumniPage() {
                                           {alumnus.achievement}
                                         </p>
                                       </div>
+                                      {alumnus.redirectUrl && (
+                                        <a
+                                          href={alumnus.redirectUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-blue-950 pt-1"
+                                        >
+                                          <span>View Profile</span>
+                                          <ExternalLink className="h-3 w-3" />
+                                        </a>
+                                      )}
                                     </div>
                                   </div>
                                 );
@@ -1282,15 +1418,21 @@ export default function AlumniPage() {
                         <h4 className="font-outfit font-black text-base">Alumni Feedback &amp; Institutional Connect</h4>
                         <p className="text-blue-100 text-xs mt-0.5">Share your valuable feedback and recommendations with our IQAC &amp; Alumni Council.</p>
                       </div>
-                      <a
-                        href={feedbackLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow-xs transition-all shrink-0 inline-flex items-center gap-1.5"
-                      >
-                        <span>Connect &amp; Submit Feedback</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
+                      {feedbackLink ? (
+                        <a
+                          href={feedbackLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow-xs transition-all shrink-0 inline-flex items-center gap-1.5"
+                        >
+                          <span>Connect &amp; Submit Feedback</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="px-4 py-2 rounded-xl bg-white/10 text-blue-100 text-xs font-bold italic shrink-0">
+                          Feedback link will be updated soon
+                        </span>
+                      )}
                     </div>
 
                   </div>
@@ -2399,6 +2541,17 @@ export default function AlumniPage() {
                                 {alumnus.achievement}
                               </p>
                             </div>
+                            {alumnus.redirectUrl && (
+                              <a
+                                href={alumnus.redirectUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-blue-950 pt-1"
+                              >
+                                <span>View Profile</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            )}
                           </div>
                         </div>
                       );

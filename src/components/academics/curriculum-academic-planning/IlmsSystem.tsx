@@ -45,31 +45,9 @@ export function IlmsSystem({ data: incomingData }: IlmsSystemProps = {}) {
     return availableYears.includes("2025–2026") ? "2025–2026" : availableYears[0] || "2025–2026";
   });
 
-  // Filter reports by selected academic year; if empty for a year, provide the 10 standard slots
+  // Filter reports by selected academic year; return empty array when cleared
   const filteredReports = useMemo(() => {
-    const matched = (ilmsData?.reports || []).filter((r: any) => r.year === selectedYear);
-    if (matched.length > 0) return matched;
-
-    // Standard 10 document metrics template
-    const defaultTemplates = [
-      "ILMS Annual Report",
-      "ILMS Usage Statistics / Analytics Report",
-      "Course-wise ILMS / Digital Resource Details",
-      "Faculty Participation / Usage Report",
-      "Sample Digital Learning Resources",
-      "Sample Digital Learning Activities / Assessments",
-      "ILMS Orientation / Capacity-Building Record",
-      "Student Usage / Feedback Analysis",
-      "ILMS Screenshots / System Evidence",
-      "IQAC Review / Quality Enhancement Record"
-    ];
-
-    return defaultTemplates.map((title, idx) => ({
-      sNo: idx + 1,
-      title,
-      year: selectedYear,
-      docUrl: "/documents/DefaultFile_1.pdf"
-    }));
+    return (ilmsData?.reports || []).filter((r: any) => r.year === selectedYear);
   }, [ilmsData, selectedYear]);
 
   return (
@@ -195,30 +173,42 @@ export function IlmsSystem({ data: incomingData }: IlmsSystemProps = {}) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredReports.map((row: any, idx: number) => (
-                <tr
-                  key={row.sNo || idx}
-                  className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}
-                >
-                  <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">
-                    {row.sNo || idx + 1}
-                  </td>
-                  <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">
-                    {row.title}
-                  </td>
-                  <td className="py-3.5 px-4 text-center font-semibold">
-                    <button
-                      onClick={() => {
-                        setPreviewUrl(row.docUrl);
-                        setPreviewTitle(`${row.title} (${selectedYear})`);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View
-                    </button>
+              {filteredReports.length === 0 ? (
+                <tr>
+                  <td colSpan={3} className="py-8 text-center text-slate-500 font-medium italic">
+                    Will be updated soon
                   </td>
                 </tr>
-              ))}
+              ) : (
+                filteredReports.map((row: any, idx: number) => (
+                  <tr
+                    key={row.sNo || idx}
+                    className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}
+                  >
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">
+                      {row.sNo || idx + 1}
+                    </td>
+                    <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">
+                      {row.title}
+                    </td>
+                    <td className="py-3.5 px-4 text-center font-semibold">
+                      {row.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(row.docUrl);
+                            setPreviewTitle(`${row.title} (${selectedYear})`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

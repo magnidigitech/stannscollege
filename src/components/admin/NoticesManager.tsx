@@ -553,7 +553,11 @@ export default function NoticesManager() {
 
       const updated = [...(prev.documents || [])];
 
-      updated[index] = { ...updated[index], [field]: value };
+      updated[index] = {
+        ...updated[index],
+        [field]: value,
+        ...(field === "url" && value === "" ? { assetId: "", originalFilename: "" } : {}),
+      };
 
       return { ...prev, documents: updated };
 
@@ -2195,29 +2199,51 @@ export default function NoticesManager() {
 
                           </div>
 
-                          {/* Direct Document / PDF URL alternative */}
+                          {/* Uploaded File URL (read-only) */}
 
                           <div>
 
                             <label className="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">
 
-                              Or Enter Direct URL (Optional)
+                              Uploaded File URL
 
                             </label>
 
-                            <input
+                            <div className="flex items-center gap-1.5">
 
-                              type="url"
+                              <input
 
-                              placeholder="https://.../notice.pdf"
+                                type="url"
 
-                              value={doc.url || ""}
+                                readOnly
 
-                              onChange={(e) => handleUpdateDocument(idx, "url", e.target.value)}
+                                placeholder="Upload file using the button above"
 
-                              className="w-full px-2.5 py-1 bg-white rounded-lg border border-slate-200 text-xs font-mono text-slate-600 focus:ring-1 focus:ring-rose-500 focus:border-rose-500"
+                                value={doc.url || ""}
 
-                            />
+                                className="w-full px-2.5 py-1 bg-slate-100 rounded-lg border border-slate-200 text-xs font-mono text-slate-600 cursor-not-allowed"
+
+                              />
+
+                              {doc.url && (
+
+                                <button
+
+                                  type="button"
+
+                                  onClick={() => handleUpdateDocument(idx, "url", "")}
+
+                                  className="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold shrink-0 cursor-pointer"
+
+                                >
+
+                                  Clear
+
+                                </button>
+
+                              )}
+
+                            </div>
 
                           </div>
 

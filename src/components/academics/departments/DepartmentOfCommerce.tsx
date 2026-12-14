@@ -96,14 +96,8 @@ export function DepartmentOfCommerce() {
       if (yearMatch.length > 0) return yearMatch;
       return dynamicDept.curriculumDocuments;
     }
-    return [
-      { sNo: 1, particular: "Programme Structure & Curriculum", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 2, particular: "Programme Outcomes (POs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 3, particular: "Programme Specific Outcomes (PSOs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 4, particular: "Course Structure & Syllabus", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 5, particular: "Course Outcomes (COs)", documentUrl: "/documents/DefaultFile_1.pdf" },
-      { sNo: 6, particular: "CO–PO–PSO Mapping", documentUrl: "/documents/DefaultFile_1.pdf" }
-    ];
+    if (dynamicDept) return [];
+    return [];
   }, [dynamicDept, curriculumYear]);
 
   const defaultProgrammes = [
@@ -112,24 +106,27 @@ export function DepartmentOfCommerce() {
     { sNo: 3, name: "Bachelor of Business Administration (BBA)", intake: "-", counseling: "-", management: "-" }
   ];
 
-  // Safeguard: only use dynamic programmes if they have valid counseling/management fields and all rows
-  const hasValidDynamicProgrammes = Array.isArray(dynamicDept?.programmes) &&
-    dynamicDept.programmes.length >= 3 &&
-    dynamicDept.programmes.every((p: any) => p.counseling !== undefined && p.management !== undefined && p.counseling !== "");
-
+  const hasValidDynamicProgrammes = Array.isArray(dynamicDept?.programmes);
   const programmes = hasValidDynamicProgrammes ? dynamicDept.programmes : defaultProgrammes;
 
-
   const staticDept = academicsData.departments.find((d: any) => d.id === "department-of-commerce");
-  const overviewPdf = dynamicDept?.overviewDocUrl || staticDept?.overviewDocUrl || "/documents/DefaultFile_1.pdf";
+  const overviewPdf = dynamicDept
+    ? (dynamicDept.overviewDocUrl || "")
+    : (staticDept?.overviewDocUrl || "");
+  const introParagraph = dynamicDept?.description !== undefined
+    ? (dynamicDept.description || "")
+    : "The Department of Commerce is committed to imparting quality education in commerce, accounting, finance, taxation and business management. It aims to develop students' analytical, entrepreneurial, managerial and financial skills to meet the evolving demands of the business world. Through a balanced blend of theoretical knowledge and practical learning, the department promotes innovation, digital literacy, ethical business practices and professional competence. It strives to empower students with the knowledge, skills and confidence required to excel in their careers and contribute meaningfully to society.";
 
   const handleOpenPdf = (url: string, title: string) => {
-    setPreviewUrl(url || "/documents/DefaultFile_1.pdf");
+    if (!url) return;
+    setPreviewUrl(url);
     setPreviewTitle(title);
   };
 
-  // Authentic Commerce Gallery media (from data / uploads)
-  const uploadedPhotos: string[] = (staticDept?.galleryImages && Array.isArray(staticDept.galleryImages) && staticDept.galleryImages.length > 0)
+  // Authentic Commerce Gallery media (Sanity gallery first, then static)
+  const uploadedPhotos: string[] = Array.isArray(dynamicDept?.gallery)
+    ? dynamicDept.gallery.map((g: any) => g?.url).filter(Boolean)
+    : (staticDept?.galleryImages && Array.isArray(staticDept.galleryImages) && staticDept.galleryImages.length > 0)
     ? staticDept.galleryImages
     : [];
 
@@ -186,24 +183,28 @@ export function DepartmentOfCommerce() {
       <PageBannerHeading
         eyebrow="Academic Department"
         icon={<Building className="h-4 w-4" />}
-        title="Department of Commerce"
+        title={dynamicDept?.name?.replace(/^\d+\.\s*/, "") || "Department of Commerce"}
         rightSlot={
-          <button
-            onClick={() => handleOpenPdf(overviewPdf, "Department of Commerce - Departmental Profile")}
-            className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
-          >
-            <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
-          </button>
+          overviewPdf ? (
+            <button
+              onClick={() => handleOpenPdf(overviewPdf, "Department of Commerce - Departmental Profile")}
+              className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-[#002147] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <FileText className="h-4 w-4" /> View Departmental Profile (PDF)
+            </button>
+          ) : undefined
         }
       />
 
       {/* ============================================================== */}
       {/* 2. QUOTE BOX WITH AUTHENTIC INTRO PARAGRAPH                    */}
       {/* ============================================================== */}
-      <SubtextBox
-        className="!p-4 sm:!p-5 !rounded-2xl"
-        subtext="The Department of Commerce is committed to imparting quality education in commerce, accounting, finance, taxation and business management. It aims to develop students' analytical, entrepreneurial, managerial and financial skills to meet the evolving demands of the business world. Through a balanced blend of theoretical knowledge and practical learning, the department promotes innovation, digital literacy, ethical business practices and professional competence. It strives to empower students with the knowledge, skills and confidence required to excel in their careers and contribute meaningfully to society."
-      />
+      {introParagraph && (
+        <SubtextBox
+          className="!p-4 sm:!p-5 !rounded-2xl"
+          subtext={introParagraph}
+        />
+      )}
 
       {/* ============================================================== */}
       {/* PROGRAMMES OFFERED                                             */}
@@ -337,18 +338,22 @@ export function DepartmentOfCommerce() {
                   </tr>
                 ) : (
                   activeCurriculumDocs.map((row: any, idx: number) => {
-                    const docUrl = row.documentUrl || "/documents/DefaultFile_1.pdf";
+                    const docUrl = row.documentUrl || row.docUrl || row.url || "";
                     return (
                       <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
                         <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{row.sNo || idx + 1}</td>
                         <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{row.particular}</td>
                         <td className="py-3 px-4 text-center">
-                          <button
-                            onClick={() => handleOpenPdf(docUrl, `${row.particular} - ${curriculumProg} (${curriculumYear})`)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                          >
-                            <FileText className="h-3.5 w-3.5" /> View PDF
-                          </button>
+                          {docUrl ? (
+                            <button
+                              onClick={() => handleOpenPdf(docUrl, `${row.particular} - ${curriculumProg} (${curriculumYear})`)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
+                            >
+                              <FileText className="h-3.5 w-3.5" /> View PDF
+                            </button>
+                          ) : (
+                            <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                          )}
                         </td>
                       </tr>
                     );
@@ -363,6 +368,46 @@ export function DepartmentOfCommerce() {
       {/* ============================================================== */}
       {/* OUTGOING BATCH – STUDENT STRENGTH AND PASS PERCENTAGE          */}
       {/* ============================================================== */}
+      {Array.isArray(dynamicDept?.passPercentage) ? (
+        dynamicDept.passPercentage.length > 0 && (
+          <SectionCard flush title={<>Outgoing Batch – Student Strength and Pass Percentage</>}>
+            <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                  <thead>
+                    <tr className="bg-slate-100 text-[#002147] font-outfit uppercase tracking-wider text-[11px] font-bold border-b-2 border-slate-200">
+                      <th className="py-3 px-3 text-center w-12 text-slate-600 font-bold border-r border-slate-200">S. No.</th>
+                      <th className="py-3 px-4 text-[#002147] font-black border-r border-slate-200">Academic Year</th>
+                      <th className="py-3 px-4 text-[#002147] font-bold border-r border-slate-200">Programme</th>
+                      <th className="py-3 px-3 text-center text-slate-700 font-bold border-r border-slate-200">Sanctioned Intake</th>
+                      <th className="py-3 px-3 text-center text-slate-700 font-bold border-r border-slate-200">Admitted</th>
+                      <th className="py-3 px-3 text-center text-slate-700 font-bold border-r border-slate-200">Discontinued</th>
+                      <th className="py-3 px-3 text-center text-slate-700 font-bold border-r border-slate-200">Appeared</th>
+                      <th className="py-3 px-3 text-center text-slate-700 font-bold border-r border-slate-200">Passed</th>
+                      <th className="py-3 px-3 text-center bg-blue-100/90 text-[#002147] font-black">Pass %</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {dynamicDept.passPercentage.map((row: any, idx: number) => (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{row.sNo || idx + 1}</td>
+                        <td className="py-3 px-4 font-bold text-slate-900 border-r border-slate-100">{row.year || "—"}</td>
+                        <td className="py-3 px-4 font-semibold text-slate-800 border-r border-slate-100">{row.programme || "B.Com."}</td>
+                        <td className="py-3 px-3 text-center text-slate-700 border-r border-slate-100">{row.intake ?? row.sanctionedIntake ?? "—"}</td>
+                        <td className="py-3 px-3 text-center text-slate-700 border-r border-slate-100">{row.admitted ?? row.admittedStudents ?? "—"}</td>
+                        <td className="py-3 px-3 text-center text-slate-700 border-r border-slate-100">{row.discontinued ?? "—"}</td>
+                        <td className="py-3 px-3 text-center text-slate-700 border-r border-slate-100">{row.appeared ?? row.finalYearStudents ?? "—"}</td>
+                        <td className="py-3 px-3 text-center text-slate-700 border-r border-slate-100">{row.passed ?? "—"}</td>
+                        <td className="py-3 px-3 text-center font-black text-[#002147] bg-blue-50/80">{row.passPercentage || row.percentage || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </SectionCard>
+        )
+      ) : (
       <SectionCard title={<>Outgoing Batch – Student Strength and Pass Percentage</>}>
 
         {/* 3 Sub-tables with Option 1 Matrix Styling */}
@@ -513,10 +558,43 @@ export function DepartmentOfCommerce() {
           </div>
         </div>
       </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* YEAR-WISE PLACEMENT SUMMARY                                    */}
       {/* ============================================================== */}
+      {Array.isArray(dynamicDept?.placements) ? (
+        dynamicDept.placements.length > 0 && (
+          <SectionCard flush title={<>Year-wise Placement Summary</>}>
+            <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                  <thead>
+                    <tr className="bg-slate-100 text-[#002147] font-outfit uppercase tracking-wider text-[11px] font-bold border-b-2 border-slate-200">
+                      <th className="py-3 px-4 text-[#002147] font-black border-r border-slate-200">Academic Year</th>
+                      <th className="py-3 px-4 text-[#002147] font-bold border-r border-slate-200">Programme</th>
+                      <th className="py-3 px-4 text-center text-slate-700 font-bold border-r border-slate-200">Final Year Students</th>
+                      <th className="py-3 px-4 text-center text-slate-700 font-bold border-r border-slate-200">Students Placed</th>
+                      <th className="py-3 px-4 text-center bg-blue-100/90 text-[#002147] font-black">Placement %</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {dynamicDept.placements.map((p: any, idx: number) => (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-4 font-bold text-slate-900 border-r border-slate-100">{p.year || "—"}</td>
+                        <td className="py-3 px-4 font-semibold text-slate-800 border-r border-slate-100">{p.programme || "B.Com."}</td>
+                        <td className="py-3 px-4 text-center text-slate-700 border-r border-slate-100">{p.finalYearStudents ?? p.appeared ?? "—"}</td>
+                        <td className="py-3 px-4 text-center text-slate-700 border-r border-slate-100">{p.studentsPlaced ?? p.placed ?? "—"}</td>
+                        <td className="py-3 px-4 text-center font-black text-[#002147] bg-blue-50/80">{p.placementPercentage || p.percentage || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </SectionCard>
+        )
+      ) : (
       <SectionCard title={<>Year-wise Placement Summary</>}>
 
         <div className="flex flex-col gap-2.5">
@@ -634,386 +712,242 @@ export function DepartmentOfCommerce() {
           </div>
         </div>
       </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* MOUS – MEMORANDUM OF UNDERSTANDING                             */}
       {/* ============================================================== */}
-      <SectionCard flush title={<>MOUs – Memorandum of Understanding</>}>
-
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
-              <thead>
-                <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
-                  <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Organization</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Duration / Validity Period</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 border-r border-[#003366] w-36">MoU Documents</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 w-44">MoU Activity Report</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">1</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Document - Organization 1")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View MoU
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Activity Report - Organization 1")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Activity Report
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">2</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Document - Organization 2")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View MoU
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Activity Report - Organization 2")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Activity Report
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">3</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Document - Organization 3")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View MoU
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "MoU Activity Report - Organization 3")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Activity Report
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </SectionCard>
+      {Array.isArray(dynamicDept?.mous) ? (
+        dynamicDept.mous.length > 0 && (
+          <SectionCard flush title={<>MOUs – Memorandum of Understanding</>}>
+            <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                  <thead>
+                    <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                      <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
+                      <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Organization</th>
+                      <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Duration / Validity Period</th>
+                      <th className="py-3 px-4 text-center font-bold text-blue-100 border-r border-[#003366] w-36">MoU Documents</th>
+                      <th className="py-3 px-4 text-center font-bold text-blue-100 w-44">MoU Activity Report</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {dynamicDept.mous.map((m: any, idx: number) => {
+                      const mouDoc = m.documentUrl || m.mouDocUrl || m.docUrl || "";
+                      const actDoc = m.reportUrl || m.activityReportUrl || "";
+                      return (
+                        <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                          <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{idx + 1}</td>
+                          <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{m.organization || m.name || "—"}</td>
+                          <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{m.duration || "—"}</td>
+                          <td className="py-3 px-4 text-center border-r border-slate-100">
+                            {mouDoc ? (
+                              <button onClick={() => handleOpenPdf(mouDoc, `MoU Document - ${m.organization || m.name}`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs">
+                                <FileText className="h-3.5 w-3.5" /> View MoU
+                              </button>
+                            ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                          </td>
+                          <td className="py-3 px-4 text-center">
+                            {actDoc ? (
+                              <button onClick={() => handleOpenPdf(actDoc, `MoU Activity Report - ${m.organization || m.name}`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs">
+                                <FileText className="h-3.5 w-3.5" /> View Activity Report
+                              </button>
+                            ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </SectionCard>
+        )
+      ) : null}
 
       {/* ============================================================== */}
       {/* ACTIVITIES, EVENTS, PROGRAMMES & CELEBRATIONS                  */}
       {/* ============================================================== */}
-      <SectionCard flush title={<>Activities, Events, Programmes &amp; Celebrations</>}>
-
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
-              <thead>
-                <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
-                  <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Title of Activity / Event</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Date</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">No. of Participants</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 w-40">Activity Report</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">1</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Activity Report 1")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">2</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Activity Report 2")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">3</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Activity Report 3")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      {Array.isArray(dynamicDept?.activities) && dynamicDept.activities.length > 0 && (
+        <SectionCard flush title={<>Activities, Events, Programmes &amp; Celebrations</>}>
+          <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                <thead>
+                  <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                    <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
+                    <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Title of Activity / Event</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Date</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">No. of Participants</th>
+                    <th className="py-3 px-4 text-center font-bold text-blue-100 w-40">Activity Report</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {dynamicDept.activities.map((a: any, idx: number) => {
+                    const repUrl = a.reportUrl || a.documentUrl || a.docUrl || "";
+                    return (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{idx + 1}</td>
+                        <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{a.title || a.name || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{a.date || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{a.participants || "—"}</td>
+                        <td className="py-3 px-4 text-center">
+                          {repUrl ? (
+                            <button onClick={() => handleOpenPdf(repUrl, `${a.title || a.name} - Activity Report`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs">
+                              <FileText className="h-3.5 w-3.5" /> View Report
+                            </button>
+                          ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </SectionCard>
+        </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* STUDENT EXTERNAL ACHIEVEMENTS                                  */}
       {/* ============================================================== */}
-      <SectionCard flush title={<>Student External Achievements, Participation &amp; Representation</>}>
-
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
-              <thead>
-                <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
-                  <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Student</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Activity / Event</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">State / National / Inter-University</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Prize / Participation</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 w-36">Certificate</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">1</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - Achievement 1")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">2</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - Achievement 2")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">3</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - Achievement 3")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      {Array.isArray(dynamicDept?.studentAchievements) && dynamicDept.studentAchievements.length > 0 && (
+        <SectionCard flush title={<>Student External Achievements, Participation &amp; Representation</>}>
+          <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                <thead>
+                  <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                    <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
+                    <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Student</th>
+                    <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Activity / Event</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">State / National / Inter-University</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Prize / Participation</th>
+                    <th className="py-3 px-4 text-center font-bold text-blue-100 w-36">Certificate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {dynamicDept.studentAchievements.map((s: any, idx: number) => {
+                    const certUrl = s.certificateUrl || s.docUrl || s.documentUrl || "";
+                    return (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{idx + 1}</td>
+                        <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{s.studentName || s.name || "—"}</td>
+                        <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">{s.event || s.activity || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{s.level || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{s.award || s.prize || "—"}</td>
+                        <td className="py-3 px-4 text-center">
+                          {certUrl ? (
+                            <button onClick={() => handleOpenPdf(certUrl, `${s.studentName || s.name} - Certificate`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs">
+                              <FileText className="h-3.5 w-3.5" /> View Certificate
+                            </button>
+                          ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </SectionCard>
+        </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* UNIVERSITY RANKS & ACADEMIC ACHIEVEMENTS                       */}
       {/* ============================================================== */}
-      <SectionCard flush title={<>University Ranks &amp; Academic Achievements</>}>
-
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
-              <thead>
-                <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
-                  <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Student</th>
-                  <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Programme</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">University Rank / Gold Medal</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Academic Year</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 w-36">Certificate</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">1</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - University Rank 1")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">2</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - University Rank 2")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">3</td>
-                  <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">-</td>
-                  <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Certificate - University Rank 3")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Certificate
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      {Array.isArray(dynamicDept?.universityRanks) && dynamicDept.universityRanks.length > 0 && (
+        <SectionCard flush title={<>University Ranks &amp; Academic Achievements</>}>
+          <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                <thead>
+                  <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                    <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
+                    <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Name of the Student</th>
+                    <th className="py-3 px-5 text-white font-black border-r border-[#003366]">Programme</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">University Rank / Gold Medal</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Academic Year</th>
+                    <th className="py-3 px-4 text-center font-bold text-blue-100 w-36">Certificate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {dynamicDept.universityRanks.map((u: any, idx: number) => {
+                    const certUrl = u.certificateUrl || u.docUrl || u.documentUrl || "";
+                    return (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{idx + 1}</td>
+                        <td className="py-3 px-5 font-bold text-slate-900 border-r border-slate-100">{u.studentName || u.name || "—"}</td>
+                        <td className="py-3 px-5 font-medium text-slate-800 border-r border-slate-100">{u.programme || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{u.rank || u.achievement || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{u.year || "—"}</td>
+                        <td className="py-3 px-4 text-center">
+                          {certUrl ? (
+                            <button onClick={() => handleOpenPdf(certUrl, `${u.studentName || u.name} - Rank Certificate`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs">
+                              <FileText className="h-3.5 w-3.5" /> View Certificate
+                            </button>
+                          ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </SectionCard>
+        </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* YEAR-WISE ANNUAL ACTIVITY REPORTS                              */}
       {/* ============================================================== */}
-      <SectionCard flush title={<>Year-wise Annual Activity Reports</>}>
-
-        <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
-              <thead>
-                <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
-                  <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
-                  <th className="py-3 px-4 text-center text-white font-black border-r border-[#003366]">Academic Year</th>
-                  <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Number of Activities Conducted</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 border-r border-[#003366] w-40">Annual Activity Report</th>
-                  <th className="py-3 px-4 text-center font-bold text-blue-100 w-44">Supporting Documents</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">1</td>
-                  <td className="py-3 px-4 text-center font-bold text-slate-900 border-r border-slate-100">2025–2026</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Annual Activity Report (2025–2026)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Supporting Documents (2025–2026)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Documents
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">2</td>
-                  <td className="py-3 px-4 text-center font-bold text-slate-900 border-r border-slate-100">2024–2025</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Annual Activity Report (2024–2025)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Supporting Documents (2024–2025)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Documents
-                    </button>
-                  </td>
-                </tr>
-                <tr className="bg-white hover:bg-blue-50/40 transition-colors">
-                  <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">3</td>
-                  <td className="py-3 px-4 text-center font-bold text-slate-900 border-r border-slate-100">2023–2024</td>
-                  <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">-</td>
-                  <td className="py-3 px-4 text-center border-r border-slate-100">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Annual Activity Report (2023–2024)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Report
-                    </button>
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => handleOpenPdf("/documents/DefaultFile_1.pdf", "Supporting Documents (2023–2024)")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5" /> View Documents
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      {Array.isArray(dynamicDept?.annualReports) && dynamicDept.annualReports.length > 0 && (
+        <SectionCard flush title={<>Year-wise Annual Activity Reports</>}>
+          <div className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+                <thead>
+                  <tr className="bg-[#002147] text-white font-outfit uppercase tracking-wider text-[11px] font-bold border-b border-[#001733]">
+                    <th className="py-3 px-3 text-center w-14 text-blue-100 font-bold border-r border-[#003366]">S. No.</th>
+                    <th className="py-3 px-4 text-center text-white font-black border-r border-[#003366]">Academic Year</th>
+                    <th className="py-3 px-4 text-center text-blue-100 font-bold border-r border-[#003366]">Number of Activities Conducted</th>
+                    <th className="py-3 px-4 text-center font-bold text-blue-100 border-r border-[#003366] w-40">Annual Activity Report</th>
+                    <th className="py-3 px-4 text-center font-bold text-blue-100 w-44">Supporting Documents</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {dynamicDept.annualReports.map((ar: any, idx: number) => {
+                    const repUrl = ar.reportUrl || ar.documentUrl || "";
+                    const supUrl = ar.proofUrl || ar.supportingDocUrl || "";
+                    return (
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40" : "bg-slate-50/60 hover:bg-blue-50/40"}>
+                        <td className="py-3 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{idx + 1}</td>
+                        <td className="py-3 px-4 text-center font-bold text-slate-900 border-r border-slate-100">{ar.year || "—"}</td>
+                        <td className="py-3 px-4 text-center font-medium text-slate-700 border-r border-slate-100">{ar.count || ar.activitiesCount || "—"}</td>
+                        <td className="py-3 px-4 text-center border-r border-slate-100">
+                          {repUrl ? (
+                            <button onClick={() => handleOpenPdf(repUrl, `Annual Activity Report (${ar.year})`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer shadow-xs">
+                              <FileText className="h-3.5 w-3.5" /> View Report
+                            </button>
+                          ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          {supUrl ? (
+                            <button onClick={() => handleOpenPdf(supUrl, `Supporting Documents (${ar.year})`)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer shadow-xs">
+                              <FileText className="h-3.5 w-3.5" /> View Documents
+                            </button>
+                          ) : <span className="text-xs text-slate-400 italic">Will be updated soon</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </SectionCard>
+        </SectionCard>
+      )}
 
       {/* ============================================================== */}
       {/* CUSTOM DEPARTMENT TABLES                                       */}

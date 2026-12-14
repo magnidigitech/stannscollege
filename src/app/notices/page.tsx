@@ -229,8 +229,8 @@ function parseNoticeYearMonth(dateStr?: string, createdAt?: string) {
 }
 
 export default function NoticesPage() {
-  const [notices, setNotices] = useState<any[]>(fallbackNoticesHistory);
-  const [loading, setLoading] = useState(false);
+  const [notices, setNotices] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedYear, setSelectedYear] = useState<string>("all");
@@ -244,9 +244,6 @@ export default function NoticesPage() {
         yearsSet.add(parsed.year);
       }
     });
-    yearsSet.add("2026");
-    yearsSet.add("2025");
-    yearsSet.add("2024");
     return ["all", ...Array.from(yearsSet).sort((a, b) => b.localeCompare(a))];
   }, [notices]);
 
@@ -327,10 +324,9 @@ export default function NoticesPage() {
       setLoading(true);
       try {
         const data = await getNotices();
-        if (data && data.length > 0) {
+        if (Array.isArray(data)) {
           setNotices(data);
         } else {
-          // If no notices in Sanity yet, use fallback history
           setNotices(fallbackNoticesHistory);
         }
       } catch (e) {
@@ -508,9 +504,13 @@ export default function NoticesPage() {
           ) : filteredNotices.length === 0 ? (
             <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto shadow-sm">
               <Bell className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="font-outfit text-lg font-bold text-slate-800">No notices found</h3>
+              <h3 className="font-outfit text-lg font-bold text-slate-800">
+                {notices.length === 0 ? "Will be updated soon" : "No notices found"}
+              </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Try adjusting your search query or category filter.
+                {notices.length === 0
+                  ? "Official circulars, examination schedules, and academic announcements will be updated here soon."
+                  : "Try adjusting your search query or category filter."}
               </p>
             </div>
           ) : (

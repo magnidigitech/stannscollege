@@ -128,6 +128,7 @@ export async function GET(req: NextRequest) {
         time,
         venue,
         description,
+        buttonText,
         redirectUrl,
         "fileUrl": coalesce(file.asset->url, fileUrl),
         "assetId": file.asset->_id
@@ -163,9 +164,9 @@ export async function GET(req: NextRequest) {
           data: {
             ...DEFAULT_ALUMNI_DATA,
             ...data,
-            registrationFormUrl: data.registrationFormUrl || DEFAULT_ALUMNI_DATA.registrationFormUrl,
-            feedbackFormUrl: data.feedbackFormUrl || DEFAULT_ALUMNI_DATA.feedbackFormUrl,
-            googleFormUrl: data.googleFormUrl || DEFAULT_ALUMNI_DATA.googleFormUrl,
+            registrationFormUrl: data.registrationFormUrl ?? DEFAULT_ALUMNI_DATA.registrationFormUrl,
+            feedbackFormUrl: data.feedbackFormUrl ?? DEFAULT_ALUMNI_DATA.feedbackFormUrl,
+            googleFormUrl: data.googleFormUrl ?? DEFAULT_ALUMNI_DATA.googleFormUrl,
             registrationDetails: {
               ...DEFAULT_ALUMNI_DATA.registrationDetails,
               ...(data.registrationDetails || {}),
@@ -285,10 +286,10 @@ export async function POST(req: NextRequest) {
       _type: "alumniPage",
       title: body.title || "Alumni Engagement & Network",
       lastUpdated: body.lastUpdated || new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }),
-      registrationFormUrl: body.registrationFormUrl || DEFAULT_ALUMNI_DATA.registrationFormUrl,
-      feedbackFormUrl: body.feedbackFormUrl || DEFAULT_ALUMNI_DATA.feedbackFormUrl,
-      googleFormUrl: body.feedbackFormUrl || body.googleFormUrl || DEFAULT_ALUMNI_DATA.googleFormUrl,
-      registrationDetails: body.registrationDetails || DEFAULT_ALUMNI_DATA.registrationDetails,
+      registrationFormUrl: body.registrationFormUrl ?? DEFAULT_ALUMNI_DATA.registrationFormUrl,
+      feedbackFormUrl: body.feedbackFormUrl ?? DEFAULT_ALUMNI_DATA.feedbackFormUrl,
+      googleFormUrl: body.googleFormUrl ?? DEFAULT_ALUMNI_DATA.googleFormUrl,
+      registrationDetails: body.registrationDetails ?? DEFAULT_ALUMNI_DATA.registrationDetails,
       committeeMembers: Array.isArray(body.committeeMembers) ? body.committeeMembers.map((m: any, idx: number) => ({
         _key: m._key || `cm_${Date.now()}_${idx}`,
         sNo: Number(m.sNo) || idx + 1,

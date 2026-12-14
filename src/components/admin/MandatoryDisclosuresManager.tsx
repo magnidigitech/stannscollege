@@ -252,7 +252,8 @@ export function MandatoryDisclosuresManager({
         setEditingItem((prev: any) => ({
           ...prev,
           [fieldName]: uploadedUrl,
-          [fieldName === "secondFileUrl" ? "secondAssetId" : "assetId"]: uploadedAssetId,
+          ...(fieldName === "fileUrl" ? { assetId: uploadedAssetId } : {}),
+          ...(fieldName === "secondFileUrl" ? { secondAssetId: uploadedAssetId } : {}),
         }));
       } else {
         alert(json.error || "Failed to upload PDF file to Sanity.");
@@ -933,21 +934,47 @@ export function MandatoryDisclosuresManager({
 
                         type="text"
 
+                        readOnly
+
                         value={data.institutionalProfile?.sanctionedOrderFileUrl || ""}
 
-                        onChange={(e) => setData({
+                        placeholder="Upload PDF using button"
 
-                          ...data,
-
-                          institutionalProfile: { ...(data.institutionalProfile || {}), sanctionedOrderFileUrl: e.target.value }
-
-                        })}
-
-                        placeholder="/documents/..."
-
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs focus:outline-none focus:border-[#002147]"
+                        className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl font-mono text-xs text-slate-600 cursor-not-allowed"
 
                       />
+
+                      {data.institutionalProfile?.sanctionedOrderFileUrl && (
+
+                        <button
+
+                          type="button"
+
+                          onClick={() => setData({
+
+                            ...data,
+
+                            institutionalProfile: {
+
+                              ...(data.institutionalProfile || {}),
+
+                              sanctionedOrderFileUrl: "",
+
+                              sanctionedOrderAssetId: undefined,
+
+                            }
+
+                          })}
+
+                          className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold shrink-0 cursor-pointer"
+
+                        >
+
+                          Clear
+
+                        </button>
+
+                      )}
 
                     </div>
 
@@ -2457,15 +2484,33 @@ export function MandatoryDisclosuresManager({
 
                       type="text"
 
+                      readOnly
+
                       value={editingItem.fileUrl || ""}
 
-                      onChange={(e) => setEditingItem({ ...editingItem, fileUrl: e.target.value })}
+                      placeholder="Upload PDF using button"
 
-                      placeholder="/documents/... or https://cdn.sanity.io/..."
-
-                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#002147] text-xs font-mono"
+                      className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-600 cursor-not-allowed text-xs font-mono"
 
                     />
+
+                    {editingItem.fileUrl && (
+
+                      <button
+
+                        type="button"
+
+                        onClick={() => setEditingItem({ ...editingItem, fileUrl: "", assetId: undefined })}
+
+                        className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold shrink-0 cursor-pointer"
+
+                      >
+
+                        Clear
+
+                      </button>
+
+                    )}
 
                   </div>
 
@@ -2541,15 +2586,33 @@ export function MandatoryDisclosuresManager({
 
                       type="text"
 
+                      readOnly
+
                       value={editingItem.secondFileUrl || ""}
 
-                      onChange={(e) => setEditingItem({ ...editingItem, secondFileUrl: e.target.value })}
+                      placeholder="Upload 2nd PDF using button"
 
-                      placeholder="/documents/... or https://cdn.sanity.io/..."
-
-                      className="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl focus:outline-none focus:border-amber-600 text-xs font-mono"
+                      className="w-full px-3 py-2 bg-slate-100 border border-amber-200 rounded-xl text-slate-600 cursor-not-allowed text-xs font-mono"
 
                     />
+
+                    {editingItem.secondFileUrl && (
+
+                      <button
+
+                        type="button"
+
+                        onClick={() => setEditingItem({ ...editingItem, secondFileUrl: "", secondAssetId: undefined })}
+
+                        className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold shrink-0 cursor-pointer"
+
+                      >
+
+                        Clear
+
+                      </button>
+
+                    )}
 
                   </div>
 
@@ -2583,71 +2646,69 @@ export function MandatoryDisclosuresManager({
 
                 <div className="flex flex-col gap-3 pt-2 border-t border-slate-200">
 
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
+                  {[
 
-                    <label className="block mb-1 text-slate-700 font-bold uppercase text-[10px]">College Data (PDF & Link)</label>
+                    { key: "collegeDataUrl", redirectKey: "collegeRedirectUrl", label: "College Data (PDF & Link)", redirectPlaceholder: "Optional College Redirect URL (e.g. https://...)" },
 
-                    <div className="flex items-center gap-2 mb-1.5">
+                    { key: "managementDataUrl", redirectKey: "managementRedirectUrl", label: "Management Data (PDF & Link)", redirectPlaceholder: "Optional Management Redirect URL (e.g. https://...)" },
 
-                      <label className="cursor-pointer px-2.5 py-1.5 bg-[#002147] text-white text-xs font-bold rounded-lg shrink-0">
+                    { key: "overallDataUrl", redirectKey: "overallRedirectUrl", label: "Overall Data (PDF & Link)", redirectPlaceholder: "Optional Overall Redirect URL (e.g. https://...)" },
 
-                        Upload
+                  ].map((field) => (
 
-                        <input type="file" accept="application/pdf" className="hidden" onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], "collegeDataUrl")} />
+                    <div key={field.key} className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
 
-                      </label>
+                      <label className="block mb-1 text-slate-700 font-bold uppercase text-[10px]">{field.label}</label>
 
-                      <input type="text" placeholder="PDF URL" value={editingItem.collegeDataUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, collegeDataUrl: e.target.value })} className="w-full px-2 py-1.5 border border-slate-200 rounded-lg text-xs font-mono" />
+                      <div className="flex items-center gap-2 mb-1.5">
+
+                        <label className="cursor-pointer px-2.5 py-1.5 bg-[#002147] text-white text-xs font-bold rounded-lg shrink-0">
+
+                          {isUploading ? "Uploading..." : "Upload"}
+
+                          <input type="file" accept="application/pdf" className="hidden" disabled={isUploading} onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], field.key)} />
+
+                        </label>
+
+                        <input
+
+                          type="text"
+
+                          readOnly
+
+                          placeholder="Upload PDF using button"
+
+                          value={editingItem[field.key] || ""}
+
+                          className="w-full px-2 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs font-mono text-slate-600 cursor-not-allowed"
+
+                        />
+
+                        {editingItem[field.key] && (
+
+                          <button
+
+                            type="button"
+
+                            onClick={() => setEditingItem({ ...editingItem, [field.key]: "" })}
+
+                            className="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold shrink-0 cursor-pointer"
+
+                          >
+
+                            Clear
+
+                          </button>
+
+                        )}
+
+                      </div>
+
+                      <input type="text" placeholder={field.redirectPlaceholder} value={editingItem[field.redirectKey] || ""} onChange={(e) => setEditingItem({ ...editingItem, [field.redirectKey]: e.target.value })} className="w-full px-2 py-1.5 border border-blue-200 rounded-lg text-xs font-mono bg-blue-50/50" />
 
                     </div>
 
-                    <input type="text" placeholder="Optional College Redirect URL (e.g. https://...)" value={editingItem.collegeRedirectUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, collegeRedirectUrl: e.target.value })} className="w-full px-2 py-1.5 border border-blue-200 rounded-lg text-xs font-mono bg-blue-50/50" />
-
-                  </div>
-
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-
-                    <label className="block mb-1 text-slate-700 font-bold uppercase text-[10px]">Management Data (PDF & Link)</label>
-
-                    <div className="flex items-center gap-2 mb-1.5">
-
-                      <label className="cursor-pointer px-2.5 py-1.5 bg-[#002147] text-white text-xs font-bold rounded-lg shrink-0">
-
-                        Upload
-
-                        <input type="file" accept="application/pdf" className="hidden" onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], "managementDataUrl")} />
-
-                      </label>
-
-                      <input type="text" placeholder="PDF URL" value={editingItem.managementDataUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, managementDataUrl: e.target.value })} className="w-full px-2 py-1.5 border border-slate-200 rounded-lg text-xs font-mono" />
-
-                    </div>
-
-                    <input type="text" placeholder="Optional Management Redirect URL (e.g. https://...)" value={editingItem.managementRedirectUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, managementRedirectUrl: e.target.value })} className="w-full px-2 py-1.5 border border-blue-200 rounded-lg text-xs font-mono bg-blue-50/50" />
-
-                  </div>
-
-                  <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-
-                    <label className="block mb-1 text-slate-700 font-bold uppercase text-[10px]">Overall Data (PDF & Link)</label>
-
-                    <div className="flex items-center gap-2 mb-1.5">
-
-                      <label className="cursor-pointer px-2.5 py-1.5 bg-[#002147] text-white text-xs font-bold rounded-lg shrink-0">
-
-                        Upload
-
-                        <input type="file" accept="application/pdf" className="hidden" onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], "overallDataUrl")} />
-
-                      </label>
-
-                      <input type="text" placeholder="PDF URL" value={editingItem.overallDataUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, overallDataUrl: e.target.value })} className="w-full px-2 py-1.5 border border-slate-200 rounded-lg text-xs font-mono" />
-
-                    </div>
-
-                    <input type="text" placeholder="Optional Overall Redirect URL (e.g. https://...)" value={editingItem.overallRedirectUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, overallRedirectUrl: e.target.value })} className="w-full px-2 py-1.5 border border-blue-200 rounded-lg text-xs font-mono bg-blue-50/50" />
-
-                  </div>
+                  ))}
 
                 </div>
 
@@ -2735,23 +2796,81 @@ export function MandatoryDisclosuresManager({
 
               )}
 
-              {/* Archive Specific: 5 URLs */}
+              {/* Archive Specific: 5 PDFs with Upload + Clear + read-only URL */}
 
               {editingItem.mandatoryDisclosuresUrl !== undefined && (
 
-                <div className="flex flex-col gap-2 pt-2 border-t border-slate-200">
+                <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-200">
 
-                  <span className="text-[10px] font-black uppercase text-slate-500">Archive URLs</span>
+                  <span className="text-[10px] font-black uppercase text-slate-500">Archive PDF Documents</span>
 
-                  <input type="text" placeholder="Mandatory Disclosures PDF / Link URL" value={editingItem.mandatoryDisclosuresUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, mandatoryDisclosuresUrl: e.target.value })} className="px-2 py-1.5 border rounded-lg font-mono text-xs" />
+                  {[
 
-                  <input type="text" placeholder="Compliance Documents PDF / Link URL" value={editingItem.complianceDocumentsUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, complianceDocumentsUrl: e.target.value })} className="px-2 py-1.5 border rounded-lg font-mono text-xs" />
+                    { key: "mandatoryDisclosuresUrl", label: "Mandatory Disclosures PDF" },
 
-                  <input type="text" placeholder="Annual Report PDF / Link URL" value={editingItem.annualReportUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, annualReportUrl: e.target.value })} className="px-2 py-1.5 border rounded-lg font-mono text-xs" />
+                    { key: "complianceDocumentsUrl", label: "Compliance Documents PDF" },
 
-                  <input type="text" placeholder="Statutory Reports PDF / Link URL" value={editingItem.statutoryReportsUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, statutoryReportsUrl: e.target.value })} className="px-2 py-1.5 border rounded-lg font-mono text-xs" />
+                    { key: "annualReportUrl", label: "Annual Report PDF" },
 
-                  <input type="text" placeholder="Policies PDF / Link URL" value={editingItem.policiesUrl || ""} onChange={(e) => setEditingItem({ ...editingItem, policiesUrl: e.target.value })} className="px-2 py-1.5 border rounded-lg font-mono text-xs" />
+                    { key: "statutoryReportsUrl", label: "Statutory Reports PDF" },
+
+                    { key: "policiesUrl", label: "Policies PDF" },
+
+                  ].map((field) => (
+
+                    <div key={field.key} className="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+
+                      <label className="block mb-1 text-slate-700 font-bold uppercase text-[10px]">{field.label}</label>
+
+                      <div className="flex items-center gap-2">
+
+                        <label className="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#002147] text-white text-xs font-bold rounded-lg shrink-0">
+
+                          <Upload className="h-3 w-3" />
+
+                          <span>{isUploading ? "..." : "Upload"}</span>
+
+                          <input type="file" accept="application/pdf" className="hidden" disabled={isUploading} onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], field.key)} />
+
+                        </label>
+
+                        <input
+
+                          type="text"
+
+                          readOnly
+
+                          placeholder="Upload PDF using button"
+
+                          value={editingItem[field.key] || ""}
+
+                          className="w-full px-2 py-1.5 bg-slate-100 border border-slate-200 rounded-lg font-mono text-xs text-slate-600 cursor-not-allowed"
+
+                        />
+
+                        {editingItem[field.key] && (
+
+                          <button
+
+                            type="button"
+
+                            onClick={() => setEditingItem({ ...editingItem, [field.key]: "" })}
+
+                            className="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold shrink-0 cursor-pointer"
+
+                          >
+
+                            Clear
+
+                          </button>
+
+                        )}
+
+                      </div>
+
+                    </div>
+
+                  ))}
 
                 </div>
 

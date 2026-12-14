@@ -265,16 +265,15 @@ export interface FacultyMemberItem {
   completedProjects?: ProjectItem[];
 
   publications?: PublicationItem[];
-
-  booksPublished?: string[];
-
+  booksPublished?: any[];
+  patents?: any[];
+  projectsGuided?: any[];
+  researchScholars?: any[];
+  professionalMemberships?: any[];
   awards?: AwardItem[];
-
   currentAdministrativeRole?: string;
-
-  departmentResponsibilities?: string[];
-
-  committeeMemberships?: string[];
+  departmentResponsibilities?: any[];
+  committeeMemberships?: any[];
 
   frsId?: string;
 
@@ -321,8 +320,8 @@ export interface PolicyDocItem {
   title: string;
 
   subtitle?: string;
-
-  category: "recruitment" | "fdp" | "achievements" | "exchange" | "appraisal" | "welfare";
+  category: "recruitment" | "fdp" | "achievements" | "exchange" | "appraisal" | "welfare" | "professional-development" | "seminars-conferences";
+  _type?: string;
 
   year?: string;
 
@@ -1217,10 +1216,8 @@ export function FacultyProfilesManager() {
         return isTeaching;
 
       }
-
       if (activeSection === "non-teaching") {
-
-        if (f.staffType === "teaching") return false;
+        if (f.staffType === "teaching" || f.staffType === "visiting" || f.employmentType === "Visiting" || f.employmentType === "Adjunct") return false;
 
         const isAdministrative =
 
@@ -1624,10 +1621,12 @@ export function FacultyProfilesManager() {
       publications: faculty.publications || [],
 
       awards: faculty.awards || [],
-
       ongoingProjects: faculty.ongoingProjects || [],
-
       completedProjects: faculty.completedProjects || [],
+      booksPublished: (faculty.booksPublished || []).map((b: any) => typeof b === "string" ? { bookTitle: b, publisherName: "", isbnNumber: "", publishedYear: "" } : b),
+      patents: faculty.patents || [],
+      departmentResponsibilities: (faculty.departmentResponsibilities || []).map((r: any) => typeof r === "string" ? { roleName: r, academicYear: "", description: "" } : r),
+      committeeMemberships: (faculty.committeeMemberships || []).map((c: any) => typeof c === "string" ? { committeeName: c, academicYear: "", description: "" } : c),
 
     });
 
@@ -2112,10 +2111,8 @@ export function FacultyProfilesManager() {
                   subtitle: "",
 
                   category: "recruitment",
-
                   year: "2024–2025",
-
-                  fileUrl: "/documents/DefaultFile_1.pdf",
+                  fileUrl: "",
 
                 });
 
@@ -2228,8 +2225,7 @@ export function FacultyProfilesManager() {
         >
 
           <Users className="w-4 h-4" />
-
-          D. Visiting ({facultyList.filter((f) => f.staffType === "visiting").length})
+          D. Visiting ({facultyList.filter((f) => f.staffType === "visiting" || f.employmentType === "Visiting" || f.employmentType === "Adjunct").length})
 
         </button>
 
@@ -4856,17 +4852,63 @@ export function FacultyProfilesManager() {
                         placeholder="e.g.&#10;Internal Quality Assurance Cell (IQAC) Core Member&#10;Academic Council & Curriculum Committee&#10;Women Empowerment & Anti-Ragging Cell"
 
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800"
-
                       />
-
                     </div>
-
                   </div>
-
+                  {/* Department Responsibilities (Structured Objects) */}
+                  <div className="border-t border-slate-200 pt-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">Department Responsibilities</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = formData.departmentResponsibilities || [];
+                          setFormData({ ...formData, departmentResponsibilities: [...list, { roleName: "", academicYear: "", description: "" }] });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Responsibility
+                      </button>
+                    </div>
+                    {(formData.departmentResponsibilities || []).map((r: any, idx: number) => (
+                      <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <input type="text" placeholder="Role Name" value={r.roleName || ""} onChange={(e) => { const u = [...(formData.departmentResponsibilities || [])]; u[idx] = { ...u[idx], roleName: e.target.value }; setFormData({ ...formData, departmentResponsibilities: u }); }} className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold" />
+                          <input type="text" placeholder="Academic Year" value={r.academicYear || ""} onChange={(e) => { const u = [...(formData.departmentResponsibilities || [])]; u[idx] = { ...u[idx], academicYear: e.target.value }; setFormData({ ...formData, departmentResponsibilities: u }); }} className="w-32 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <button type="button" onClick={() => { const u = [...(formData.departmentResponsibilities || [])]; u.splice(idx, 1); setFormData({ ...formData, departmentResponsibilities: u }); }} className="text-rose-600 text-xs font-bold">Remove</button>
+                        </div>
+                        <input type="text" placeholder="Description" value={r.description || ""} onChange={(e) => { const u = [...(formData.departmentResponsibilities || [])]; u[idx] = { ...u[idx], description: e.target.value }; setFormData({ ...formData, departmentResponsibilities: u }); }} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                      </div>
+                    ))}
+                  </div>
+                  {/* Committee Memberships (Structured Objects) */}
+                  <div className="border-t border-slate-200 pt-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">Committee Memberships</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = formData.committeeMemberships || [];
+                          setFormData({ ...formData, committeeMemberships: [...list, { committeeName: "", academicYear: "", description: "" }] });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Committee
+                      </button>
+                    </div>
+                    {(formData.committeeMemberships || []).map((c: any, idx: number) => (
+                      <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <input type="text" placeholder="Committee Name" value={c.committeeName || ""} onChange={(e) => { const u = [...(formData.committeeMemberships || [])]; u[idx] = { ...u[idx], committeeName: e.target.value }; setFormData({ ...formData, committeeMemberships: u }); }} className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold" />
+                          <input type="text" placeholder="Academic Year" value={c.academicYear || ""} onChange={(e) => { const u = [...(formData.committeeMemberships || [])]; u[idx] = { ...u[idx], academicYear: e.target.value }; setFormData({ ...formData, committeeMemberships: u }); }} className="w-32 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <button type="button" onClick={() => { const u = [...(formData.committeeMemberships || [])]; u.splice(idx, 1); setFormData({ ...formData, committeeMemberships: u }); }} className="text-rose-600 text-xs font-bold">Remove</button>
+                        </div>
+                        <input type="text" placeholder="Description" value={c.description || ""} onChange={(e) => { const u = [...(formData.committeeMemberships || [])]; u[idx] = { ...u[idx], description: e.target.value }; setFormData({ ...formData, committeeMemberships: u }); }} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                      </div>
+                    ))}
+                  </div>
                 </div>
-
               )}
-
               {/* TAB 5: TEACHING & RESEARCH */}
 
               {activeModalTab === "teaching-research" && (
@@ -4912,19 +4954,35 @@ export function FacultyProfilesManager() {
                       value={formData.researchInterests || ""}
 
                       onChange={(e) => setFormData({ ...formData, researchInterests: e.target.value })}
-
                       placeholder="Detailed research focus, methodology, and ongoing explorations..."
-
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800"
-
                     />
-
                   </div>
-
+                  {/* Subjects Handled */}
+                  <div className="border-t border-slate-200 pt-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">Subjects Handled</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = formData.subjectsHandled || [];
+                          setFormData({ ...formData, subjectsHandled: [...list, { subjectName: "", courseProgram: "", semesterYear: "" }] });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Subject
+                      </button>
+                    </div>
+                    {(formData.subjectsHandled || []).map((sub: any, idx: number) => (
+                      <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+                        <input type="text" placeholder="Subject Name" value={sub.subjectName || ""} onChange={(e) => { const u = [...(formData.subjectsHandled || [])]; u[idx] = { ...u[idx], subjectName: e.target.value }; setFormData({ ...formData, subjectsHandled: u }); }} className="sm:col-span-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold" />
+                        <input type="text" placeholder="Course / Semester" value={sub.courseProgram ?? sub.course ?? ""} onChange={(e) => { const u = [...(formData.subjectsHandled || [])]; u[idx] = { ...u[idx], courseProgram: e.target.value }; setFormData({ ...formData, subjectsHandled: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                        <button type="button" onClick={() => { const u = [...(formData.subjectsHandled || [])]; u.splice(idx, 1); setFormData({ ...formData, subjectsHandled: u }); }} className="text-rose-600 text-xs font-bold text-right">Remove</button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-
               )}
-
               {/* TAB 6: PUBLICATIONS & AWARDS */}
 
               {activeModalTab === "publications-awards" && (
@@ -5124,9 +5182,65 @@ export function FacultyProfilesManager() {
                     )}
 
                   </div>
-
+                  {/* Books Published */}
+                  <div className="border-t border-slate-200 pt-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">Books / Chapters Published</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = formData.booksPublished || [];
+                          setFormData({ ...formData, booksPublished: [...list, { bookTitle: "", publisherName: "", isbnNumber: "", publishedYear: "" }] });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Book
+                      </button>
+                    </div>
+                    {(formData.booksPublished || []).map((bk: any, bIdx: number) => (
+                      <div key={bIdx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <input type="text" placeholder="Book Title" value={bk.bookTitle || ""} onChange={(e) => { const u = [...(formData.booksPublished || [])]; u[bIdx] = { ...u[bIdx], bookTitle: e.target.value }; setFormData({ ...formData, booksPublished: u }); }} className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold" />
+                          <button type="button" onClick={() => { const u = [...(formData.booksPublished || [])]; u.splice(bIdx, 1); setFormData({ ...formData, booksPublished: u }); }} className="text-rose-600 text-xs font-bold">Remove</button>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <input type="text" placeholder="Publisher Name" value={bk.publisherName || ""} onChange={(e) => { const u = [...(formData.booksPublished || [])]; u[bIdx] = { ...u[bIdx], publisherName: e.target.value }; setFormData({ ...formData, booksPublished: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <input type="text" placeholder="ISBN Number" value={bk.isbnNumber || ""} onChange={(e) => { const u = [...(formData.booksPublished || [])]; u[bIdx] = { ...u[bIdx], isbnNumber: e.target.value }; setFormData({ ...formData, booksPublished: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <input type="text" placeholder="Published Year" value={bk.publishedYear || ""} onChange={(e) => { const u = [...(formData.booksPublished || [])]; u[bIdx] = { ...u[bIdx], publishedYear: e.target.value }; setFormData({ ...formData, booksPublished: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Patents */}
+                  <div className="border-t border-slate-200 pt-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">Patents</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const list = formData.patents || [];
+                          setFormData({ ...formData, patents: [...list, { patentTitle: "", patentNumber: "", filedDate: "", patentStatus: "Published" }] });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Patent
+                      </button>
+                    </div>
+                    {(formData.patents || []).map((pat: any, ptIdx: number) => (
+                      <div key={ptIdx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <input type="text" placeholder="Patent Title" value={pat.patentTitle || ""} onChange={(e) => { const u = [...(formData.patents || [])]; u[ptIdx] = { ...u[ptIdx], patentTitle: e.target.value }; setFormData({ ...formData, patents: u }); }} className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold" />
+                          <button type="button" onClick={() => { const u = [...(formData.patents || [])]; u.splice(ptIdx, 1); setFormData({ ...formData, patents: u }); }} className="text-rose-600 text-xs font-bold">Remove</button>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          <input type="text" placeholder="Patent Number" value={pat.patentNumber || ""} onChange={(e) => { const u = [...(formData.patents || [])]; u[ptIdx] = { ...u[ptIdx], patentNumber: e.target.value }; setFormData({ ...formData, patents: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <input type="text" placeholder="Filed / Grant Date" value={pat.filedDate || ""} onChange={(e) => { const u = [...(formData.patents || [])]; u[ptIdx] = { ...u[ptIdx], filedDate: e.target.value }; setFormData({ ...formData, patents: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                          <input type="text" placeholder="Status (Filed / Published / Granted)" value={pat.patentStatus || ""} onChange={(e) => { const u = [...(formData.patents || [])]; u[ptIdx] = { ...u[ptIdx], patentStatus: e.target.value }; setFormData({ ...formData, patents: u }); }} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   {/* Awards */}
-
                   <div className="border-t border-slate-200 pt-4 space-y-3">
 
                     <div className="flex items-center justify-between">
@@ -5382,29 +5496,25 @@ export function FacultyProfilesManager() {
                     </div>
 
                     <div>
-
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-
                         Scopus Author ID
-
                       </label>
-
                       <input
-
                         type="text"
-
                         value={formData.scopusId || ""}
-
                         onChange={(e) => setFormData({ ...formData, scopusId: e.target.value })}
-
                         placeholder="e.g. 57200000000"
-
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800"
-
                       />
-
                     </div>
-
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">ResearchGate Profile URL</label>
+                      <input type="url" value={formData.researchGateUrl || ""} onChange={(e) => setFormData({ ...formData, researchGateUrl: e.target.value })} placeholder="https://www.researchgate.net/profile/..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Personal Academic Website</label>
+                      <input type="url" value={formData.personalWebsite || ""} onChange={(e) => setFormData({ ...formData, personalWebsite: e.target.value })} placeholder="https://..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800" />
+                    </div>
                   </div>
 
                   {/* CV Document Upload */}
@@ -6396,8 +6506,9 @@ export function FacultyProfilesManager() {
                   >
 
                     <option value="recruitment">Section E: Recruitment &amp; Selection</option>
-
                     <option value="fdp">Section F: Faculty Development (FDP)</option>
+                    <option value="professional-development">Section F: Professional Development Reports</option>
+                    <option value="seminars-conferences">Section F: Seminars &amp; Conferences</option>
 
                     <option value="achievements">Section G: Faculty Achievements</option>
 

@@ -54,6 +54,7 @@ import {
   getAcademicProgrammes,
   getCollegeBrochures,
   getCollegeProspectus,
+  getAcademicsPortalData,
 } from "@/lib/sanity";
 import {
   getEventLifecycle,
@@ -657,14 +658,17 @@ export default function HomePage() {
   const [magazines, setMagazines] = useState<MagazineItem[]>([]);
   const [newsletters, setNewsletters] = useState<NewsletterItem[]>([]);
   const [galleries, setGalleries] = useState<HomeGalleryDoc[]>([]);
-  const [sanityEvents, setSanityEvents] = useState<any[]>(fallbackEventsHistory);
+  const [sanityEvents, setSanityEvents] = useState<any[]>([]);
   const [sanityNotices, setSanityNotices] = useState<any[]>([]);
+  const [eventsLoaded, setEventsLoaded] = useState(false);
+  const [noticesLoaded, setNoticesLoaded] = useState(false);
 
   // Right Side Drawer / Modal State for Programs, Newsletters, Magazines, Student Handbook, Brochures & Prospectus
   const [activeRightDrawer, setActiveRightDrawer] = useState<"programs" | "newsletters" | "magazines" | "handbook" | "brochures" | "prospectus" | null>(null);
   const [programsTab, setProgramsTab] = useState<"all" | "ug" | "pg">("all");
   const [studentHandbooks, setStudentHandbooks] = useState<any[]>([]);
   const [academicProgrammes, setAcademicProgrammes] = useState<any[]>([]);
+  const [academicsPortal, setAcademicsPortal] = useState<any>(null);
   const [brochures, setBrochures] = useState<any[]>([]);
   const [prospectusList, setProspectusList] = useState<any[]>([]);
   const [quickDrawersLoaded, setQuickDrawersLoaded] = useState<boolean>(false);
@@ -698,7 +702,8 @@ export default function HomePage() {
 
   // Two-tier priority sort: All active "NEW" notices grouped at the very top, followed by normal notices (both sorted latest-to-oldest)
   const sortedNotices = React.useMemo(() => {
-    const list = sanityNotices.length > 0 ? sanityNotices : defaultNoticesList;
+    if (!noticesLoaded) return [];
+    const list = sanityNotices;
     return [...list].sort((a, b) => {
       const isNewA = isNoticeNew(a.date, a.newUntil, a.isNew);
       const isNewB = isNoticeNew(b.date, b.newUntil, b.isNew);
@@ -712,7 +717,7 @@ export default function HomePage() {
       const timeB = parseNoticeDateToTimestamp(b.date, b._createdAt);
       return timeB - timeA;
     });
-  }, [sanityNotices]);
+  }, [noticesLoaded, sanityNotices]);
 
   // Use sorted notices directly without duplicating list so each notice appears strictly once (all NEW notices grouped at the top)
   const displayNotices = sortedNotices;
@@ -910,7 +915,7 @@ export default function HomePage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [magsData, newsData, bannersData, galleryData, eventsData, noticesData, handbooksData, programmesData, brochuresData, prospectusData] = await Promise.all([
+        const [magsData, newsData, bannersData, galleryData, eventsData, noticesData, handbooksData, programmesData, brochuresData, prospectusData, academicsPortalData] = await Promise.all([
           getCollegeMagazines(),
           getNewsletters(),
           getHomeBanners(),
@@ -921,20 +926,32 @@ export default function HomePage() {
           getAcademicProgrammes(),
           getCollegeBrochures(),
           getCollegeProspectus(),
+          getAcademicsPortalData(),
         ]);
 
         setMagazines(Array.isArray(magsData) ? magsData : []);
         setNewsletters(Array.isArray(newsData) ? newsData : []);
         if (bannersData && bannersData.length > 0) setHeroSlides(bannersData);
         if (galleryData && galleryData.length > 0) setGalleries(galleryData);
-        if (eventsData && eventsData.length > 0) setSanityEvents(eventsData);
-        if (noticesData && noticesData.length > 0) setSanityNotices(noticesData);
+        if (Array.isArray(eventsData)) {
+          setSanityEvents(eventsData);
+        } else {
+          setSanityEvents(fallbackEventsHistory);
+        }
+        setEventsLoaded(true);
+        if (Array.isArray(noticesData)) {
+          setSanityNotices(noticesData);
+        } else {
+          setSanityNotices(defaultNoticesList);
+        }
+        setNoticesLoaded(true);
         setStudentHandbooks(
           Array.isArray(handbooksData)
             ? handbooksData.filter((h: any) => h.year && h.fileUrl)
             : []
         );
         if (programmesData && programmesData.length > 0) setAcademicProgrammes(programmesData);
+        if (academicsPortalData) setAcademicsPortal(academicsPortalData);
         setBrochures(Array.isArray(brochuresData) ? brochuresData : []);
         setProspectusList(Array.isArray(prospectusData) ? prospectusData : []);
       } catch (err) {
@@ -1194,7 +1211,12 @@ export default function HomePage() {
               </div>
 
               {/* Single Continuous Items List matching Notice Board format - clean continuous list ("one after another") */}
-              {displayEvents.length > 0 ? (
+              {!eventsLoaded ? (
+                <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-slate-50/40 min-h-[220px] sm:min-h-[340px]">
+                  <div className="h-8 w-8 border-4 border-[#002147] border-t-transparent rounded-full animate-spin mb-3" />
+                  <p className="text-xs font-semibold text-slate-500">Loading events...</p>
+                </div>
+              ) : displayEvents.length > 0 ? (
                 <div
                   ref={eventsListRef}
                   onMouseEnter={() => setIsEventPaused(true)}
@@ -1312,10 +1334,10 @@ export default function HomePage() {
                     <Sparkles className="h-3 w-3 text-indigo-600" /> Coming Soon
                   </span>
                   <h4 className="font-outfit text-base sm:text-lg font-bold text-slate-800">
-                    Events Calendar Being Scheduled
+                    Will be updated soon
                   </h4>
                   <p className="text-xs text-slate-500 max-w-xs mt-1.5 leading-relaxed">
-                    Upcoming academic conferences, student workshops, and cultural galas will be posted here directly via Sanity.
+                    Upcoming academic conferences, student workshops, and cultural galas will be updated here soon.
                   </p>
                 </div>
               )}
@@ -1421,7 +1443,12 @@ export default function HomePage() {
               </div>
 
               {/* Items List matching client requested format - clean continuous list ("one after another") */}
-              {sortedNotices.length > 0 ? (
+              {!noticesLoaded ? (
+                <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-slate-50/40 min-h-[220px] sm:min-h-[340px]">
+                  <div className="h-8 w-8 border-4 border-[#002147] border-t-transparent rounded-full animate-spin mb-3" />
+                  <p className="text-xs font-semibold text-slate-500">Loading notices...</p>
+                </div>
+              ) : sortedNotices.length > 0 ? (
                 <div
                   ref={noticeListRef}
                   onMouseEnter={() => setIsNoticePaused(true)}
@@ -1501,10 +1528,10 @@ export default function HomePage() {
                     <Sparkles className="h-3 w-3 text-rose-600" /> Coming Soon
                   </span>
                   <h4 className="font-outfit text-base sm:text-lg font-bold text-slate-800">
-                    Official Circulars Being Published
+                    Will be updated soon
                   </h4>
                   <p className="text-xs text-slate-500 max-w-xs mt-1.5 leading-relaxed">
-                    University examination schedules, timetables, and academic circulars will be published here directly via Sanity.
+                    University examination schedules, timetables, and academic circulars will be updated here soon.
                   </p>
                 </div>
               )}
@@ -1809,7 +1836,46 @@ export default function HomePage() {
             {/* Modal Scrollable Body */}
             <div className="flex-1 overflow-y-auto bg-slate-50/50">
               {/* 1. PROGRAMS VIEW (From Academics Page) */}
-              {activeRightDrawer === "programs" && (
+              {activeRightDrawer === "programs" && (() => {
+                const normalizeProgKey = (s: string) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                const liveUgList = Array.isArray(academicsPortal?.ugProgrammes)
+                  ? academicsPortal.ugProgrammes.map((p: any, idx: number) => {
+                      const match = fallbackUgProgrammes.find((f) => normalizeProgKey(f.name) === normalizeProgKey(p.name));
+                      return {
+                        sNo: p.sNo || idx + 1,
+                        name: p.name,
+                        category: match?.category || "UG",
+                        duration: match?.duration || "3 Years",
+                        convenerQuota: p.convenerQuota ?? match?.convenerQuota ?? 0,
+                        managementQuota: p.managementQuota ?? match?.managementQuota ?? 0,
+                        totalIntake: p.sanctionedIntake ?? p.intake ?? match?.totalIntake ?? 0,
+                        deptLink: match?.deptLink || "/academics/departments",
+                        desc: match?.desc || "Undergraduate Honours programme affiliated to Acharya Nagarjuna University (ANU).",
+                      };
+                    })
+                  : fallbackUgProgrammes;
+                const livePgList = Array.isArray(academicsPortal?.pgProgrammes)
+                  ? academicsPortal.pgProgrammes.map((p: any, idx: number) => {
+                      const match = fallbackPgProgrammes.find((f) => normalizeProgKey(f.name) === normalizeProgKey(p.name));
+                      return {
+                        sNo: p.sNo || idx + 1,
+                        name: p.name,
+                        category: match?.category || "PG",
+                        duration: match?.duration || "2 Years",
+                        convenerQuota: p.convenerQuota ?? match?.convenerQuota ?? 0,
+                        managementQuota: p.managementQuota ?? match?.managementQuota ?? 0,
+                        totalIntake: p.sanctionedIntake ?? p.intake ?? match?.totalIntake ?? 0,
+                        recognition: match?.recognition || "AICTE Approved",
+                        deptLink: match?.deptLink || "/academics/departments",
+                        desc: match?.desc || "AICTE-approved Postgraduate programme.",
+                      };
+                    })
+                  : fallbackPgProgrammes;
+                const totalIntakeSum =
+                  liveUgList.reduce((acc: number, x: any) => acc + (Number(x.totalIntake) || 0), 0) +
+                  livePgList.reduce((acc: number, x: any) => acc + (Number(x.totalIntake) || 0), 0);
+
+                return (
                 <div className="p-4 sm:p-8 max-w-[1400px] mx-auto animate-fadeIn flex flex-col gap-6 font-sans">
                   {/* Header Banner */}
                   <div className="bg-gradient-to-r from-[#001730] via-[#002147] to-[#0a3d78] text-white p-6 sm:p-8 rounded-3xl relative overflow-hidden shadow-md">
@@ -1832,15 +1898,15 @@ export default function HomePage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/15 text-xs">
                       <div className="flex flex-col">
                         <span className="text-[10px] text-blue-200 uppercase font-semibold">Total UG Programmes</span>
-                        <span className="text-lg font-black font-outfit text-white">12 Specializations</span>
+                        <span className="text-lg font-black font-outfit text-white">{liveUgList.length} Specializations</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-[10px] text-blue-200 uppercase font-semibold">Total PG Programmes</span>
-                        <span className="text-lg font-black font-outfit text-white">2 AICTE Approved</span>
+                        <span className="text-lg font-black font-outfit text-white">{livePgList.length} AICTE Approved</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-[10px] text-blue-200 uppercase font-semibold">Annual Sanctioned Intake</span>
-                        <span className="text-lg font-black font-outfit text-white">515 Seats</span>
+                        <span className="text-lg font-black font-outfit text-white">{totalIntakeSum} Seats</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-[10px] text-blue-200 uppercase font-semibold">Affiliation / Approval</span>
@@ -1861,7 +1927,7 @@ export default function HomePage() {
                             : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
-                        All Programmes (14)
+                        All Programmes ({liveUgList.length + livePgList.length})
                       </button>
                       <button
                         type="button"
@@ -1872,7 +1938,7 @@ export default function HomePage() {
                             : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
-                        Undergraduate (UG) (12)
+                        Undergraduate (UG) ({liveUgList.length})
                       </button>
                       <button
                         type="button"
@@ -1883,7 +1949,7 @@ export default function HomePage() {
                             : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
-                        Postgraduate (PG) (2)
+                        Postgraduate (PG) ({livePgList.length})
                       </button>
                     </div>
 
@@ -1922,10 +1988,15 @@ export default function HomePage() {
                         </span>
                       </div>
 
+                      {livePgList.length === 0 ? (
+                        <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500 italic">
+                          Will be updated soon
+                        </div>
+                      ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {fallbackPgProgrammes.map((pg) => (
+                        {livePgList.map((pg: any, idx: number) => (
                           <div
-                            key={pg.sNo}
+                            key={`${pg.sNo || idx}-${pg.name}`}
                             className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between group"
                           >
                             <div className="flex flex-col gap-3">
@@ -1981,6 +2052,7 @@ export default function HomePage() {
                           </div>
                         ))}
                       </div>
+                      )}
                     </div>
                   )}
 
@@ -1999,10 +2071,15 @@ export default function HomePage() {
                         </span>
                       </div>
 
+                      {liveUgList.length === 0 ? (
+                        <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500 italic">
+                          Will be updated soon
+                        </div>
+                      ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {fallbackUgProgrammes.map((ug) => (
+                        {liveUgList.map((ug: any, idx: number) => (
                           <div
-                            key={ug.sNo}
+                            key={`${ug.sNo || idx}-${ug.name}`}
                             className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group"
                           >
                             <div className="flex flex-col gap-2.5">
@@ -2054,10 +2131,12 @@ export default function HomePage() {
                           </div>
                         ))}
                       </div>
+                      )}
                     </div>
                   )}
                 </div>
-              )}
+                );
+              })()}
 
               {/* 2. NEWSLETTERS VIEW (Monthly Uploads) */}
               {activeRightDrawer === "newsletters" && (

@@ -504,8 +504,8 @@ export default function FacultyClientPortal({
   const [certificateStatusModal, setCertificateStatusModal] = useState<{ year: string; title?: string } | null>(null);
 
   const handleOpenPdf = (url?: string, title?: string) => {
-    const validUrl = url && url.trim() && url !== "#" ? url.trim() : DEFAULT_PDF;
-    const cleanUrl = getCleanPdfUrl(validUrl, title);
+    if (!url || !url.trim() || url === "#" || url.includes("DefaultFile_1.pdf")) return;
+    const cleanUrl = getCleanPdfUrl(url.trim(), title);
     setCurrentPdfUrl(cleanUrl);
     setCurrentPdfTitle(title || "Faculty Document");
     setPdfModalOpen(true);
@@ -530,7 +530,7 @@ export default function FacultyClientPortal({
       try {
         const res = await fetch("/api/faculty-policies", { cache: "no-store" });
         const data = await res.json();
-        if (data.success && Array.isArray(data.documents) && data.documents.length > 0) {
+        if (data.success && Array.isArray(data.documents)) {
           setLivePolicyDocs(data.documents);
         }
       } catch (err) {
@@ -547,26 +547,28 @@ export default function FacultyClientPortal({
       return {
         title: matched.title || FACULTY_DATA.recruitment.hrPolicyDoc.title,
         subtitle: matched.subtitle || FACULTY_DATA.recruitment.hrPolicyDoc.subtitle,
-        fileUrl: matched.fileUrl || FACULTY_DATA.recruitment.hrPolicyDoc.fileUrl,
+        fileUrl: matched.fileUrl || "",
         year: matched.year || FACULTY_DATA.recruitment.hrPolicyDoc.year,
       };
     }
-    return FACULTY_DATA.recruitment.hrPolicyDoc;
+    return null;
   }, [livePolicyDocs]);
 
   // Memoized FDP Annual Reports (all, latest 3, and filtered for archive popup)
   const allFdpReports = useMemo(() => {
-    const liveFdp = livePolicyDocs.filter((d) => d.category === "fdp");
-    if (liveFdp.length > 0) {
-      return liveFdp.map((d) => ({
-        year: d.year || "2025–2026",
-        title: d.title,
-        subtitle: d.subtitle || "",
-        fileUrl: d.fileUrl || "/documents/DefaultFile_1.pdf",
-        certificatesUrl: d.certificatesUrl || "",
-      }));
-    }
-    return FACULTY_DATA.professionalDevelopment.annualReports || [];
+    const liveFdp = livePolicyDocs.filter(
+      (d) =>
+        d.category === "fdp" ||
+        d.category === "professional-development" ||
+        d.category === "seminars-conferences"
+    );
+    return liveFdp.map((d) => ({
+      year: d.year || "2025–2026",
+      title: d.title,
+      subtitle: d.subtitle || "",
+      fileUrl: d.fileUrl || "",
+      certificatesUrl: d.certificatesUrl || "",
+    }));
   }, [livePolicyDocs]);
 
   const latestFdpReports = useMemo(() => {
@@ -584,7 +586,7 @@ export default function FacultyClientPortal({
     );
   }, [allFdpReports, fdpArchiveSearchQuery]);
 
-  const hasLiveSanityFaculty = Array.isArray(initialMembers) && initialMembers.length > 0;
+  const hasLiveSanityFaculty = Array.isArray(initialMembers);
 
   const staticTeachingLookup = useMemo(() => {
     const map = new Map<string, any>();
@@ -660,7 +662,7 @@ export default function FacultyClientPortal({
         }
       }
 
-      const finalPdfUrl = pdf && (pdf.startsWith("http") || pdf.startsWith("/")) ? pdf : DEFAULT_PDF;
+      const finalPdfUrl = pdf && (pdf.startsWith("http") || pdf.startsWith("/")) ? pdf : "";
 
       return {
         ...member,
@@ -694,9 +696,9 @@ export default function FacultyClientPortal({
     return rawList.map((member, idx) => enrichMember(member, idx));
   }, [hasLiveSanityFaculty, initialMembers, staticTeachingLookup, profileSlugMap, profilePhotoMap, profilePdfMap, profileDetailsMap]);
 
-  // Section B Department Cards synchronized from live teachingStaff when Sanity is active
+  // Section B Department Cards synchronized dynamically from live teachingStaff when Sanity is active
   const departmentCards = useMemo(() => {
-    return (FACULTY_DATA.departments || []).map((dept) => {
+    const baseDepts = (FACULTY_DATA.departments || []).map((dept) => {
       if (!hasLiveSanityFaculty) {
         return {
           ...dept,
@@ -705,18 +707,42 @@ export default function FacultyClientPortal({
         };
       }
 
-      let matched = teachingStaff.filter((m) => matchesDepartment(m.department || "", dept));
-      if (matched.length === 0 && dept.slug === "department-of-mca" && dept.facultyNames.length > 0) {
-        const mcaNameSet = new Set(dept.facultyNames.map((n) => normalizeKey(n)));
-        matched = teachingStaff.filter((m) => mcaNameSet.has(normalizeKey(m.name)));
-      }
-
+      const matched = teachingStaff.filter((m) => matchesDepartment(m.department || "", dept));
       return {
         ...dept,
         membersList: matched,
         memberCount: matched.length,
       };
     });
+
+    if (hasLiveSanityFaculty) {
+      const extraDeptMap = new Map<string, any[]>();
+      teachingStaff.forEach((m) => {
+        const rawDept = (m.department || "").trim();
+        if (!rawDept || rawDept === "Academic Department") return;
+        const covered = baseDepts.some((bd) => matchesDepartment(rawDept, bd as any));
+        if (!covered) {
+          const arr = extraDeptMap.get(rawDept) || [];
+          arr.push(m);
+          extraDeptMap.set(rawDept, arr);
+        }
+      });
+      extraDeptMap.forEach((members, deptTitle) => {
+        baseDepts.push({
+          id: `dept-custom-${baseDepts.length + 1}`,
+          slug: normalizeDeptText(deptTitle).replace(/\s+/g, "-"),
+          name: `${baseDepts.length + 1}. Department of ${deptTitle}`,
+          tagline: "",
+          description: "",
+          facultyNames: members.map((m) => m.name),
+          members,
+          membersList: members,
+          memberCount: members.length,
+        } as any);
+      });
+    }
+
+    return baseDepts;
   }, [hasLiveSanityFaculty, teachingStaff]);
 
   // Non-Teaching Staff grouped by category from Sanity when active (Section C)
@@ -726,7 +752,12 @@ export default function FacultyClientPortal({
     }
 
     const nonTeachingAll = (initialMembers || []).filter(
-      (m: any) => m.staffType !== "teaching" && m.staffType !== "visiting" && m.showOnWebsite !== false
+      (m: any) =>
+        m.staffType !== "teaching" &&
+        m.staffType !== "visiting" &&
+        m.employmentType !== "Visiting" &&
+        m.employmentType !== "Adjunct" &&
+        m.showOnWebsite !== false
     );
 
     const administrative: any[] = [];
@@ -773,7 +804,7 @@ export default function FacultyClientPortal({
       return (initialMembers || [])
         .filter(
           (m: any) =>
-            m.staffType === "visiting" &&
+            (m.staffType === "visiting" || m.employmentType === "Visiting" || m.employmentType === "Adjunct") &&
             m.showOnWebsite !== false &&
             !DUMMY_VISITING_NAMES.includes((m.name || m.facultyName || "").trim().toLowerCase())
         )
@@ -787,7 +818,7 @@ export default function FacultyClientPortal({
           dateOfJoining: m.dateOfJoining || "—",
           experience: m.experience || m.totalExperience || "—",
           specialization: m.specialization || (Array.isArray(m.areaOfExpertise) ? m.areaOfExpertise.join(", ") : m.areaOfExpertise) || "",
-          profilePdfUrl: m.profilePdfUrl || m.facultyProfilePdfUrl || DEFAULT_PDF,
+          profilePdfUrl: m.profilePdfUrl || m.facultyProfilePdfUrl || "",
           imageUrl: m.imageUrl || m.profilePhotoUrl || "/images/Crest_Logo.png",
         }));
     }
@@ -797,7 +828,7 @@ export default function FacultyClientPortal({
       ...m,
       sNo: idx + 1,
       imageUrl: m.imageUrl || "/images/Crest_Logo.png",
-      profilePdfUrl: m.profilePdfUrl || DEFAULT_PDF,
+      profilePdfUrl: m.profilePdfUrl || "",
     }));
   }, [hasLiveSanityFaculty, initialMembers]);
 
@@ -1103,7 +1134,7 @@ export default function FacultyClientPortal({
                                 Select Academic Department:
                               </span>
                               <span className="text-xs font-bold text-[#002147]">
-                                15 Academic Departments Available
+                                {departmentCards.length} Academic Departments Available
                               </span>
                             </div>
                           </div>
@@ -1173,7 +1204,12 @@ export default function FacultyClientPortal({
 
                                 {/* Member Cards */}
                                 <div className="flex flex-col gap-4">
-                                  {dept.membersList.map((rawMem: any, mIdx: number) => {
+                                  {dept.membersList.length === 0 ? (
+                                    <div className="p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs font-bold text-slate-500">
+                                      Will be updated soon
+                                    </div>
+                                  ) : (
+                                  dept.membersList.map((rawMem: any, mIdx: number) => {
                                     const facultyName = typeof rawMem === 'string' ? rawMem : rawMem.name;
                                     const rawEmpId = (typeof rawMem === 'object' && rawMem.employeeId ? rawMem.employeeId : "").trim().toUpperCase();
                                     const normName = normalizeKey(facultyName);
@@ -1190,7 +1226,7 @@ export default function FacultyClientPortal({
                                       employeeId: rawMem.employeeId || globalMember?.employeeId || "—",
                                       profileSlug: globalMember?.profileSlug,
                                       imageUrl: globalMember?.imageUrl,
-                                      pdfUrl: globalMember?.pdfUrl || DEFAULT_PDF
+                                      pdfUrl: globalMember?.pdfUrl || ""
                                     };
 
                                     return (
@@ -1258,19 +1294,21 @@ export default function FacultyClientPortal({
                                           </div>
                                           
                                           {/* View Profile Button Below Picture */}
-                                          <button
-                                            type="button"
-                                            onClick={() => handleOpenPdf(member.pdfUrl || DEFAULT_PDF, `${member.name} - Faculty Profile`)}
-                                            className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
-                                            title={`View Profile PDF for ${member.name}`}
-                                          >
-                                            <FileText className="w-3.5 h-3.5" />
-                                            <span>View Profile</span>
-                                          </button>
+                                          {member.pdfUrl ? (
+                                            <button
+                                              type="button"
+                                              onClick={() => handleOpenPdf(member.pdfUrl, `${member.name} - Faculty Profile`)}
+                                              className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
+                                              title={`View Profile PDF for ${member.name}`}
+                                            >
+                                              <FileText className="w-3.5 h-3.5" />
+                                              <span>View Profile</span>
+                                            </button>
+                                          ) : null}
                                         </div>
                                       </div>
                                     );
-                                  })}
+                                  }))}
                                 </div>
                               </div>
                             ))}
@@ -1352,10 +1390,18 @@ export default function FacultyClientPortal({
                             <tbody className="divide-y divide-slate-100 text-xs sm:text-[13px]">
                               {(nonTeachingStaffByCategory[
                                 activeNonTeachingTab === "contingent" ? "support" : activeNonTeachingTab
+                              ] || []).length === 0 ? (
+                                <tr>
+                                  <td colSpan={6} className="py-10 text-center text-slate-500 font-bold text-xs">
+                                    Will be updated soon
+                                  </td>
+                                </tr>
+                              ) : (nonTeachingStaffByCategory[
+                                activeNonTeachingTab === "contingent" ? "support" : activeNonTeachingTab
                               ] || []).map((m: any) => {
                                 const normName = normalizeKey(m.name);
                                 const photo = m.imageUrl || profilePhotoMap[normName] || profilePhotoMap[m.name] || "";
-                                const pdf = m.profilePdfUrl || profilePdfMap[normName] || profilePdfMap[m.name] || DEFAULT_PDF;
+                                const pdf = m.profilePdfUrl || profilePdfMap[normName] || profilePdfMap[m.name] || "";
                                 const staffClassification = activeNonTeachingTab === "administrative" ? "Administrative Staff" : activeNonTeachingTab === "technical" ? "Laboratory & Technical Support Staff" : "Contingent Staff";
                                 const staffDept = m.department || (activeNonTeachingTab === "administrative" ? "Administration" : activeNonTeachingTab === "technical" ? "Technical & Laboratory Support" : "Campus Support & Maintenance");
 
@@ -1435,7 +1481,11 @@ export default function FacultyClientPortal({
 
                         {/* Individual Visiting Faculty Member Profile Cards */}
                         <div className="flex flex-col gap-4">
-                          {visitingStaff.map((member: any, idx: number) => (
+                          {visitingStaff.length === 0 ? (
+                            <div className="p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs font-bold text-slate-500">
+                              Will be updated soon
+                            </div>
+                          ) : visitingStaff.map((member: any, idx: number) => (
                             <div
                               key={member.employeeId ? `${member.employeeId}-${idx}` : `${member.name}-${idx}`}
                               className="bg-slate-50/60 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center md:items-stretch justify-between gap-6 transition-all duration-300"
@@ -1505,15 +1555,17 @@ export default function FacultyClientPortal({
                                 </div>
 
                                 {/* View Profile Button Below Picture */}
-                                <button
-                                  type="button"
-                                  onClick={() => handleOpenPdf(member.profilePdfUrl || DEFAULT_PDF, `${member.name} - Visiting Faculty Profile`)}
-                                  className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
-                                  title={`View Profile PDF for ${member.name}`}
-                                >
-                                  <FileText className="w-3.5 h-3.5" />
-                                  <span>View Profile</span>
-                                </button>
+                                {member.profilePdfUrl ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenPdf(member.profilePdfUrl, `${member.name} - Visiting Faculty Profile`)}
+                                    className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
+                                    title={`View Profile PDF for ${member.name}`}
+                                  >
+                                    <FileText className="w-3.5 h-3.5" />
+                                    <span>View Profile</span>
+                                  </button>
+                                ) : null}
                               </div>
                             </div>
                           ))}
@@ -1538,30 +1590,34 @@ export default function FacultyClientPortal({
                           </div>
 
                           {/* Human Resource Policy Document Button on Right Side */}
-                          <div className="shrink-0 flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleOpenPdf(
-                                  hrPolicyDoc.fileUrl,
-                                  "Human Resource Policy Document - St. Ann's College for Women"
-                                )
-                              }
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-                              title="View Human Resource Policy Document PDF"
-                            >
-                              <FileText className="w-4 h-4 text-blue-300" />
-                              <span>Human Resource Policy Document</span>
-                            </button>
-                            <a
-                              href={hrPolicyDoc.fileUrl}
-                              download
-                              className="inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 transition-all shadow-sm active:scale-95"
-                              title="Download HR Policy Document PDF"
-                            >
-                              <Download className="w-4 h-4" />
-                            </a>
-                          </div>
+                          {hrPolicyDoc?.fileUrl ? (
+                            <div className="shrink-0 flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleOpenPdf(
+                                    hrPolicyDoc.fileUrl,
+                                    "Human Resource Policy Document - St. Ann's College for Women"
+                                  )
+                                }
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                                title="View Human Resource Policy Document PDF"
+                              >
+                                <FileText className="w-4 h-4 text-blue-300" />
+                                <span>{hrPolicyDoc.title || "Human Resource Policy Document"}</span>
+                              </button>
+                              <a
+                                href={hrPolicyDoc.fileUrl}
+                                download
+                                className="inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 transition-all shadow-sm active:scale-95"
+                                title="Download HR Policy Document PDF"
+                              >
+                                <Download className="w-4 h-4" />
+                              </a>
+                            </div>
+                          ) : (
+                            <span className="shrink-0 text-xs font-bold text-slate-400 italic">Will be updated soon</span>
+                          )}
                         </div>
 
                         {/* Recruitment Pillars */}
@@ -1585,6 +1641,12 @@ export default function FacultyClientPortal({
                             </div>
                           ))}
                         </div>
+
+                        <CategoryUploadedDocsPanel
+                          title="Uploaded Recruitment & HR Policy Documents"
+                          docs={livePolicyDocs.filter((d) => d.category === "recruitment")}
+                          onOpenPdf={handleOpenPdf}
+                        />
                       </div>
                     )}
 
@@ -1648,9 +1710,13 @@ export default function FacultyClientPortal({
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {allFdpReports.map((report) => (
+                            {allFdpReports.length === 0 ? (
+                              <div className="sm:col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs font-bold text-slate-500">
+                                Will be updated soon
+                              </div>
+                            ) : allFdpReports.map((report, rIdx) => (
                               <div
-                                key={report.year}
+                                key={`${report.year}-${rIdx}`}
                                 className="bg-slate-50/70 border-2 border-slate-200/90 rounded-2xl p-5 flex flex-col justify-between hover:bg-white hover:border-indigo-300 hover:shadow-md transition-all group"
                               >
                                 <div>
@@ -1667,29 +1733,35 @@ export default function FacultyClientPortal({
 
                                 <div className="mt-4 pt-3 border-t border-slate-200/60 flex flex-wrap items-center gap-2.5">
                                   {/* View Document Button */}
-                                  <button
-                                    onClick={() => handleOpenPdf(report.fileUrl, report.title)}
-                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
-                                  >
-                                    <Eye className="w-3.5 h-3.5" />
-                                    <span>View PDF</span>
-                                  </button>
+                                  {report.fileUrl ? (
+                                    <button
+                                      onClick={() => handleOpenPdf(report.fileUrl, report.title)}
+                                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                      <span>View PDF</span>
+                                    </button>
+                                  ) : (
+                                    <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                  )}
 
                                   {/* View Certificates Button Beside Document */}
-                                  <button
-                                    onClick={() => {
-                                      handleViewCertificates(
-                                        report.certificatesUrl,
-                                        report.year,
-                                        `Academic Year ${report.year} - FDP & Seminars Certificates`
-                                      );
-                                    }}
-                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
-                                    title="View Verified FDP & Seminars Certificates"
-                                  >
-                                    <Award className="w-3.5 h-3.5" />
-                                    <span>View Certificates</span>
-                                  </button>
+                                  {report.certificatesUrl && (
+                                    <button
+                                      onClick={() => {
+                                        handleViewCertificates(
+                                          report.certificatesUrl,
+                                          report.year,
+                                          `Academic Year ${report.year} - FDP & Seminars Certificates`
+                                        );
+                                      }}
+                                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+                                      title="View Verified FDP & Seminars Certificates"
+                                    >
+                                      <Award className="w-3.5 h-3.5" />
+                                      <span>View Certificates</span>
+                                    </button>
+                                  )}
                                 </div>
                               </div>
                             ))}
@@ -1768,40 +1840,48 @@ export default function FacultyClientPortal({
                                       </span>
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.publicationsDoc, `Research Publications - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.publicationsDoc && !rec.publicationsDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.publicationsDoc, `Research Publications - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.patentsDoc, `Patents & Innovations - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.patentsDoc && !rec.patentsDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.patentsDoc, `Patents & Innovations - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.booksDoc, `Books & Chapters - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.booksDoc && !rec.booksDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.booksDoc, `Books & Chapters - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.academicDoc, `Academic Contributions - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.academicDoc && !rec.academicDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.academicDoc, `Academic Contributions - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                   </tr>
                                 ))}
@@ -1888,40 +1968,48 @@ export default function FacultyClientPortal({
                                       </span>
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.exchangeDoc, `Faculty Exchange - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.exchangeDoc && !rec.exchangeDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.exchangeDoc, `Faculty Exchange - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.visitsDoc, `Academic Visits - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.visitsDoc && !rec.visitsDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.visitsDoc, `Academic Visits - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.guestLecturesDoc, `Guest Lectures - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.guestLecturesDoc && !rec.guestLecturesDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.guestLecturesDoc, `Guest Lectures - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.collaborativeDoc, `Collaborative Academic Activities - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.collaborativeDoc && !rec.collaborativeDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.collaborativeDoc, `Collaborative Academic Activities - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                   </tr>
                                 ))}
@@ -2009,49 +2097,59 @@ export default function FacultyClientPortal({
                                       </span>
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.appraisalDoc, `Performance Appraisal System - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.appraisalDoc && !rec.appraisalDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.appraisalDoc, `Performance Appraisal System - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.annualDoc, `Annual Faculty Appraisal - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.annualDoc && !rec.annualDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.annualDoc, `Annual Faculty Appraisal - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.indicatorsDoc, `Academic Performance Indicators - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.indicatorsDoc && !rec.indicatorsDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.indicatorsDoc, `Academic Performance Indicators - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.feedbackDoc, `Teaching Feedback - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.feedbackDoc && !rec.feedbackDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.feedbackDoc, `Teaching Feedback - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.appraisal360Doc, `360-Degree Appraisal - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.appraisal360Doc && !rec.appraisal360Doc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.appraisal360Doc, `360-Degree Appraisal - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                   </tr>
                                 ))}
@@ -2139,49 +2237,59 @@ export default function FacultyClientPortal({
                                       </span>
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.welfareDoc, `Welfare Measures - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.welfareDoc && !rec.welfareDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.welfareDoc, `Welfare Measures - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.leaveDoc, `Leave & Professional Development Support - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.leaveDoc && !rec.leaveDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.leaveDoc, `Leave & Professional Development Support - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.financialDoc, `Financial Assistance - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.financialDoc && !rec.financialDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.financialDoc, `Financial Assistance - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.researchDoc, `Research Support - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.researchDoc && !rec.researchDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.researchDoc, `Research Support - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                     <td className="px-4 py-3 text-center">
-                                      <button
-                                        onClick={() => handleOpenPdf(rec.ictDoc, `ICT & Digital Learning Support - ${rec.year}`)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
-                                      >
-                                        <Eye className="w-3.5 h-3.5" />
-                                        View PDF
-                                      </button>
+                                      {rec.ictDoc && !rec.ictDoc.includes("DefaultFile_1.pdf") ? (
+                                        <button
+                                          onClick={() => handleOpenPdf(rec.ictDoc, `ICT & Digital Learning Support - ${rec.year}`)}
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 hover:bg-[#002147] hover:text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          View PDF
+                                        </button>
+                                      ) : <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>}
                                     </td>
                                   </tr>
                                 ))}
@@ -2831,16 +2939,18 @@ export default function FacultyClientPortal({
                 Official Academic Record — St. Ann&apos;s College for Women
               </span>
               <div className="flex items-center gap-3 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleOpenPdf(selectedProfile.pdfUrl || DEFAULT_PDF, `${selectedProfile.name} - Faculty Profile`);
-                  }}
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Open Official Profile PDF</span>
-                </button>
+                {selectedProfile.pdfUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleOpenPdf(selectedProfile.pdfUrl, `${selectedProfile.name} - Faculty Profile`);
+                    }}
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#002147] hover:bg-[#003366] text-white text-xs font-bold shadow transition-all active:scale-95 cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Open Official Profile PDF</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setProfileModalOpen(false)}

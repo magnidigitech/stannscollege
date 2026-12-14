@@ -47,8 +47,8 @@ const MONTH_NAMES = [
 ];
 
 export default function EventsPage() {
-  const [events, setEvents] = useState<any[]>(fallbackEventsHistory);
-  const [loading, setLoading] = useState(false);
+  const [events, setEvents] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("all");
 
@@ -107,7 +107,7 @@ export default function EventsPage() {
       setLoading(true);
       try {
         const data = await getEvents();
-        if (data && data.length > 0) {
+        if (Array.isArray(data)) {
           setEvents(data);
         } else {
           setEvents(fallbackEventsHistory);
@@ -301,9 +301,13 @@ export default function EventsPage() {
           ) : filteredEvents.length === 0 ? (
             <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto shadow-sm">
               <Calendar className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="font-outfit text-lg font-bold text-slate-800">No events found</h3>
+              <h3 className="font-outfit text-lg font-bold text-slate-800">
+                {events.length === 0 ? "Will be updated soon" : "No events found"}
+              </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Try refining your search terms or filter selection to find relevant records.
+                {events.length === 0
+                  ? "Upcoming seminars, academic workshops, and campus events will be updated here soon."
+                  : "Try refining your search terms or filter selection to find relevant records."}
               </p>
             </div>
           ) : (

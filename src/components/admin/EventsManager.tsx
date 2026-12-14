@@ -257,7 +257,11 @@ export default function EventsManager() {
   const handleUpdateDocument = (index: number, field: string, value: any) => {
     setFormData((prev) => {
       const updated = [...(prev.documents || [])];
-      updated[index] = { ...updated[index], [field]: value };
+      updated[index] = {
+        ...updated[index],
+        [field]: value,
+        ...(field === "url" && value === "" ? { assetId: "", originalFilename: "" } : {}),
+      };
       return { ...prev, documents: updated };
     });
   };
@@ -1415,15 +1419,26 @@ export default function EventsManager() {
 
                         <div>
                           <label className="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">
-                            Or Enter Direct URL (Optional)
+                            Uploaded File URL
                           </label>
-                          <input
-                            type="url"
-                            placeholder="https://.../event-circular.pdf"
-                            value={doc.url || ""}
-                            onChange={(e) => handleUpdateDocument(idx, "url", e.target.value)}
-                            className="w-full px-2.5 py-1 bg-white rounded-lg border border-slate-200 text-xs font-mono text-slate-600 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
-                          />
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="url"
+                              readOnly
+                              placeholder="Upload PDF using the button above"
+                              value={doc.url || ""}
+                              className="w-full px-2.5 py-1 bg-slate-100 rounded-lg border border-slate-200 text-xs font-mono text-slate-600 cursor-not-allowed"
+                            />
+                            {doc.url && (
+                              <button
+                                type="button"
+                                onClick={() => handleUpdateDocument(idx, "url", "")}
+                                className="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold shrink-0 cursor-pointer"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}

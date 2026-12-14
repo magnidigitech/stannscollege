@@ -44,7 +44,8 @@ import {
   AqarMasterReportRow
 } from "@/types/quality-assurance";
 
-const DEFAULT_PDF = "/documents/DefaultFile_1.pdf";
+const isValidQaDocUrl = (u?: string | null): u is string =>
+  !!u && u.trim() !== "" && u.trim() !== "/documents/DefaultFile_1.pdf";
 
 export const qualityMeta: Record<string, {
   subtitle: string;
@@ -396,16 +397,20 @@ function AboutIqacRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{item.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">{item.label || `IQAC Committee Composition ${item.year}`}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(item.pdfUrl || DEFAULT_PDF);
-                          setActivePdfTitle(item.label || `IQAC Committee Composition ${item.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View PDF Document
-                      </button>
+                      {isValidQaDocUrl(item.pdfUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(item.pdfUrl!);
+                            setActivePdfTitle(item.label || `IQAC Committee Composition ${item.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View PDF Document
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -654,58 +659,74 @@ function IqacMeetingsPlanningRenderer({
                     
                     {/* Meeting I */}
                     <td className="px-4 py-3 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.m1Doc || row.m1Minutes || DEFAULT_PDF);
-                          setActivePdfTitle(`${row.year} – Meeting I (Minutes & ATR)`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                      >
-                        <FileText className="h-3.5 w-3.5" />
-                        <span>View</span>
-                      </button>
+                      {isValidQaDocUrl(row.m1Doc || row.m1Minutes) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl((row.m1Doc || row.m1Minutes)!);
+                            setActivePdfTitle(`${row.year} – Meeting I (Minutes & ATR)`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
 
                     {/* Meeting II */}
                     <td className="px-4 py-3 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.m2Doc || row.m2Minutes || DEFAULT_PDF);
-                          setActivePdfTitle(`${row.year} – Meeting II (Minutes & ATR)`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                      >
-                        <FileText className="h-3.5 w-3.5" />
-                        <span>View</span>
-                      </button>
+                      {isValidQaDocUrl(row.m2Doc || row.m2Minutes) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl((row.m2Doc || row.m2Minutes)!);
+                            setActivePdfTitle(`${row.year} – Meeting II (Minutes & ATR)`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
 
                     {/* Meeting III */}
                     <td className="px-4 py-3 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.m3Doc || row.m3Minutes || DEFAULT_PDF);
-                          setActivePdfTitle(`${row.year} – Meeting III (Minutes & ATR)`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                      >
-                        <FileText className="h-3.5 w-3.5" />
-                        <span>View</span>
-                      </button>
+                      {isValidQaDocUrl(row.m3Doc || row.m3Minutes) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl((row.m3Doc || row.m3Minutes)!);
+                            setActivePdfTitle(`${row.year} – Meeting III (Minutes & ATR)`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
 
                     {/* Meeting IV */}
                     <td className="px-4 py-3 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.m4Doc || row.m4Minutes || DEFAULT_PDF);
-                          setActivePdfTitle(`${row.year} – Meeting IV (Minutes & ATR)`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
-                      >
-                        <FileText className="h-3.5 w-3.5" />
-                        <span>View</span>
-                      </button>
+                      {isValidQaDocUrl(row.m4Doc || row.m4Minutes) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl((row.m4Doc || row.m4Minutes)!);
+                            setActivePdfTitle(`${row.year} – Meeting IV (Minutes & ATR)`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-bold transition-all border border-blue-200 shadow-4xs"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
 
                   </tr>
@@ -747,16 +768,20 @@ function IqacMeetingsPlanningRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">Annual Action Plan {row.year}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.planUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Annual Action Plan ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Action Plan (PDF)
-                      </button>
+                      {isValidQaDocUrl(row.planUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.planUrl!);
+                            setActivePdfTitle(`Annual Action Plan ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Action Plan (PDF)
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -797,16 +822,20 @@ function IqacMeetingsPlanningRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">IQAC Annual Report {row.year}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`IQAC Annual Report ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Annual Report (PDF)
-                      </button>
+                      {isValidQaDocUrl(row.reportUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.reportUrl!);
+                            setActivePdfTitle(`IQAC Annual Report ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Annual Report (PDF)
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -907,28 +936,36 @@ function IqacAuditsEnhancementRenderer({
                     <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`AAA Audit Report ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View AAA Report
-                      </button>
+                      {isValidQaDocUrl(row.reportUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.reportUrl!);
+                            setActivePdfTitle(`AAA Audit Report ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View AAA Report
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`AAA Audit ATR ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View AAA ATR
-                      </button>
+                      {isValidQaDocUrl(row.atrUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.atrUrl!);
+                            setActivePdfTitle(`AAA Audit ATR ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View AAA ATR
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -968,28 +1005,36 @@ function IqacAuditsEnhancementRenderer({
                     <td className="px-6 py-3.5 font-bold text-slate-500 text-xs">{idx + 1}</td>
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.reportUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Green & Environment Audit Report ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Audit Report
-                      </button>
+                      {isValidQaDocUrl(row.reportUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.reportUrl!);
+                            setActivePdfTitle(`Green & Environment Audit Report ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Audit Report
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.atrUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Green & Environment Audit ATR ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Audit ATR
-                      </button>
+                      {isValidQaDocUrl(row.atrUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.atrUrl!);
+                            setActivePdfTitle(`Green & Environment Audit ATR ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Audit ATR
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -1030,16 +1075,20 @@ function IqacAuditsEnhancementRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Quality Initiatives ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Initiative Report
-                      </button>
+                      {isValidQaDocUrl(row.docUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.docUrl!);
+                            setActivePdfTitle(`Quality Initiatives ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Initiative Report
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -1080,16 +1129,20 @@ function IqacAuditsEnhancementRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Quality Enhancement Measures ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Document
-                      </button>
+                      {isValidQaDocUrl(row.docUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.docUrl!);
+                            setActivePdfTitle(`Quality Enhancement Measures ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Document
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -1174,16 +1227,20 @@ function IqacAuditsEnhancementRenderer({
                       <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                       <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
                       <td className="px-6 py-3.5 text-center">
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                            setActivePdfTitle(`CQI Review Register ${row.year}`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View CQI Register
-                        </button>
+                        {isValidQaDocUrl(row.docUrl) ? (
+                          <button
+                            onClick={() => {
+                              setActivePdfUrl(row.docUrl!);
+                              setActivePdfTitle(`CQI Review Register ${row.year}`);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            View CQI Register
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -1308,31 +1365,39 @@ function BestPracticesRenderer({
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1.5">
                         <span className="text-slate-800 font-bold text-xs">{row.practice1Title}</span>
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.practice1Url || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Best Practice I`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
-                        >
-                          <Eye className="h-3 w-3" />
-                          View Best Practice – I
-                        </button>
+                        {isValidQaDocUrl(row.practice1Url) ? (
+                          <button
+                            onClick={() => {
+                              setActivePdfUrl(row.practice1Url!);
+                              setActivePdfTitle(`${row.year} – Best Practice I`);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
+                          >
+                            <Eye className="h-3 w-3" />
+                            View Best Practice – I
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1.5">
                         <span className="text-slate-800 font-bold text-xs">{row.practice2Title}</span>
-                        <button
-                          onClick={() => {
-                            setActivePdfUrl(row.practice2Url || DEFAULT_PDF);
-                            setActivePdfTitle(`${row.year} – Best Practice II`);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
-                        >
-                          <Eye className="h-3 w-3" />
-                          View Best Practice – II
-                        </button>
+                        {isValidQaDocUrl(row.practice2Url) ? (
+                          <button
+                            onClick={() => {
+                              setActivePdfUrl(row.practice2Url!);
+                              setActivePdfTitle(`${row.year} – Best Practice II`);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs w-fit"
+                          >
+                            <Eye className="h-3 w-3" />
+                            View Best Practice – II
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -1441,16 +1506,20 @@ function InstitutionalDistinctivenessRenderer({
                     <td className="px-6 py-3.5 font-black text-[#002147] whitespace-nowrap">{row.year}</td>
                     <td className="px-6 py-3.5 text-slate-700 font-semibold">{row.title}</td>
                     <td className="px-6 py-3.5 text-center">
-                      <button
-                        onClick={() => {
-                          setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                          setActivePdfTitle(`Institutional Distinctiveness ${row.year}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        View Distinctiveness Report (PDF)
-                      </button>
+                      {isValidQaDocUrl(row.docUrl) ? (
+                        <button
+                          onClick={() => {
+                            setActivePdfUrl(row.docUrl!);
+                            setActivePdfTitle(`Institutional Distinctiveness ${row.year}`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View Distinctiveness Report (PDF)
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -1845,31 +1914,46 @@ function NaacCycle1Renderer({
                               </a>
                             ) : row.sNo === 9 ? (
                               <div className="inline-flex items-center gap-1.5">
-                                <button
-                                  onClick={() => {
-                                    setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/395dc0faebe1dd07d2c53322faaa55098d0e2654.pdf");
-                                    setActivePdfTitle("Self-Declaration [11-01-2024]");
-                                  }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
-                                >
-                                  <Eye className="h-3.5 w-3.5" />
-                                  Self-Declaration
-                                </button>
-                                <button
-                                  onClick={() => {
-                                    setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/a931936e490a29606d1ef2af64eee76d4f1ce5e0.pdf");
-                                    setActivePdfTitle("Undertaking");
-                                  }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
-                                >
-                                  <Eye className="h-3.5 w-3.5" />
-                                  Undertaking
-                                </button>
+                                {isValidQaDocUrl(row.docUrl) && !row.docUrl.startsWith("#") ? (
+                                  <button
+                                    onClick={() => {
+                                      setActivePdfUrl(row.docUrl!);
+                                      setActivePdfTitle(row.title || "Self-Declaration & Undertaking");
+                                    }}
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                                  >
+                                    <Eye className="h-3.5 w-3.5" />
+                                    {row.actionText || "View Document"}
+                                  </button>
+                                ) : (
+                                  <>
+                                    <button
+                                      onClick={() => {
+                                        setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/395dc0faebe1dd07d2c53322faaa55098d0e2654.pdf");
+                                        setActivePdfTitle("Self-Declaration [11-01-2024]");
+                                      }}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                                    >
+                                      <Eye className="h-3.5 w-3.5" />
+                                      Self-Declaration
+                                    </button>
+                                    <button
+                                      onClick={() => {
+                                        setActivePdfUrl("https://cdn.sanity.io/files/fhjwqub5/production/a931936e490a29606d1ef2af64eee76d4f1ce5e0.pdf");
+                                        setActivePdfTitle("Undertaking");
+                                      }}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                                    >
+                                      <Eye className="h-3.5 w-3.5" />
+                                      Undertaking
+                                    </button>
+                                  </>
+                                )}
                               </div>
-                            ) : (
+                            ) : isValidQaDocUrl(row.docUrl) ? (
                               <button
                                 onClick={() => {
-                                  setActivePdfUrl(row.docUrl || DEFAULT_PDF);
+                                  setActivePdfUrl(row.docUrl!);
                                   setActivePdfTitle(row.title);
                                 }}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
@@ -1877,6 +1961,8 @@ function NaacCycle1Renderer({
                                 <Eye className="h-3.5 w-3.5" />
                                 {row.actionText || "View PDF Document"}
                               </button>
+                            ) : (
+                              <span className="text-xs text-slate-400 italic">Will be updated soon</span>
                             )}
                           </td>
                         </tr>
@@ -1933,16 +2019,20 @@ function NaacCycle1Renderer({
                           </td>
                           <td className="px-6 py-3.5 font-bold text-[#002147] border-r border-blue-200">{row.title}</td>
                           <td className="px-6 py-3.5 text-center">
-                            <button
-                              onClick={() => {
-                                setActivePdfUrl(row.docUrl || DEFAULT_PDF);
-                                setActivePdfTitle(`${row.sNo} - ${row.title}`);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
-                            >
-                              <Eye className="h-3.5 w-3.5" />
-                              View Document
-                            </button>
+                            {isValidQaDocUrl(row.docUrl) ? (
+                              <button
+                                onClick={() => {
+                                  setActivePdfUrl(row.docUrl!);
+                                  setActivePdfTitle(`${row.sNo} - ${row.title}`);
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                                View Document
+                              </button>
+                            ) : (
+                              <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                            )}
                           </td>
                         </tr>
                         );
@@ -2153,16 +2243,20 @@ function AqarReportsRenderer({
                           {row.year}
                         </td>
                         <td className="px-6 py-3.5 text-center border-r border-blue-200">
-                          <button
-                            onClick={() => {
-                              setActivePdfUrl(row.aqarUrl || DEFAULT_PDF);
-                              setActivePdfTitle(`AQAR Report ${row.year}`);
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            View AQAR Report
-                          </button>
+                          {isValidQaDocUrl(row.aqarUrl) ? (
+                            <button
+                              onClick={() => {
+                                setActivePdfUrl(row.aqarUrl!);
+                                setActivePdfTitle(`AQAR Report ${row.year}`);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                              View AQAR Report
+                            </button>
+                          ) : (
+                            <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                          )}
                         </td>
                         <td className="px-6 py-3.5 text-center">
                           {row.supportingDocsAvailable ? (
@@ -2174,16 +2268,7 @@ function AqarReportsRenderer({
                               Explore 207 Documents (8 Criteria)
                             </button>
                           ) : (
-                            <button
-                              onClick={() => {
-                                setActivePdfUrl(DEFAULT_PDF);
-                                setActivePdfTitle(`Supporting Documents ${row.year}`);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-[#002147] text-xs font-bold transition-all border border-blue-300 shadow-xs active:scale-95 cursor-pointer"
-                            >
-                              <FileText className="h-3.5 w-3.5 text-blue-700" />
-                              View Documents
-                            </button>
+                            <span className="text-xs text-slate-400 italic">Will be updated soon</span>
                           )}
                         </td>
                       </tr>
@@ -2382,15 +2467,14 @@ const CriterionViewer = ({
         label: doc.label,
         subDocuments: doc.subDocuments
       });
-    } else if (doc.documentUrl) {
+    } else if (isValidQaDocUrl(doc.documentUrl)) {
       openPdf(doc.documentUrl, `${metricNum} - ${doc.label}`);
-    } else {
-      openPdf(DEFAULT_PDF, `${metricNum} - ${doc.label}`);
     }
   };
 
   const openPdf = (url: string, title: string) => {
-    setActivePdfUrl(url || DEFAULT_PDF);
+    if (!isValidQaDocUrl(url)) return;
+    setActivePdfUrl(url);
     setActivePdfTitle(title);
   };
 
@@ -2736,14 +2820,18 @@ const CriterionViewer = ({
                         )}
                       </div>
                     </div>
-                    <button
-                      onClick={() => {
-                        openPdf(sub.url || DEFAULT_PDF, sub.name);
-                      }}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs shrink-0"
-                    >
-                      View
-                    </button>
+                    {isValidQaDocUrl(sub.url) ? (
+                      <button
+                        onClick={() => {
+                          openPdf(sub.url!, sub.name);
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-4xs shrink-0"
+                      >
+                        View
+                      </button>
+                    ) : (
+                      <span className="text-xs text-slate-400 italic shrink-0">Will be updated soon</span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -2833,7 +2921,8 @@ function InlinePdfModal({
   title: string;
   onClose: () => void;
 }) {
-  const effectiveUrl = url || DEFAULT_PDF;
+  if (!isValidQaDocUrl(url)) return null;
+  const effectiveUrl = url;
 
   useEffect(() => {
     document.body.classList.add("modal-open");

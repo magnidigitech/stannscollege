@@ -154,13 +154,13 @@ const ensureDocument10Fields = (loadedData: any): QualityAssuranceData => {
 
       ...m,
 
-      m1Doc: m.m1Doc || m.m1Minutes || "/documents/DefaultFile_1.pdf",
+      m1Doc: m.m1Doc ?? m.m1Minutes ?? "",
 
-      m2Doc: m.m2Doc || m.m2Minutes || "/documents/DefaultFile_1.pdf",
+      m2Doc: m.m2Doc ?? m.m2Minutes ?? "",
 
-      m3Doc: m.m3Doc || m.m3Minutes || "/documents/DefaultFile_1.pdf",
+      m3Doc: m.m3Doc ?? m.m3Minutes ?? "",
 
-      m4Doc: m.m4Doc || m.m4Minutes || "/documents/DefaultFile_1.pdf"
+      m4Doc: m.m4Doc ?? m.m4Minutes ?? ""
 
     })),
 
@@ -738,7 +738,7 @@ export function QualityAssuranceManager({
 
         year: newYear,
 
-        aqarUrl: "/documents/DefaultFile_1.pdf",
+        aqarUrl: "",
 
         supportingDocsAvailable: true
 
@@ -1290,7 +1290,7 @@ export function QualityAssuranceManager({
 
       label: `IQAC Committee Composition ${newYear}`,
 
-      pdfUrl: "/documents/DefaultFile_1.pdf"
+      pdfUrl: ""
 
     };
 
@@ -1316,29 +1316,29 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      m1Doc: "/documents/DefaultFile_1.pdf",
+      m1Doc: "",
 
-      m2Doc: "/documents/DefaultFile_1.pdf",
+      m2Doc: "",
 
-      m3Doc: "/documents/DefaultFile_1.pdf",
+      m3Doc: "",
 
-      m4Doc: "/documents/DefaultFile_1.pdf",
+      m4Doc: "",
 
-      m1Minutes: "/documents/DefaultFile_1.pdf",
+      m1Minutes: "",
 
-      m1Atr: "/documents/DefaultFile_1.pdf",
+      m1Atr: "",
 
-      m2Minutes: "/documents/DefaultFile_1.pdf",
+      m2Minutes: "",
 
-      m2Atr: "/documents/DefaultFile_1.pdf",
+      m2Atr: "",
 
-      m3Minutes: "/documents/DefaultFile_1.pdf",
+      m3Minutes: "",
 
-      m3Atr: "/documents/DefaultFile_1.pdf",
+      m3Atr: "",
 
-      m4Minutes: "/documents/DefaultFile_1.pdf",
+      m4Minutes: "",
 
-      m4Atr: "/documents/DefaultFile_1.pdf"
+      m4Atr: ""
 
     };
 
@@ -1364,7 +1364,7 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      planUrl: "/documents/DefaultFile_1.pdf"
+      planUrl: ""
 
     };
 
@@ -1390,7 +1390,7 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      reportUrl: "/documents/DefaultFile_1.pdf"
+      reportUrl: ""
 
     };
 
@@ -1416,9 +1416,9 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      reportUrl: "/documents/DefaultFile_1.pdf",
+      reportUrl: "",
 
-      atrUrl: "/documents/DefaultFile_1.pdf"
+      atrUrl: ""
 
     };
 
@@ -1444,9 +1444,9 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      reportUrl: "/documents/DefaultFile_1.pdf",
+      reportUrl: "",
 
-      atrUrl: "/documents/DefaultFile_1.pdf"
+      atrUrl: ""
 
     };
 
@@ -1476,7 +1476,7 @@ export function QualityAssuranceManager({
 
       title,
 
-      docUrl: "/documents/DefaultFile_1.pdf"
+      docUrl: ""
 
     };
 
@@ -1506,7 +1506,7 @@ export function QualityAssuranceManager({
 
       title,
 
-      docUrl: "/documents/DefaultFile_1.pdf"
+      docUrl: ""
 
     };
 
@@ -1536,7 +1536,7 @@ export function QualityAssuranceManager({
 
       title,
 
-      docUrl: "/documents/DefaultFile_1.pdf"
+      docUrl: ""
 
     };
 
@@ -1564,11 +1564,11 @@ export function QualityAssuranceManager({
 
       practice1Title: "Best Practice – I",
 
-      practice1Url: "/documents/DefaultFile_1.pdf",
+      practice1Url: "",
 
       practice2Title: "Best Practice – II",
 
-      practice2Url: "/documents/DefaultFile_1.pdf"
+      practice2Url: ""
 
     };
 
@@ -1598,7 +1598,7 @@ export function QualityAssuranceManager({
 
       title,
 
-      docUrl: "/documents/DefaultFile_1.pdf"
+      docUrl: ""
 
     };
 
@@ -1624,7 +1624,7 @@ export function QualityAssuranceManager({
 
       year: newYear,
 
-      aqarUrl: "/documents/DefaultFile_1.pdf",
+      aqarUrl: "",
 
       supportingDocsAvailable: false
 
@@ -6621,19 +6621,45 @@ export function QualityAssuranceManager({
 
                 <div>
 
-                  <label className="block font-bold text-slate-700 mb-1">Document URL</label>
+                  <label className="block font-bold text-slate-700 mb-1">Uploaded Document (PDF)</label>
 
-                  <input
+                  <div className="flex items-center gap-2">
 
-                    type="text"
+                    <input
 
-                    id="docUrlInput"
+                      type="text"
 
-                    placeholder="https://... or upload PDF below"
+                      id="docUrlInput"
 
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl"
+                      readOnly
 
-                  />
+                      placeholder="Upload file using the button below"
+
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-xl bg-slate-100 text-slate-600 font-mono cursor-not-allowed"
+
+                    />
+
+                    <button
+
+                      type="button"
+
+                      onClick={() => {
+
+                        const inp = document.getElementById("docUrlInput") as HTMLInputElement;
+
+                        if (inp) inp.value = "";
+
+                      }}
+
+                      className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold cursor-pointer shrink-0"
+
+                    >
+
+                      Clear
+
+                    </button>
+
+                  </div>
 
                 </div>
 
@@ -6643,7 +6669,7 @@ export function QualityAssuranceManager({
 
                     <Upload className="h-3.5 w-3.5" />
 
-                    <span>Upload File</span>
+                    <span>{uploading ? "Uploading..." : "Upload File"}</span>
 
                     <input
 
@@ -6749,19 +6775,45 @@ export function QualityAssuranceManager({
 
                 <div>
 
-                  <label className="block font-bold text-slate-700 mb-1">Document URL</label>
+                  <label className="block font-bold text-slate-700 mb-1">Uploaded Document (PDF)</label>
 
-                  <input
+                  <div className="flex items-center gap-2">
 
-                    type="text"
+                    <input
 
-                    id="subDocUrlInput"
+                      type="text"
 
-                    placeholder="https://... or upload PDF below"
+                      id="subDocUrlInput"
 
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl"
+                      readOnly
 
-                  />
+                      placeholder="Upload file using the button below"
+
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-xl bg-slate-100 text-slate-600 font-mono cursor-not-allowed"
+
+                    />
+
+                    <button
+
+                      type="button"
+
+                      onClick={() => {
+
+                        const inp = document.getElementById("subDocUrlInput") as HTMLInputElement;
+
+                        if (inp) inp.value = "";
+
+                      }}
+
+                      className="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold cursor-pointer shrink-0"
+
+                    >
+
+                      Clear
+
+                    </button>
+
+                  </div>
 
                 </div>
 
@@ -6771,7 +6823,7 @@ export function QualityAssuranceManager({
 
                     <Upload className="h-3.5 w-3.5" />
 
-                    <span>Upload File</span>
+                    <span>{uploading ? "Uploading..." : "Upload File"}</span>
 
                     <input
 
@@ -7035,107 +7087,41 @@ function PdfUploadCell({
 
 }) {
 
-  const [editingUrl, setEditingUrl] = useState(false);
-
-  const [tempUrl, setTempUrl] = useState(url || "");
-
-  useEffect(() => {
-
-    setTempUrl(url || "");
-
-  }, [url]);
-
-  const hasRealDoc = url && url !== "/documents/DefaultFile_1.pdf" && url !== "";
+  const hasRealDoc = Boolean(url && url !== "");
 
   return (
 
     <div className="flex items-center gap-2">
 
-      {editingUrl ? (
+      <div className="flex items-center gap-2 flex-wrap">
 
-        <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
+        <input
 
-          <input
+          type="text"
 
-            type="text"
+          readOnly
 
-            value={tempUrl}
+          value={hasRealDoc ? (url || "") : ""}
 
-            onChange={(e) => setTempUrl(e.target.value)}
+          placeholder="No file uploaded"
 
-            placeholder="Paste document URL..."
+          title={url || "No file uploaded"}
 
-            className="w-full text-xs px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-[#002147]"
+          className="text-xs w-[150px] sm:w-[190px] px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-lg font-mono text-slate-600 cursor-not-allowed truncate"
 
-          />
+        />
 
-          <button
+        <div className="inline-flex items-center gap-1.5">
 
-            onClick={() => {
+          {hasRealDoc && (
 
-              onUpdate(tempUrl);
-
-              setEditingUrl(false);
-
-            }}
-
-            className="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shrink-0"
-
-          >
-
-            Save
-
-          </button>
-
-          <button
-
-            onClick={() => {
-
-              setTempUrl(url || "");
-
-              setEditingUrl(false);
-
-            }}
-
-            className="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-bold shrink-0"
-
-          >
-
-            Cancel
-
-          </button>
-
-        </div>
-
-      ) : (
-
-        <div className="flex items-center gap-2 flex-wrap">
-
-          <span
-
-            className={`text-xs truncate max-w-[150px] sm:max-w-[200px] font-mono ${
-
-              hasRealDoc ? "text-slate-700 font-semibold" : "text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[10px]"
-
-            }`}
-
-            title={url || "Default File"}
-
-          >
-
-            {hasRealDoc ? url : "Default File"}
-
-          </span>
-
-          <div className="inline-flex items-center gap-1.5">
-
-            {url && (
+            <>
 
               <button
 
                 type="button"
 
-                onClick={() => onPreview(url, title)}
+                onClick={() => onPreview(url!, title)}
 
                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
 
@@ -7147,67 +7133,67 @@ function PdfUploadCell({
 
               </button>
 
-            )}
+              <button
 
-            <button
+                type="button"
 
-              type="button"
+                onClick={() => onUpdate("")}
 
-              onClick={() => setEditingUrl(true)}
+                className="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold transition-colors cursor-pointer"
 
-              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                title="Clear Document"
 
-              title="Edit URL"
+              >
 
-            >
+                Clear
 
-              <Edit2 className="h-3.5 w-3.5" />
+              </button>
 
-            </button>
+            </>
 
-            <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold cursor-pointer transition-all border border-emerald-200">
+          )}
 
-              <Upload className="h-3 w-3" />
+          <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold cursor-pointer transition-all border border-emerald-200">
 
-              <span>Upload</span>
+            <Upload className="h-3 w-3" />
 
-              <input
+            <span>{uploading ? "Uploading..." : "Upload"}</span>
 
-                type="file"
+            <input
 
-                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xlsx"
+              type="file"
 
-                className="hidden"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xlsx"
 
-                disabled={uploading}
+              className="hidden"
 
-                onChange={async (e) => {
+              disabled={uploading}
 
-                  const file = e.target.files?.[0];
+              onChange={async (e) => {
 
-                  if (file) {
+                const file = e.target.files?.[0];
 
-                    const uploadedUrl = await handleFileUpload(file);
+                if (file) {
 
-                    if (uploadedUrl) {
+                  const uploadedUrl = await handleFileUpload(file);
 
-                      onUpdate(uploadedUrl);
+                  if (uploadedUrl) {
 
-                    }
+                    onUpdate(uploadedUrl);
 
                   }
 
-                }}
+                }
 
-              />
+              }}
 
-            </label>
+            />
 
-          </div>
+          </label>
 
         </div>
 
-      )}
+      </div>
 
     </div>
 

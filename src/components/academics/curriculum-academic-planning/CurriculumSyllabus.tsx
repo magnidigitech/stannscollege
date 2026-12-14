@@ -82,21 +82,31 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.ugFrameworkCurrent.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.ugFrameworkCurrent || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.ugFrameworkCurrent || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold text-slate-700 border-r border-slate-100">{item.applicableFrom}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(item.title);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View / Download
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(item.title);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View / Download
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -137,21 +147,31 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.ugFrameworkPrevious.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.ugFrameworkPrevious || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.ugFrameworkPrevious || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold text-slate-700 border-r border-slate-100">{item.applicableFrom}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(`${item.title} (${item.applicableFrom})`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View / Download
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(`${item.title} (${item.applicableFrom})`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View / Download
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -191,20 +211,30 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.ugSingleMajor.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.ugSingleMajor || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.ugSingleMajor || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(`${item.title} - Major Syllabus`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View / Download PDF
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(`${item.title} - Major Syllabus`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View / Download PDF
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -244,20 +274,30 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.minorCourses.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.minorCourses || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.minorCourses || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(`${item.title} - Minor Syllabus`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View PDF
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(`${item.title} - Minor Syllabus`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View PDF
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -297,20 +337,30 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.aeccCourses.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.aeccCourses || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.aeccCourses || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(`${item.title} - AECC Syllabus`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View PDF
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(`${item.title} - AECC Syllabus`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View PDF
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -534,32 +584,40 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                   <tbody className="divide-y divide-slate-100">
                     <tr className="bg-white hover:bg-blue-50/40 transition-colors">
                       <td className="py-3.5 px-5 font-bold whitespace-nowrap text-slate-700 border-r border-slate-100">Semester – I</td>
-                      <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{data.skillCourses.sem1[0].title}</td>
+                      <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{data.skillCourses?.sem1?.[0]?.title || "Will be updated soon"}</td>
                       <td className="py-3.5 px-4 text-center font-semibold">
-                        <button
-                          onClick={() => {
-                            setPreviewUrl(data.skillCourses.sem1[0].docUrl);
-                            setPreviewTitle(data.skillCourses.sem1[0].title);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                        >
-                          <FileText className="h-3.5 w-3.5" /> View PDF
-                        </button>
+                        {data.skillCourses?.sem1?.[0]?.docUrl ? (
+                          <button
+                            onClick={() => {
+                              setPreviewUrl(data.skillCourses.sem1[0].docUrl);
+                              setPreviewTitle(data.skillCourses.sem1[0].title);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                          >
+                            <FileText className="h-3.5 w-3.5" /> View PDF
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                     <tr className="bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
                       <td className="py-3.5 px-5 font-bold whitespace-nowrap text-slate-700 border-r border-slate-100">Semester – II</td>
-                      <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{data.skillCourses.sem2[0].title}</td>
+                      <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{data.skillCourses?.sem2?.[0]?.title || "Will be updated soon"}</td>
                       <td className="py-3.5 px-4 text-center font-semibold">
-                        <button
-                          onClick={() => {
-                            setPreviewUrl(data.skillCourses.sem2[0].docUrl);
-                            setPreviewTitle(data.skillCourses.sem2[0].title);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                        >
-                          <FileText className="h-3.5 w-3.5" /> View PDF
-                        </button>
+                        {data.skillCourses?.sem2?.[0]?.docUrl ? (
+                          <button
+                            onClick={() => {
+                              setPreviewUrl(data.skillCourses.sem2[0].docUrl);
+                              setPreviewTitle(data.skillCourses.sem2[0].title);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                          >
+                            <FileText className="h-3.5 w-3.5" /> View PDF
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                        )}
                       </td>
                     </tr>
                   </tbody>
@@ -760,20 +818,30 @@ export function CurriculumSyllabus({ data: incomingData }: CurriculumSyllabusPro
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {data.pgSyllabus.map((item, idx) => (
-                  <tr key={item.sNo} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo}</td>
+                {(data?.pgSyllabus || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="py-6 text-center text-slate-500 font-medium italic">
+                      Will be updated soon
+                    </td>
+                  </tr>
+                ) : (data?.pgSyllabus || []).map((item, idx) => (
+                  <tr key={item.sNo || idx} className={idx % 2 === 0 ? "bg-white hover:bg-blue-50/40 transition-colors" : "bg-slate-50/60 hover:bg-blue-50/40 transition-colors"}>
+                    <td className="py-3.5 px-3 text-center font-bold text-slate-500 border-r border-slate-100">{item.sNo || idx + 1}</td>
                     <td className="py-3.5 px-5 font-bold text-slate-900 border-r border-slate-100">{item.title}</td>
                     <td className="py-3.5 px-4 text-center font-semibold">
-                      <button
-                        onClick={() => {
-                          setPreviewUrl(item.docUrl);
-                          setPreviewTitle(`${item.title} - Complete Syllabus`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> View / Download PDF
-                      </button>
+                      {item.docUrl ? (
+                        <button
+                          onClick={() => {
+                            setPreviewUrl(item.docUrl);
+                            setPreviewTitle(`${item.title} - Complete Syllabus`);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View / Download PDF
+                        </button>
+                      ) : (
+                        <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                      )}
                     </td>
                   </tr>
                 ))}

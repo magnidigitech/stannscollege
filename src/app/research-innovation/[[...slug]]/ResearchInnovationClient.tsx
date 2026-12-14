@@ -36,10 +36,11 @@ import AboutSidebar, { SidebarCategory } from "@/components/about/AboutSidebar";
 import { FilePreviewModal } from "@/components/ui/FilePreviewModal";
 import { getResearchData, DEFAULT_RESEARCH_DATA } from "@/lib/sanity";
 
-const resolveResearchDocUrl = (type: string, yr?: string, currentUrl?: string) => {
+const resolveResearchDocUrl = (type: string, yr?: string, currentUrl?: string, isLiveSanity?: boolean) => {
   if (currentUrl && currentUrl !== "/documents/DefaultFile_1.pdf" && currentUrl.trim() !== "") {
     return currentUrl;
   }
+  if (isLiveSanity) return "";
   const y = (yr || "").trim();
   if (type === "ipr-policy") return "/documents/research/Intellectual_Property_Rights_IPR_Policy.pdf";
   if (type === "ed-policy") return "/documents/research/Entrepreneurship_Policy.pdf";
@@ -57,7 +58,28 @@ const resolveResearchDocUrl = (type: string, yr?: string, currentUrl?: string) =
     if (y.includes("2025") || y.includes("2026")) return "/documents/research/IIC_Activity_Report_2025-2026.pdf";
     if (y.includes("2024")) return "/documents/research/IIC_Activity_Report_2024-2025.pdf";
   }
-  return currentUrl || "/documents/DefaultFile_1.pdf";
+  return "";
+};
+
+const isValidDocUrl = (url?: string | null): url is string =>
+  !!url && url.trim() !== "" && url.trim() !== "/documents/DefaultFile_1.pdf";
+
+const RESEARCH_SLUG_MAP: Record<string, string> = {
+  "policy": "sec-policy",
+  "research-policy": "sec-policy",
+  "rdc": "sec-rdc",
+  "research-development-cell": "sec-rdc",
+  "infrastructure": "sec-infra",
+  "research-infrastructure": "sec-infra",
+  "publications": "sec-publications",
+  "scholarly-contributions": "sec-publications",
+  "patents": "sec-patents",
+  "patents-innovations": "sec-patents",
+  "ipr": "sec-ipr",
+  "ipr-cell": "sec-ipr",
+  "edc": "sec-edc",
+  "entrepreneurship": "sec-edc",
+  "iic": "sec-iic",
 };
 
 // Sidebar categories matching 9.Research & Innovation.docx (1 to 8)
@@ -149,10 +171,30 @@ const RESEARCH_SIDEBAR_CATEGORIES: SidebarCategory[] = [
   },
 ];
 
-export default function ResearchInnovationPage() {
-  const [data, setData] = useState<any>(DEFAULT_RESEARCH_DATA);
-  const [activeSectionId, setActiveSectionId] = useState<string>("sec-policy");
+export default function ResearchInnovationPage({
+  initialData,
+  targetSlug = "",
+}: {
+  initialData?: any;
+  targetSlug?: string;
+}) {
+  const [data, setData] = useState<any>(initialData || DEFAULT_RESEARCH_DATA);
+  const [activeSectionId, setActiveSectionId] = useState<string>(
+    RESEARCH_SLUG_MAP[targetSlug] || "sec-policy"
+  );
   const [previewPdf, setPreviewPdf] = useState<{ url: string; title: string } | null>(null);
+  const isLiveSanity = Boolean(data?._isLiveSanity);
+
+  useEffect(() => {
+    if (!targetSlug) return;
+    const targetId = RESEARCH_SLUG_MAP[targetSlug] || targetSlug;
+    setActiveSectionId(targetId);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [targetSlug]);
 
   useEffect(() => {
     async function loadData() {
@@ -165,12 +207,14 @@ export default function ResearchInnovationPage() {
         console.error("Error loading research data from Sanity:", err);
       }
     }
-    loadData();
-  }, []);
+    if (!initialData) {
+      loadData();
+    }
+  }, [initialData]);
 
-  const openPdfModal = (url: string, title: string) => {
-    const targetUrl = url && url.trim() !== "" ? url : "/documents/DefaultFile_1.pdf";
-    window.open(targetUrl, "_blank");
+  const openPdfModal = (url: string, _title: string) => {
+    if (!isValidDocUrl(url)) return;
+    window.open(url, "_blank");
   };
 
   return (
@@ -251,15 +295,22 @@ export default function ResearchInnovationPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openPdfModal(data?.researchPolicy?.policyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf", "Research Promotion, Ethics & Funding Policy")}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>View PDF Research Policy</span>
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
+                  {(() => {
+                    const policyUrl = isLiveSanity
+                      ? data?.researchPolicy?.policyFileUrl
+                      : data?.researchPolicy?.policyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf";
+                    return isValidDocUrl(policyUrl) ? (
+                      <button
+                        type="button"
+                        onClick={() => openPdfModal(policyUrl, "Research Promotion, Ethics & Funding Policy")}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>View PDF Research Policy</span>
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 
@@ -341,15 +392,22 @@ export default function ResearchInnovationPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openPdfModal(data?.rdc?.rdcPolicyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf", "RDC Policy & Operating Guidelines")}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>View PDF: RDC</span>
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
+                  {(() => {
+                    const rdcPolicyUrl = isLiveSanity
+                      ? data?.rdc?.rdcPolicyFileUrl
+                      : data?.rdc?.rdcPolicyFileUrl || "/documents/research/1.Rsearch Promotion & Development Policy.pdf";
+                    return isValidDocUrl(rdcPolicyUrl) ? (
+                      <button
+                        type="button"
+                        onClick={() => openPdfModal(rdcPolicyUrl, "RDC Policy & Operating Guidelines")}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>View PDF: RDC</span>
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 
@@ -562,26 +620,39 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.rdc?.activityReports || [
-                          { year: "2025–2026", title: "RDC Activity Report 2025–2026", fileUrl: "/documents/research/RDC Acivity Report 2025-2026.pdf" },
-                          { year: "2024–2025", title: "RDC Activity Report 2024–2025", fileUrl: "/documents/research/RDC Acitivty Report 2024-2025.pdf" }
-                        ]).map((rep: any, idx: number) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                            <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
-                            <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(rep.fileUrl, rep.title)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {(() => {
+                          const reps = data?.rdc?.activityReports ?? [];
+                          if (reps.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return reps.map((rep: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                              <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
+                              <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(rep.fileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(rep.fileUrl, rep.title)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                            </tr>
+                          ));
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -758,7 +829,8 @@ export default function ResearchInnovationPage() {
                     </div>
                   </div>
                   <p className="text-slate-700 text-sm font-medium leading-relaxed text-justify">
-                    St. Ann’s College for Women, Gorantla, Guntur promotes quality research and scholarly contributions by faculty members and students. The institution encourages publication of research findings in peer-reviewed, UGC-recognized, Scopus/Web of Science indexed, and other reputed journals, subject to applicable norms.
+                    {data?.scholarlyContributions?.description ||
+                      "St. Ann’s College for Women, Gorantla, Guntur promotes quality research and scholarly contributions by faculty members and students. The institution encourages publication of research findings in peer-reviewed, UGC-recognized, Scopus/Web of Science indexed, and other reputed journals, subject to applicable norms."}
                   </p>
 
                   <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-xs mt-2">
@@ -772,36 +844,52 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.scholarlyContributions?.publications || [
-                          { year: "2026–2027", facultyFileUrl: "/documents/DefaultFile_1.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2025–2026", facultyFileUrl: "/documents/research/Faculty Research Publications -2025-2026.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2024–2025", facultyFileUrl: "/documents/research/Faculty Reearch Publications - 2024-2025.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" }
-                        ]).map((pub: any, idx: number) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                            <td className="py-3.5 px-4 font-bold text-blue-900">{pub.year}</td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(pub.facultyFileUrl, `Faculty Publications (${pub.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF</span>
-                              </button>
-                            </td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(pub.studentFileUrl, `Students Publications (${pub.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-indigo-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {(() => {
+                          const pubs = data?.scholarlyContributions?.publications ?? [];
+                          if (pubs.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return pubs.map((pub: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                              <td className="py-3.5 px-4 font-bold text-blue-900">{pub.year}</td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(pub.facultyFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(pub.facultyFileUrl, `Faculty Publications (${pub.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(pub.studentFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(pub.studentFileUrl, `Students Publications (${pub.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-indigo-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                            </tr>
+                          ));
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -839,35 +927,52 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.scholarlyContributions?.paperPresentations || [
-                          { year: "2025–2026", facultyFileUrl: "/documents/research/Faculty Research in COnfenrece 2025-2026.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2024–2025", facultyFileUrl: "/documents/research/Faculty Research in COnfenrece 2024-2025.pdf", studentFileUrl: "/documents/DefaultFile_1.pdf" }
-                        ]).map((pres: any, idx: number) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                            <td className="py-3.5 px-4 font-bold text-blue-900">{pres.year}</td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(pres.facultyFileUrl, `Faculty Paper Presentations (${pres.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(pres.studentFileUrl, `Student Paper Presentations (${pres.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-indigo-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {(() => {
+                          const presList = data?.scholarlyContributions?.paperPresentations ?? [];
+                          if (presList.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return presList.map((pres: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                              <td className="py-3.5 px-4 font-bold text-blue-900">{pres.year}</td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(pres.facultyFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(pres.facultyFileUrl, `Faculty Paper Presentations (${pres.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(pres.studentFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(pres.studentFileUrl, `Student Paper Presentations (${pres.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-indigo-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                            </tr>
+                          ));
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -915,27 +1020,39 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.scholarlyContributions?.booksAndChapters || [
-                          { year: "2026–2027", title: "Faculty Journals, Books & Book Chapters 2026–2027", fileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2025–2026", title: "Faculty Journals, Books & Book Chapters 2025–2026", fileUrl: "/documents/research/Faculty Publications in Books 2025-2026.pdf" },
-                          { year: "2024–2025", title: "Faculty Journals, Books & Book Chapters 2024–2025", fileUrl: "/documents/research/Faculty publications in Books 2024-2025.pdf" }
-                        ]).map((book: any, idx: number) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                            <td className="py-3.5 px-4 font-bold text-blue-900">{book.year}</td>
-                            <td className="py-3.5 px-4 text-slate-700 font-medium">{book.title}</td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(book.fileUrl, book.title)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {(() => {
+                          const books = data?.scholarlyContributions?.booksAndChapters ?? [];
+                          if (books.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return books.map((book: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                              <td className="py-3.5 px-4 font-bold text-blue-900">{book.year}</td>
+                              <td className="py-3.5 px-4 text-slate-700 font-medium">{book.title}</td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(book.fileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(book.fileUrl, book.title)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                            </tr>
+                          ));
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -1054,46 +1171,66 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.patentsAndInnovations?.activitiesMatrix || [
-                          { year: "2026–2027", innovationFileUrl: "/documents/DefaultFile_1.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2025–2026", innovationFileUrl: "/documents/research/Patents 2025-2026.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" },
-                          { year: "2024–2025", innovationFileUrl: "/documents/research/Patents2024-2025.pdf", startupFileUrl: "/documents/DefaultFile_1.pdf", patentIprFileUrl: "/documents/DefaultFile_1.pdf" }
-                        ]).map((row: any, idx: number) => (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                            <td className="py-3.5 px-4 font-bold text-blue-900">{row.year}</td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(row.innovationFileUrl, `Innovation Activities (${row.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(row.startupFileUrl, `Start-up Initiatives (${row.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-emerald-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                            <td className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => openPdfModal(row.patentIprFileUrl, `Patent / IPR Awareness (${row.year})`)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 text-purple-700 hover:bg-purple-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-purple-200/60"
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View PDF →</span>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {(() => {
+                          const matrix = data?.patentsAndInnovations?.activitiesMatrix ?? [];
+                          if (matrix.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={5} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return matrix.map((row: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                              <td className="py-3.5 px-4 font-bold text-blue-900">{row.year}</td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(row.innovationFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(row.innovationFileUrl, `Innovation Activities (${row.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(row.startupFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(row.startupFileUrl, `Start-up Initiatives (${row.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-emerald-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 text-center">
+                                {isValidDocUrl(row.patentIprFileUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openPdfModal(row.patentIprFileUrl, `Patent / IPR Awareness (${row.year})`)}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 text-purple-700 hover:bg-purple-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-purple-200/60"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>View PDF →</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                )}
+                              </td>
+                            </tr>
+                          ));
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -1134,15 +1271,20 @@ export default function ResearchInnovationPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openPdfModal(resolveResearchDocUrl("ipr-policy", undefined, data?.iprCell?.policyFileUrl), "Intellectual Property Rights (IPR) Policy")}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>View PDF: IPR Policy</span>
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
+                  {(() => {
+                    const iprUrl = resolveResearchDocUrl("ipr-policy", undefined, data?.iprCell?.policyFileUrl, isLiveSanity);
+                    return isValidDocUrl(iprUrl) ? (
+                      <button
+                        type="button"
+                        onClick={() => openPdfModal(iprUrl, "Intellectual Property Rights (IPR) Policy")}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>View PDF: IPR Policy</span>
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 
@@ -1307,29 +1449,42 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.iprCell?.activityReports || [
-                          { year: "2025–2026", title: "IPR Cell Activity Report 2025–2026", fileUrl: "/documents/research/IPR_Cell_Activity_Report_2025-2026.pdf" },
-                          { year: "2024–2025", title: "IPR Cell Activity Report 2024–2025", fileUrl: "/documents/research/IPR_Cell_Activity_Report_2024-2025.pdf" }
-                        ]).map((rep: any, idx: number) => {
-                          const resolvedUrl = resolveResearchDocUrl("ipr-report", rep.year, rep.fileUrl);
-                          return (
-                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                              <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
-                              <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
-                              <td className="py-3.5 px-4 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => openPdfModal(resolvedUrl, rep.title)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                                >
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>View PDF</span>
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {(() => {
+                          const reps = data?.iprCell?.activityReports ?? [];
+                          if (reps.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return reps.map((rep: any, idx: number) => {
+                            const resolvedUrl = resolveResearchDocUrl("ipr-report", rep.year, rep.fileUrl, isLiveSanity);
+                            return (
+                              <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                                <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                                <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
+                                <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
+                                <td className="py-3.5 px-4 text-center">
+                                  {isValidDocUrl(resolvedUrl) ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => openPdfModal(resolvedUrl, rep.title)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                      <span>View PDF</span>
+                                    </button>
+                                  ) : (
+                                    <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          });
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -1370,15 +1525,20 @@ export default function ResearchInnovationPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openPdfModal(resolveResearchDocUrl("ed-policy", undefined, data?.entrepreneurshipCentre?.policyFileUrl), "Entrepreneurship Development / Innovation & Start-Up Policy")}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>View PDF: ED Policy</span>
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
+                  {(() => {
+                    const edUrl = resolveResearchDocUrl("ed-policy", undefined, data?.entrepreneurshipCentre?.policyFileUrl, isLiveSanity);
+                    return isValidDocUrl(edUrl) ? (
+                      <button
+                        type="button"
+                        onClick={() => openPdfModal(edUrl, "Entrepreneurship Development / Innovation & Start-Up Policy")}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all self-start sm:self-auto"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>View PDF: ED Policy</span>
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    ) : null;
+                  })()}
                 </div>
               </div>
 
@@ -1597,29 +1757,42 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.entrepreneurshipCentre?.activityReports || [
-                          { year: "2025–2026", title: "Entrepreneurship Cell Activity Report 2025–2026", fileUrl: "/documents/research/ED_Cell_Activity_Report_2025-2026.pdf" },
-                          { year: "2024–2025", title: "ED Cell Activity Report 2024–2025", fileUrl: "/documents/research/ED_Cell_Activity_Report_2024-2025.pdf" }
-                        ]).map((rep: any, idx: number) => {
-                          const resolvedUrl = resolveResearchDocUrl("ed-report", rep.year, rep.fileUrl);
-                          return (
-                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                              <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
-                              <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
-                              <td className="py-3.5 px-4 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => openPdfModal(resolvedUrl, rep.title)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                                >
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>View PDF</span>
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {(() => {
+                          const reps = data?.entrepreneurshipCentre?.activityReports ?? [];
+                          if (reps.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return reps.map((rep: any, idx: number) => {
+                            const resolvedUrl = resolveResearchDocUrl("ed-report", rep.year, rep.fileUrl, isLiveSanity);
+                            return (
+                              <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                                <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                                <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
+                                <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
+                                <td className="py-3.5 px-4 text-center">
+                                  {isValidDocUrl(resolvedUrl) ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => openPdfModal(resolvedUrl, rep.title)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                      <span>View PDF</span>
+                                    </button>
+                                  ) : (
+                                    <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          });
+                        })()}
                       </tbody>
                     </table>
                   </div>
@@ -1671,15 +1844,20 @@ export default function ResearchInnovationPage() {
                       <span>MIC Link: MoE | MoE Innovation Cell</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => openPdfModal(resolveResearchDocUrl("iic-policy", undefined, data?.iicCell?.policyFileUrl), "Institution Innovation Council (IIC) Policy")}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all"
-                    >
-                      <FileText className="w-4 h-4" />
-                      <span>View PDF: IIC Policy</span>
-                      <Eye className="w-3.5 h-3.5" />
-                    </button>
+                    {(() => {
+                      const iicUrl = resolveResearchDocUrl("iic-policy", undefined, data?.iicCell?.policyFileUrl, isLiveSanity);
+                      return isValidDocUrl(iicUrl) ? (
+                        <button
+                          type="button"
+                          onClick={() => openPdfModal(iicUrl, "Institution Innovation Council (IIC) Policy")}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-blue-950 hover:bg-amber-300 font-bold text-xs shadow-sm shrink-0 cursor-pointer transition-all"
+                        >
+                          <FileText className="w-4 h-4" />
+                          <span>View PDF: IIC Policy</span>
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                      ) : null;
+                    })()}
                   </div>
                 </div>
               </div>
@@ -1830,29 +2008,42 @@ export default function ResearchInnovationPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
-                        {(data?.iicCell?.activityReports || [
-                          { year: "2025–2026", title: "IIC Annual Activity Report 2025–2026", fileUrl: "/documents/research/IIC_Activity_Report_2025-2026.pdf" },
-                          { year: "2024–2025", title: "IIC Annual Activity Report 2024–2025", fileUrl: "/documents/research/IIC_Activity_Report_2024-2025.pdf" }
-                        ]).map((rep: any, idx: number) => {
-                          const resolvedUrl = resolveResearchDocUrl("iic-report", rep.year, rep.fileUrl);
-                          return (
-                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                              <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                              <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
-                              <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
-                              <td className="py-3.5 px-4 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => openPdfModal(resolvedUrl, rep.title)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
-                                >
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>View PDF</span>
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {(() => {
+                          const reps = data?.iicCell?.activityReports ?? [];
+                          if (reps.length === 0) {
+                            return (
+                              <tr>
+                                <td colSpan={4} className="py-6 px-4 text-center text-slate-400 italic">
+                                  Will be updated soon
+                                </td>
+                              </tr>
+                            );
+                          }
+                          return reps.map((rep: any, idx: number) => {
+                            const resolvedUrl = resolveResearchDocUrl("iic-report", rep.year, rep.fileUrl, isLiveSanity);
+                            return (
+                              <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                                <td className="py-3.5 px-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                                <td className="py-3.5 px-4 font-bold text-blue-900">{rep.year}</td>
+                                <td className="py-3.5 px-4 text-slate-700 font-medium">{rep.title}</td>
+                                <td className="py-3.5 px-4 text-center">
+                                  {isValidDocUrl(resolvedUrl) ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => openPdfModal(resolvedUrl, rep.title)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer border border-blue-200/60"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                      <span>View PDF</span>
+                                    </button>
+                                  ) : (
+                                    <span className="text-xs text-slate-400 italic">Will be updated soon</span>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          });
+                        })()}
                       </tbody>
                     </table>
                   </div>

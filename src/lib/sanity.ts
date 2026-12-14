@@ -64,11 +64,11 @@ export async function getEvents() {
         "originalFilename": asset->originalFilename
       }
     }`);
-    if (data && data.length > 0) return data;
+    return Array.isArray(data) ? data : [];
   } catch (err) {
     console.error("Sanity fetch error (events):", err);
+    return null;
   }
-  return [];
 }
 
 export async function getNotices() {
@@ -100,11 +100,11 @@ export async function getNotices() {
         "mimeType": asset->mimeType
       }
     }`);
-    if (data && data.length > 0) return data;
+    return Array.isArray(data) ? data : [];
   } catch (err) {
     console.error("Sanity fetch error (notices):", err);
+    return null;
   }
-  return [];
 }
 
 export async function getAffiliations() {
@@ -400,9 +400,17 @@ export async function getDepartment(slug: string) {
       academicAchievements,
       universityRanks,
       customTables,
-      gallery
+      "gallery": gallery[]{
+        _key,
+        caption,
+        year,
+        title,
+        date,
+        "url": coalesce(image.asset->url, url),
+        "assetId": image.asset._ref
+      }
     }`;
-    const data = await sanityClient.fetch(query, { slugList });
+    const data = await sanityClient.fetch(query, { slugList }, { useCdn: false });
     if (data && data.name) return data;
   } catch (err) {
     console.error("Sanity fetch error (department):", err);
@@ -421,6 +429,26 @@ export async function getDepartment(slug: string) {
   }
 
   return null;
+}
+
+export async function getAllDepartments() {
+  try {
+    const query = `*[_type == "department" && !(_id in path("drafts.**"))]{
+      _id,
+      "slug": slug.current,
+      name,
+      established,
+      tagline,
+      description,
+      "coverImageUrl": gallery[0].image.asset->url,
+      "coverFallbackUrl": gallery[0].url
+    }`;
+    const data = await sanityClient.fetch(query, {}, { useCdn: false });
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.error("Sanity fetch error (all departments):", err);
+    return [];
+  }
 }
 
 export async function getFacultyMembers() {
@@ -893,6 +921,7 @@ export async function getFacultyPdfDocuments() {
       "id": documentId,
       "documentId": documentId,
       "_id": _id,
+      "_type": _type,
       title,
       subtitle,
       category,
@@ -1472,6 +1501,23 @@ export const DEFAULT_MANDATORY_DISCLOSURES = {
   ]
 };
 
+export async function getQualityAssuranceData() {
+  try {
+    const query = `*[_type == "qualityAssurancePortal" && !(_id in path("drafts.**"))][0] {
+      _id,
+      portalData
+    }`;
+    const doc = await sanityClient.fetch(query, {}, { useCdn: false });
+    if (doc && doc.portalData) {
+      return doc.portalData;
+    }
+    return null;
+  } catch (err) {
+    console.error("Sanity fetch error (getQualityAssuranceData):", err);
+    return null;
+  }
+}
+
 export async function getMandatoryDisclosures() {
   try {
     const query = `*[_type == "mandatoryDisclosures" && !(_id in path("drafts.**"))][0] {
@@ -1650,12 +1696,13 @@ export async function getMandatoryDisclosures() {
         studentWelfareCards: Array.isArray(data.studentWelfareCards) ? data.studentWelfareCards : (DEFAULT_MANDATORY_DISCLOSURES as any).studentWelfareCards,
         governanceCards: Array.isArray(data.governanceCards) ? data.governanceCards : (DEFAULT_MANDATORY_DISCLOSURES as any).governanceCards,
         dataStatsCards: Array.isArray(data.dataStatsCards) ? data.dataStatsCards : (DEFAULT_MANDATORY_DISCLOSURES as any).dataStatsCards,
+        _isLiveSanity: true,
       };
     }
-    return DEFAULT_MANDATORY_DISCLOSURES;
+    return { ...DEFAULT_MANDATORY_DISCLOSURES, _isLiveSanity: false };
   } catch (err) {
     console.error("Sanity fetch error (getMandatoryDisclosures):", err);
-    return DEFAULT_MANDATORY_DISCLOSURES;
+    return { ...DEFAULT_MANDATORY_DISCLOSURES, _isLiveSanity: false };
   }
 }
 
@@ -2036,6 +2083,7 @@ export async function getAlumniData() {
         time,
         venue,
         description,
+        buttonText,
         redirectUrl,
         "fileUrl": coalesce(file.asset->url, fileUrl)
       },
@@ -2066,9 +2114,10 @@ export async function getAlumniData() {
       return {
         ...DEFAULT_ALUMNI_DATA,
         ...data,
-        registrationFormUrl: data.registrationFormUrl || DEFAULT_ALUMNI_DATA.registrationFormUrl,
-        feedbackFormUrl: data.feedbackFormUrl || DEFAULT_ALUMNI_DATA.feedbackFormUrl,
-        googleFormUrl: data.googleFormUrl || DEFAULT_ALUMNI_DATA.googleFormUrl,
+        _isLiveSanity: true,
+        registrationFormUrl: data.registrationFormUrl ?? DEFAULT_ALUMNI_DATA.registrationFormUrl,
+        feedbackFormUrl: data.feedbackFormUrl ?? DEFAULT_ALUMNI_DATA.feedbackFormUrl,
+        googleFormUrl: data.googleFormUrl ?? DEFAULT_ALUMNI_DATA.googleFormUrl,
         registrationDetails: {
           ...DEFAULT_ALUMNI_DATA.registrationDetails,
           ...(data.registrationDetails || {}),
@@ -2077,22 +2126,22 @@ export async function getAlumniData() {
           ...DEFAULT_ALUMNI_DATA.contactInfo,
           ...(data.contactInfo || {}),
         },
-        committeeMembers: Array.isArray(data.committeeMembers) ? data.committeeMembers : DEFAULT_ALUMNI_DATA.committeeMembers,
-        committeeReports: Array.isArray(data.committeeReports) ? data.committeeReports : DEFAULT_ALUMNI_DATA.committeeReports,
-        associationOfficeBearers: Array.isArray(data.associationOfficeBearers) ? data.associationOfficeBearers : DEFAULT_ALUMNI_DATA.associationOfficeBearers,
-        statutoryDocuments: Array.isArray(data.statutoryDocuments) ? data.statutoryDocuments : DEFAULT_ALUMNI_DATA.statutoryDocuments,
-        contributionsRegister: Array.isArray(data.contributionsRegister) ? data.contributionsRegister : DEFAULT_ALUMNI_DATA.contributionsRegister,
-        prideAlumni: Array.isArray(data.prideAlumni) ? data.prideAlumni : DEFAULT_ALUMNI_DATA.prideAlumni,
-        testimonials: Array.isArray(data.testimonials) ? data.testimonials : DEFAULT_ALUMNI_DATA.testimonials,
-        events: Array.isArray(data.events) ? data.events : DEFAULT_ALUMNI_DATA.events,
-        galleryCategories: Array.isArray(data.galleryCategories) ? data.galleryCategories : DEFAULT_ALUMNI_DATA.galleryCategories,
-        videos: Array.isArray(data.videos) ? data.videos : DEFAULT_ALUMNI_DATA.videos,
+        committeeMembers: Array.isArray(data.committeeMembers) ? data.committeeMembers : [],
+        committeeReports: Array.isArray(data.committeeReports) ? data.committeeReports : [],
+        associationOfficeBearers: Array.isArray(data.associationOfficeBearers) ? data.associationOfficeBearers : [],
+        statutoryDocuments: Array.isArray(data.statutoryDocuments) ? data.statutoryDocuments : [],
+        contributionsRegister: Array.isArray(data.contributionsRegister) ? data.contributionsRegister : [],
+        prideAlumni: Array.isArray(data.prideAlumni) ? data.prideAlumni : [],
+        testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
+        events: Array.isArray(data.events) ? data.events : [],
+        galleryCategories: Array.isArray(data.galleryCategories) ? data.galleryCategories : [],
+        videos: Array.isArray(data.videos) ? data.videos : [],
       };
     }
-    return DEFAULT_ALUMNI_DATA;
+    return { ...DEFAULT_ALUMNI_DATA, _isLiveSanity: false };
   } catch (err) {
     console.error("Sanity fetch error (getAlumniData):", err);
-    return DEFAULT_ALUMNI_DATA;
+    return { ...DEFAULT_ALUMNI_DATA, _isLiveSanity: false };
   }
 }
 
@@ -2442,6 +2491,7 @@ export async function getResearchData() {
       return {
         ...DEFAULT_RESEARCH_DATA,
         ...data,
+        _isLiveSanity: true,
         researchPolicy: {
           ...DEFAULT_RESEARCH_DATA.researchPolicy,
           ...(data.researchPolicy || {})
@@ -2449,46 +2499,46 @@ export async function getResearchData() {
         rdc: {
           ...DEFAULT_RESEARCH_DATA.rdc,
           ...(data.rdc || {}),
-          activityReports: Array.isArray(data.rdc?.activityReports) ? data.rdc.activityReports : DEFAULT_RESEARCH_DATA.rdc.activityReports
+          activityReports: Array.isArray(data.rdc?.activityReports) ? data.rdc.activityReports : []
         },
         infrastructure: {
           ...DEFAULT_RESEARCH_DATA.infrastructure,
           ...(data.infrastructure || {}),
-          facilities: Array.isArray(data.infrastructure?.facilities) ? data.infrastructure.facilities : DEFAULT_RESEARCH_DATA.infrastructure.facilities
+          facilities: Array.isArray(data.infrastructure?.facilities) ? data.infrastructure.facilities : []
         },
         scholarlyContributions: {
           ...DEFAULT_RESEARCH_DATA.scholarlyContributions,
           ...(data.scholarlyContributions || {}),
-          publications: Array.isArray(data.scholarlyContributions?.publications) ? data.scholarlyContributions.publications : DEFAULT_RESEARCH_DATA.scholarlyContributions.publications,
-          paperPresentations: Array.isArray(data.scholarlyContributions?.paperPresentations) ? data.scholarlyContributions.paperPresentations : DEFAULT_RESEARCH_DATA.scholarlyContributions.paperPresentations,
-          booksAndChapters: Array.isArray(data.scholarlyContributions?.booksAndChapters) ? data.scholarlyContributions.booksAndChapters : DEFAULT_RESEARCH_DATA.scholarlyContributions.booksAndChapters
+          publications: Array.isArray(data.scholarlyContributions?.publications) ? data.scholarlyContributions.publications : [],
+          paperPresentations: Array.isArray(data.scholarlyContributions?.paperPresentations) ? data.scholarlyContributions.paperPresentations : [],
+          booksAndChapters: Array.isArray(data.scholarlyContributions?.booksAndChapters) ? data.scholarlyContributions.booksAndChapters : []
         },
         patentsAndInnovations: {
           ...DEFAULT_RESEARCH_DATA.patentsAndInnovations,
           ...(data.patentsAndInnovations || {}),
-          activitiesMatrix: Array.isArray(data.patentsAndInnovations?.activitiesMatrix) ? data.patentsAndInnovations.activitiesMatrix : DEFAULT_RESEARCH_DATA.patentsAndInnovations.activitiesMatrix
+          activitiesMatrix: Array.isArray(data.patentsAndInnovations?.activitiesMatrix) ? data.patentsAndInnovations.activitiesMatrix : []
         },
         iprCell: {
           ...DEFAULT_RESEARCH_DATA.iprCell,
           ...(data.iprCell || {}),
-          activityReports: Array.isArray(data.iprCell?.activityReports) ? data.iprCell.activityReports : DEFAULT_RESEARCH_DATA.iprCell.activityReports
+          activityReports: Array.isArray(data.iprCell?.activityReports) ? data.iprCell.activityReports : []
         },
         entrepreneurshipCentre: {
           ...DEFAULT_RESEARCH_DATA.entrepreneurshipCentre,
           ...(data.entrepreneurshipCentre || {}),
-          activityReports: Array.isArray(data.entrepreneurshipCentre?.activityReports) ? data.entrepreneurshipCentre.activityReports : DEFAULT_RESEARCH_DATA.entrepreneurshipCentre.activityReports
+          activityReports: Array.isArray(data.entrepreneurshipCentre?.activityReports) ? data.entrepreneurshipCentre.activityReports : []
         },
         iicCell: {
           ...DEFAULT_RESEARCH_DATA.iicCell,
           ...(data.iicCell || {}),
-          activityReports: Array.isArray(data.iicCell?.activityReports) ? data.iicCell.activityReports : DEFAULT_RESEARCH_DATA.iicCell.activityReports
+          activityReports: Array.isArray(data.iicCell?.activityReports) ? data.iicCell.activityReports : []
         }
       };
     }
-    return DEFAULT_RESEARCH_DATA;
+    return { ...DEFAULT_RESEARCH_DATA, _isLiveSanity: false };
   } catch (err) {
     console.error("Sanity fetch error (getResearchData):", err);
-    return DEFAULT_RESEARCH_DATA;
+    return { ...DEFAULT_RESEARCH_DATA, _isLiveSanity: false };
   }
 }
 
@@ -2508,6 +2558,7 @@ export async function getPlacementsSingletonData() {
       skillTrainingPdfUrl,
       apssdcSupportAreas,
       apssdcPdfUrl,
+      apssdcReports,
       internshipReports,
       internshipGalleries,
       internshipAlbums,

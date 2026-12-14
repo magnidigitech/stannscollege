@@ -51,13 +51,16 @@ const navigationStructure = [
 
 interface QualityAssuranceClientProps {
   slug?: string[];
+  initialData?: QualityAssuranceData | null;
 }
 
-export default function QualityAssuranceClient({ slug }: QualityAssuranceClientProps) {
+export default function QualityAssuranceClient({ slug, initialData }: QualityAssuranceClientProps) {
   const pathname = usePathname();
 
   // Dynamic QA Dataset for sidebar sub-items
-  const [qaData, setQaData] = useState<QualityAssuranceData>(defaultQaData as unknown as QualityAssuranceData);
+  const [qaData, setQaData] = useState<QualityAssuranceData>(
+    initialData || (defaultQaData as unknown as QualityAssuranceData)
+  );
 
   const rawMainSlug = slug?.[0] || "about-iqac";
   const hasGallery = Boolean(qaData.iqacGalleryTable && qaData.iqacGalleryTable.length > 0);
@@ -68,6 +71,7 @@ export default function QualityAssuranceClient({ slug }: QualityAssuranceClientP
 
   useEffect(() => {
     let isMounted = true;
+    if (initialData) return;
     fetch("/api/quality-assurance", { cache: "no-store" })
       .then((r) => r.json())
       .then((res) => {
@@ -79,7 +83,7 @@ export default function QualityAssuranceClient({ slug }: QualityAssuranceClientP
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [initialData]);
 
   const isAqarActive = mainSlug === "aqar-reports";
   const isNaacActive = mainSlug === "naac-cycle-1";

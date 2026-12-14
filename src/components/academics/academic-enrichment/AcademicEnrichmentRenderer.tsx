@@ -31,38 +31,38 @@ export function AcademicEnrichmentRenderer({ subSlug, data: incomingData }: Acad
   const topicsList = [
     {
       slug: "value-added-courses",
-      title: ae?.valueAddedCourses?.title || fallback.valueAddedCourses.title,
-      summary: ae?.valueAddedCourses?.summary || fallback.valueAddedCourses.summary,
+      title: ae?.valueAddedCourses?.title ?? fallback.valueAddedCourses.title,
+      summary: ae?.valueAddedCourses?.summary ?? fallback.valueAddedCourses.summary,
       icon: Award
     },
     {
       slug: "certificate-courses",
-      title: ae?.certificateCourses?.title || fallback.certificateCourses.title,
-      summary: ae?.certificateCourses?.summary || fallback.certificateCourses.summary,
+      title: ae?.certificateCourses?.title ?? fallback.certificateCourses.title,
+      summary: ae?.certificateCourses?.summary ?? fallback.certificateCourses.summary,
       icon: BookOpen
     },
     {
       slug: "skill-development-programmes",
-      title: ae?.skillDevelopmentProgrammes?.title || fallback.skillDevelopmentProgrammes.title,
-      summary: ae?.skillDevelopmentProgrammes?.summary || fallback.skillDevelopmentProgrammes.summary,
+      title: ae?.skillDevelopmentProgrammes?.title ?? fallback.skillDevelopmentProgrammes.title,
+      summary: ae?.skillDevelopmentProgrammes?.summary ?? fallback.skillDevelopmentProgrammes.summary,
       icon: Sparkles
     },
     {
       slug: "guest-lectures-workshops",
-      title: ae?.guestLecturesWorkshops?.title || fallback.guestLecturesWorkshops.title,
-      summary: ae?.guestLecturesWorkshops?.summary || fallback.guestLecturesWorkshops.summary,
+      title: ae?.guestLecturesWorkshops?.title ?? fallback.guestLecturesWorkshops.title,
+      summary: ae?.guestLecturesWorkshops?.summary ?? fallback.guestLecturesWorkshops.summary,
       icon: Mic
     },
     {
       slug: "seminars-conferences",
-      title: ae?.seminarsConferences?.title || fallback.seminarsConferences.title,
-      summary: ae?.seminarsConferences?.summary || fallback.seminarsConferences.summary,
+      title: ae?.seminarsConferences?.title ?? fallback.seminarsConferences.title,
+      summary: ae?.seminarsConferences?.summary ?? fallback.seminarsConferences.summary,
       icon: Presentation
     },
     {
       slug: "academic-collaborations",
-      title: ae?.academicCollaborations?.title || fallback.academicCollaborations.title,
-      summary: ae?.academicCollaborations?.summary || fallback.academicCollaborations.summary,
+      title: ae?.academicCollaborations?.title ?? fallback.academicCollaborations.title,
+      summary: ae?.academicCollaborations?.summary ?? fallback.academicCollaborations.summary,
       icon: Handshake
     }
   ];
