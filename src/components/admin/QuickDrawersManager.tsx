@@ -125,18 +125,29 @@ const TAB_INFO: Record<DrawerTab, { title: string; subtitle: string; icon: any }
   },
 
   prospectus: {
-
     title: "Admissions Prospectus",
-
     subtitle: "Manage official college admissions prospectus and statutory charters.",
-
     icon: Compass,
-
   },
-
 };
 
+const CALENDAR_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
 
+function toMonthInputValue(monthName?: string, academicYear?: string): string {
+  const mIdx = CALENDAR_MONTHS.findIndex(
+    (m) => m.toLowerCase() === (monthName || "").trim().toLowerCase()
+  );
+  const resolvedIdx = mIdx >= 0 ? mIdx : 5;
+  const monthNum = resolvedIdx + 1;
+  const parts = (academicYear || "").split(/[-–]/).map((p) => parseInt(p.trim(), 10));
+  const startYr = Number.isFinite(parts[0]) ? parts[0] : new Date().getFullYear();
+  const endYr = Number.isFinite(parts[1]) ? parts[1] : startYr + 1;
+  const calYr = monthNum >= 6 ? startYr : endYr;
+  return `${calYr}-${String(monthNum).padStart(2, "0")}`;
+}
 
 export function QuickDrawersManager({
 
@@ -1357,41 +1368,34 @@ export function QuickDrawersManager({
 
 
                 {activeTab === "newsletters" && (
-
                   <div>
-
                     <label className="text-xs font-bold text-slate-700 block mb-1">
-
-                      Publication Month *
-
+                      Publication Month &amp; Year *
                     </label>
-
-                    <select
-
-                      value={formData.month || "June"}
-
-                      onChange={(e) => setFormData({ ...formData, month: e.target.value })}
-
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:bg-white"
-
-                    >
-
-                      {[
-
-                        "June", "July", "August", "September", "October", "November",
-
-                        "December", "January", "February", "March", "April", "May"
-
-                      ].map((m) => (
-
-                        <option key={m} value={m}>{m}</option>
-
-                      ))}
-
-                    </select>
-
+                    <input
+                      type="month"
+                      required
+                      value={toMonthInputValue(formData.month, formData.academicYear || formData.year)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (!val) return;
+                        const [yrStr, moStr] = val.split("-");
+                        const calYr = parseInt(yrStr, 10);
+                        const moNum = parseInt(moStr, 10);
+                        if (!Number.isFinite(calYr) || !Number.isFinite(moNum) || moNum < 1 || moNum > 12) return;
+                        const monthName = CALENDAR_MONTHS[moNum - 1];
+                        const derivedAcademicYear =
+                          moNum >= 6 ? `${calYr}-${calYr + 1}` : `${calYr - 1}-${calYr}`;
+                        setFormData((prev: any) => ({
+                          ...prev,
+                          month: monthName,
+                          academicYear: derivedAcademicYear,
+                          year: derivedAcademicYear,
+                        }));
+                      }}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-500 focus:bg-white cursor-pointer"
+                    />
                   </div>
-
                 )}
 
 

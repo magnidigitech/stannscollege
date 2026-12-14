@@ -52,15 +52,19 @@ export function getCalendarYear(month?: string, academicYear?: string): string {
 }
 
 /**
- * Formats the title with the single calendar year.
- * e.g. "The St. Ann's Chronicle - June 2025"
+ * Displays the saved newsletter title directly so the live site matches the Admin Panel.
+ * Falls back to `The St. Ann's Chronicle - <Month> <Year>` only when title is empty.
  */
 export function getFormattedNewsletterTitle(title: string, month: string, academicYear: string): string {
+  const trimmedTitle = (title || "").trim();
+  if (trimmedTitle) {
+    return trimmedTitle;
+  }
   const calYear = getCalendarYear(month, academicYear);
   if (month && calYear) {
     return `The St. Ann's Chronicle - ${month} ${calYear}`;
   }
-  return title.replace(/\s*\(\d{4}[–-]\d{4}\)/g, "").replace(/\s*\d{4}[–-]\d{4}/g, "");
+  return "The St. Ann's Chronicle";
 }
 
 export default function NewslettersSection({ newsletters }: NewslettersSectionProps) {
