@@ -2254,7 +2254,7 @@ export default function HomePage() {
                       >
                         <div className="flex flex-col gap-4">
                           {/* Image or PDF Cover Thumbnail */}
-                          {b.isImage ? (
+                          {(b.isImage || b.coverUrl) ? (
                             <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative">
                               <img
                                 src={b.coverUrl || b.fileUrl}
